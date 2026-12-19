@@ -49,6 +49,7 @@ class MonsterGroup
 		void setName(QString value);
 		void addMonster(MonsterPosition position);
 		void deleteMonsterPosition(int positionID);
+		int getMonsterPositionCount();
 		MonsterPosition *getMonsterPositionPointer(int positionID);
 		bool getHabitat(int terrainID);
 		void setHabitat(int terrainID, bool value);

@@ -50,7 +50,7 @@ MonsterGroup::MonsterGroup(MonsterGroup &other)
 	}
 	for (int i = 0; i < other.habitat.size(); ++i)
 		habitat.append(other.habitat[i]);
-	battleEvent = new BattleEvent(*battleEvent);
+	battleEvent = other.battleEvent ? new BattleEvent(*other.battleEvent) : new BattleEvent;
 	alignment = other.alignment;
 }
 
@@ -67,7 +67,7 @@ MonsterGroup::MonsterGroup(const MonsterGroup &other)
 	}
 	for (int i = 0; i < other.habitat.size(); ++i)
 		habitat.append(other.habitat[i]);
-	battleEvent = new BattleEvent(*battleEvent);
+	battleEvent = other.battleEvent ? new BattleEvent(*other.battleEvent) : new BattleEvent;
 	alignment = other.alignment;
 }
 
@@ -93,12 +93,7 @@ MonsterGroup::MonsterGroup(XMLNode MonsterGroupNode)
 	}
 	temp_string = MonsterGroupNode.getChildNode("habitat").getText();
 	for (int i = 0; i < temp_string.size(); ++i)
-	{
-		if (temp_string[i] == QChar('0'))
-			habitat.append(false);
-		else
-			habitat.append(true);
-	}
+		habitat.append(temp_string[i] != QChar('0'));
 	battleEvent = new BattleEvent(MonsterGroupNode.getChildNode("battleEvent"));
 }
 
@@ -175,7 +170,7 @@ XMLNode MonsterGroup::getMonsterGroupNode()
 	TempNode1 = MonsterGroupNode.addChild("habitat");
 	temp_string = "";
 	for (int i = 0; i < habitat.size(); ++i)
-		temp_string += (habitat[i]) ? QChar('0'):QChar('1');
+		temp_string += (habitat[i]) ? QChar('1'):QChar('0');
 	TempNode1.addText(temp_string.toUtf8().data());
 	MonsterGroupNode.addChild("battleEvent");
 	TODO("Uncomment the following lines when the battle animations are ready");
@@ -202,22 +197,33 @@ void MonsterGroup::addMonster(MonsterGroup::MonsterPosition position)
 
 void MonsterGroup::deleteMonsterPosition(int positionID)
 {
-	monsterLayout.removeAt(positionID);
+	if (positionID >= 0 && positionID < monsterLayout.size())
+		monsterLayout.removeAt(positionID);
+}
+
+int MonsterGroup::getMonsterPositionCount()
+{
+	return monsterLayout.size();
 }
 
 MonsterGroup::MonsterPosition *MonsterGroup::getMonsterPositionPointer(int positionID)
 {
+	if (positionID < 0 || positionID >= monsterLayout.size())
+		return NULL;
 	return &(monsterLayout[positionID]);
 }
 
 bool MonsterGroup::getHabitat(int terrainID)
 {
+	if (terrainID < 0 || terrainID >= habitat.size())
+		return false;
 	return habitat[terrainID];
 }
 
 void MonsterGroup::setHabitat(int terrainID, bool value)
 {
-	habitat[terrainID] = value;
+	if (terrainID >= 0 && terrainID < habitat.size())
+		habitat[terrainID] = value;
 }
 
 void MonsterGroup::resizeHabitat(int numTerrain)

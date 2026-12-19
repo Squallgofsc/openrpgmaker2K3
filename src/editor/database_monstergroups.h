@@ -19,6 +19,8 @@
 #ifndef DATABASE_MONSTERGROUPS_H
 #define DATABASE_MONSTERGROUPS_H
 
+class MonsterGroup;
+
 #include "ui_database_monstergroups.h"
 #include "projectdata.h"
 
@@ -30,6 +32,24 @@ class Database_MonsterGroups : public QWidget, public Ui::Database_MonsterGroups
 		~Database_MonsterGroups();
 		void setupMonsterGroups();
 		void shutdownMonsterGroups();
+	protected slots:
+		void on_lwMonsterGroupList_itemSelectionChanged();
+		void on_bArraySize_clicked();
+		void on_leName_textChanged(QString text);
+		void on_cboxAlignment_currentIndexChanged(int index);
+		void on_lwHabitat_itemChanged(QListWidgetItem *item);
+		void on_twMonsterLayout_itemChanged(QTableWidgetItem *item);
+		void on_bAddMonster_clicked();
+		void on_bDeleteMonster_clicked();
+	private:
+		void selectMonsterGroup(int row);
+		void updateMonsterGroupList();
+		void updateMonsterList();
+		void updateHabitatList();
+		void updateMonsterLayout();
+		void setEditorEnabled(bool enabled);
+		ProjectData::DataReference<MonsterGroup> *monsterGroupRef;
+		bool ignoreEvents;
 };
 
 #endif // DATABASE_MONSTERGROUPS_H

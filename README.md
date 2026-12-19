@@ -103,6 +103,9 @@ le même esprit de partage que le projet initial.
   carte de référence, et sont grisées si aucune carte valide n'existe.
   Sans moteur de jeu, le déclencheur et l'interrupteur n'ont pas d'effet à
   l'exécution. Détails et limites : `UNIMPLEMENTED_FEATURES.md`.
+- **Database > Monster Groups** (jamais implémenté par l'auteur d'origine) :
+  gestion des groupes, alignement, habitat par terrain et disposition des
+  monstres, avec sauvegarde dans le projet.
 
 **Bugs corrigés (trouvés lors de tests fonctionnels approfondis)**
 - **Crash mémoire** à l'import de tileset RM2K3 (`importrm2k3tileset.cpp`)
@@ -200,9 +203,6 @@ venir :
   d'origine, à aucune version connue du projet. L'éditeur permet de
   construire un jeu complet, mais aucun moyen de le lancer/tester
   n'existe actuellement.
-- **Database > Monster Groups** : jamais implémenté ("Not Yet Implemented"
-  affiché à l'écran). *(Common Events est désormais implémenté, avec
-  quelques limites : voir `UNIMPLEMENTED_FEATURES.md`.)*
 - **Menu Project > Create Game Disk** : jamais implémenté (fonction vide
   dans le code).
 - **Import externe** : plusieurs plugins échouent silencieusement (sans
@@ -213,11 +213,11 @@ venir :
   Ace, MV, MZ) : création de 2 projets basés sur ce fork et visant à
   reproduire les fonctionnalités des générations plus récentes de RPG
   Maker. Piste lointaine, non engagée.
-- **Manuel d'aide (Help Manual)** : les 17 onglets implémentés de la
-  Database sont documentés (Monster Groups, non implémenté, est signalé
-  comme tel). Reste à rédiger : les tutoriels (la page « General
-  Tutorials » n'est qu'un espace réservé). Les nouvelles pages sont
-  rédigées en anglais et en français.
+- **Manuel d'aide (Help Manual)** : les onglets implémentés de la Database
+  sont documentés ; la page de Monster Groups reste à compléter. Reste à
+  rédiger : les tutoriels (la page « General Tutorials » n'est qu'un
+  espace réservé). Les nouvelles pages sont rédigées en anglais et en
+  français.
 - **Traduction française de l'interface** + sélecteur de langue : faisable
   et bien cadré (l'interface est déjà structurée pour l'internationalisation
   Qt), non encore réalisé.
@@ -315,6 +315,9 @@ license)**
   map selected in the editor as a reference map, and are greyed out when
   no valid map exists. Without a game engine, the trigger and the switch
   have no runtime effect. Details and limits: `UNIMPLEMENTED_FEATURES.md`.
+- **Database > Monster Groups** (never implemented by the original author):
+  group management, alignment, per-terrain habitat, and monster layout,
+  saved with the project.
 
 **Bugs fixed (found through extensive functional testing)**
 - **Memory corruption crash** when importing an RM2K3 tileset
@@ -410,9 +413,6 @@ updates are made:
 - **Game engine** (`src/engine`): never implemented by the original
   author, at any known version of the project. The editor lets you build
   a complete game, but there is currently no way to run or test it.
-- **Database > Monster Groups**: never implemented ("Not Yet Implemented"
-  shown on screen). *(Common Events is now implemented, with a few
-  limits: see `UNIMPLEMENTED_FEATURES.md`.)*
 - **Project menu > Create Game Disk**: never implemented (empty function
   body in the code).
 - **External import**: several plugins fail silently (no error message)
@@ -422,10 +422,10 @@ updates are made:
   creation of 2 projects based on this fork, aiming to reproduce the
   features of newer RPG Maker generations. A distant possibility, not
   currently pursued.
-- **Help Manual**: the 17 implemented Database tabs are documented
-  (Monster Groups, not implemented, is flagged as such). Still to be
-  written: the tutorials (the "General Tutorials" page is only a
-  placeholder). New pages are written in English and French.
+- **Help Manual**: the implemented Database tabs are documented; the Monster
+  Groups page still needs to be completed. Still to be written: the
+  tutorials (the "General Tutorials" page is only a placeholder). New pages
+  are written in English and French.
 - **French UI translation** + language selector: feasible and
   well-scoped (the UI is already structured for Qt internationalization),
   not yet implemented.

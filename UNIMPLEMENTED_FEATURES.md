@@ -15,7 +15,8 @@ l'auteur d'origine mais n'a jamais été implémenté, ou qui reste inachevé.
 Il est mis à jour à chaque nouvelle découverte au fil des tests fonctionnels
 du fork, désormais nommé **Open RPG Maker 2K3** (version 0.2.5).
 
-**Dernière mise à jour :** générateurs de cartes aléatoires (section 12), manuel d'aide et fonctions incomplètes de la Database (sections 10 et 11), après
+**Dernière mise à jour :** implémentation de Database > Monster Groups
+(section 3), mise à jour du guide de compilation Windows Qt6, après
 l'implémentation de Database > Common Events (section 2) et la revue
 systématique des 17 onglets de la fenêtre Database.
 
@@ -98,12 +99,23 @@ le lancer ou de le tester réellement**, ni dans l'éditeur (pas de mode
 
 ---
 
-## 3. Onglet Database > Monster Groups
+## 3. Onglet Database > Monster Groups — IMPLÉMENTÉ
 
-**Statut : jamais implémenté.**
+**Statut : implémenté par ce fork.**
 
-Affiche uniquement le texte *"Not Yet Implemented"*, sans crash. Confirmé
-lors de la revue systématique des onglets Database.
+L’onglet permet désormais de créer et supprimer des groupes, modifier leur
+nom et leur alignement (manuel ou automatique), définir leur habitat pour
+chaque terrain et composer leur disposition de monstres (monstre, position
+X et Y). Les modifications sont enregistrées dans les données du projet.
+
+**Corrections du modèle associées :** les constructeurs de copie copient
+maintenant le véritable événement de bataille au lieu d’utiliser un pointeur
+non initialisé, les accès aux positions et à l’habitat sont protégés contre
+les indices invalides, et la sérialisation XML de l’habitat utilise la même
+convention que sa lecture (`1` = terrain fréquenté, `0` = terrain absent).
+
+**Limite connue :** l’événement de bataille du groupe reste un objet vide,
+comme dans le code d’origine ; il ne peut pas encore être édité.
 
 ---
 
@@ -540,12 +552,22 @@ executable).
 
 ---
 
-## 3. Database > Monster Groups tab
+## 3. Database > Monster Groups tab — IMPLEMENTED
 
-**Status: never implemented.**
+**Status: implemented by this fork.**
 
-Only displays the text *"Not Yet Implemented"*, without crashing.
-Confirmed during the systematic review of the Database tabs.
+The tab now supports creating and deleting groups, editing their name and
+alignment (manual or automatic), defining their habitat for each terrain,
+and composing their monster layout (monster, X position, and Y position).
+Changes are saved with the project data.
+
+**Related model fixes:** copy constructors now copy the actual battle event
+instead of using an uninitialized pointer, position and habitat access is
+protected against invalid indices, and XML habitat serialization uses the
+same convention as loading (`1` = frequented terrain, `0` = absent terrain).
+
+**Known limitation:** the group battle event remains an empty object, as in
+the original code, and cannot be edited yet.
 
 ---
 

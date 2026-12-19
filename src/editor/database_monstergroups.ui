@@ -3,146 +3,92 @@
  <class>Database_MonsterGroups</class>
  <widget class="QWidget" name="Database_MonsterGroups">
   <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>892</width>
-    <height>539</height>
-   </rect>
+   <rect><x>0</x><y>0</y><width>892</width><height>539</height></rect>
   </property>
-  <property name="minimumSize">
-   <size>
-    <width>892</width>
-    <height>539</height>
-   </size>
-  </property>
-  <property name="maximumSize">
-   <size>
-    <width>892</width>
-    <height>539</height>
-   </size>
-  </property>
-  <property name="windowTitle">
-   <string>Monster Groups</string>
-  </property>
-  <property name="windowIcon">
-   <iconset resource="gui_icons.qrc">
-    <normaloff>:/icons/openrpgmaker.png</normaloff>:/icons/openrpgmaker.png</iconset>
-  </property>
-  <property name="styleSheet">
-   <string notr="true">.QFrame
-{
-	border-width: 1px;
-	border-style: solid;
-	border-color: palette(window-text);
-}
-
-.QFrame&gt;QLabel
-{
-	border-width: 0px;
-	background-color: palette(window-text);
-	color: palette(window);
-	font-weight: bold;
-}
-
-.QFrame&gt;QCheckBox
-{
-	background-color: palette(window-text);
-	border-width: 0px;
-	border-style: none;
-	color: palette(window);
-	spacing: 3px;
-	font-weight: bold;
-	padding: 0px 0px 0px 3px;
-}
-
-.QFrame&gt;QCheckBox::indicator
-{
-	min-width: 8px;
-	max-width: 8px;
-	min-height: 8px;
-	max-height: 8px;
-	width: 8px;
-	height: 8px;
-	border-width: 2px;
-	border-radius: 0px;
-	border-style: ridge;
-	border-color: palette(mid);
-}
-
-.QFrame&gt;QCheckBox::indicator:unchecked
-{
-	background-color: palette(base);
-}
-
-.QFrame&gt;QCheckBox::indicator:checked
-{
-	background-color: palette(window-text);
-}
-
-.QFrame&gt;QCheckBox::indicator:hover
-{
-	border-color: palette(highlight);
-}</string>
-  </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
+  <property name="windowTitle"><string>Monster Groups</string></property>
+  <layout class="QHBoxLayout" name="horizontalLayout">
    <item>
-    <widget class="QLabel" name="label">
-     <property name="font">
-      <font>
-       <pointsize>34</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string>Not Yet Implemented</string>
-     </property>
-     <property name="alignment">
-      <set>Qt::AlignCenter</set>
-     </property>
+    <widget class="QFrame" name="frameGroups">
+     <property name="minimumSize"><size><width>210</width><height>0</height></size></property>
+     <property name="maximumSize"><size><width>230</width><height>16777215</height></size></property>
+     <property name="frameShape"><enum>QFrame::Box</enum></property>
+     <layout class="QVBoxLayout" name="verticalLayoutGroups">
+      <item>
+       <widget class="QLabel" name="labelGroups">
+        <property name="text"><string>Monster Groups</string></property>
+        <property name="alignment"><set>Qt::AlignCenter</set></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QListWidget" name="lwMonsterGroupList">
+        <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="bArraySize">
+        <property name="text"><string>Array Size</string></property>
+       </widget>
+      </item>
+     </layout>
     </widget>
    </item>
+   <item>
+    <layout class="QVBoxLayout" name="verticalLayoutEditor">
+     <item>
+      <widget class="QGroupBox" name="groupProperties">
+       <property name="title"><string>Group properties</string></property>
+       <layout class="QFormLayout" name="formLayoutProperties">
+        <item row="0" column="0"><widget class="QLabel" name="labelName"><property name="text"><string>Name</string></property></widget></item>
+        <item row="0" column="1"><widget class="QLineEdit" name="leName"/></item>
+        <item row="1" column="0"><widget class="QLabel" name="labelAlignment"><property name="text"><string>Alignment</string></property></widget></item>
+        <item row="1" column="1">
+         <widget class="QComboBox" name="cboxAlignment">
+          <item><property name="text"><string>Manual</string></property></item>
+          <item><property name="text"><string>Automatic</string></property></item>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QGroupBox" name="groupLayout">
+       <property name="title"><string>Monster layout</string></property>
+       <layout class="QVBoxLayout" name="verticalLayoutLayout">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayoutAddMonster">
+          <item><widget class="QComboBox" name="cboxMonster"/></item>
+          <item><widget class="QPushButton" name="bAddMonster"><property name="text"><string>Add Monster</string></property></widget></item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="twMonsterLayout">
+          <property name="editTriggers"><set>QAbstractItemView::DoubleClicked|QAbstractItemView::EditKeyPressed</set></property>
+          <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+          <column><property name="text"><string>Monster</string></property></column>
+          <column><property name="text"><string>X</string></property></column>
+          <column><property name="text"><string>Y</string></property></column>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="bDeleteMonster">
+          <property name="text"><string>Delete Selected Monster</string></property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QGroupBox" name="groupHabitat">
+       <property name="title"><string>Habitat by terrain</string></property>
+       <layout class="QVBoxLayout" name="verticalLayoutHabitat">
+        <item><widget class="QListWidget" name="lwHabitat"/></item>
+       </layout>
+      </widget>
+     </item>
+    </layout>
+   </item>
   </layout>
-  <action name="aAddPage">
-   <property name="icon">
-    <iconset resource="gui_icons.qrc">
-     <normaloff>:/icons/filenew.png</normaloff>:/icons/filenew.png</iconset>
-   </property>
-   <property name="text">
-    <string>Add Page</string>
-   </property>
-  </action>
-  <action name="aDeletePage">
-   <property name="icon">
-    <iconset resource="gui_icons.qrc">
-     <normaloff>:/icons/editdelete.png</normaloff>:/icons/editdelete.png</iconset>
-   </property>
-   <property name="text">
-    <string>Delete Page</string>
-   </property>
-  </action>
-  <action name="aCopyPage">
-   <property name="icon">
-    <iconset resource="gui_icons.qrc">
-     <normaloff>:/icons/editcopy.png</normaloff>:/icons/editcopy.png</iconset>
-   </property>
-   <property name="text">
-    <string>Copy Page</string>
-   </property>
-  </action>
-  <action name="aPastePage">
-   <property name="icon">
-    <iconset resource="gui_icons.qrc">
-     <normaloff>:/icons/editpaste.png</normaloff>:/icons/editpaste.png</iconset>
-   </property>
-   <property name="text">
-    <string>Paste Page</string>
-   </property>
-  </action>
  </widget>
- <resources>
-  <include location="gui_icons.qrc"/>
- </resources>
+ <resources/>
  <connections/>
 </ui>

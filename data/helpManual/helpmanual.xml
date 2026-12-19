@@ -25,7 +25,7 @@
 		<index name="Database::CommonEvents" file="/database_commonevents.html"/>
 		<index name="Database::MonsterAnimations" file="/database_monsteranimations.html"/>
 		<index name="Database::Monsters" file="/database_monsters.html"/>
-		<index name="Database::MonsterGroups" file="/notimplemented.html"/>
+		<index name="Database::MonsterGroups" file="/database_monstergroups.html"/>
 		<index name="Database::BattleAnimations" file="/database_battleanimations.html"/>
 		<index name="Database::GlobalAnimations" file="/database_globalanimations.html"/>
 		<index name="Database::BattleLayouts" file="/database_screenlayouts.html"/>
@@ -86,7 +86,7 @@
 				<item name="Common Events Tab" file="/database_commonevents.html"/>
 				<item name="Monster Animations Tab" file="/database_monsteranimations.html"/>
 				<item name="Monsters Tab" file="/database_monsters.html"/>
-				<item name="Monster Groups Tab" file="/notimplemented.html"/>
+				<item name="Monster Groups Tab" file="/database_monstergroups.html"/>
 				<item name="Battle Animations Tab" file="/database_battleanimations.html"/>
 				<item name="Global Animations Tab" file="/database_globalanimations.html"/>
 				<item name="Screen Layouts Tab" file="/database_screenlayouts.html"/>
