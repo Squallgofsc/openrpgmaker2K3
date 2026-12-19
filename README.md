@@ -95,14 +95,15 @@ le même esprit de partage que le projet initial.
 - `install_fmod.sh` (obsolète, copiait la bibliothèque FMOD retirée)
   remplacé par `install_deps.sh`, qui installe les dépendances Debian/Ubuntu
 
-**Fonctionnalité implémentée par ce fork**
+**Fonctionnalités implémentées par ce fork**
 - **Database > Common Events** (jamais implémenté par l'auteur d'origine) :
   modèle de données (nom, déclencheur, interrupteur, commandes),
   onglet complet et navigateur de commandes dédié. Les 10 commandes qui
   exigent une carte utilisent la carte sélectionnée dans l'éditeur comme
   carte de référence, et sont grisées si aucune carte valide n'existe.
-  Sans moteur de jeu, le déclencheur et l'interrupteur n'ont pas d'effet à
-  l'exécution. Détails et limites : `UNIMPLEMENTED_FEATURES.md`.
+  Le moteur initial ne lit pas encore les événements : le déclencheur et
+  l'interrupteur n'ont pas d'effet à l'exécution. Détails et limites :
+  `UNIMPLEMENTED_FEATURES.md`.
 - **Database > Monster Groups** (jamais implémenté par l'auteur d'origine) :
   gestion des groupes, alignement, habitat par terrain et disposition des
   monstres, avec sauvegarde dans le projet.
@@ -127,13 +128,16 @@ le même esprit de partage que le projet initial.
 - **Échec silencieux** de l'import "Monster" sur des images en vraie
   couleur : appel à `QImage::pixelIndex()` sans vérifier que l'image est
   bien en mode palette
+- **Imports RM2K3** : les images illisibles ou aux dimensions incorrectes
+  sont maintenant rejetées avec un message d'erreur explicite, au lieu d'un
+  échec silencieux ou d'un accès invalide.
 - **Préparation à Qt 6** : les 184 avertissements d'API dépréciées de Qt 5.15
   (`QString::SkipEmptyParts`, `split()`, `QFlags` initialisé par `0`,
   `QLineF::intersect`, `resetMatrix`, `QList::swap`, `QDir::operator=`) sont
   éliminés avec leurs équivalents modernes (`Qt::SkipEmptyParts`,
   `QGraphicsItem::GraphicsItemFlags()`, `intersects`, `resetTransform`,
-  `swapItemsAt`, `setPath`), au comportement identique. **Qt 5.14 ou plus
-  récent est maintenant requis**
+  `swapItemsAt`, `setPath`), au comportement identique. **Qt 6 est
+  maintenant la version cible du projet**
 - Avertissements du compilateur Windows : trois `break` manquants ajoutés
   dans `clipboard.cpp` et `MenuTableItem::getItemNode()` (classe inachevée)
   renvoie désormais un nœud XML valide au lieu de ne rien renvoyer
@@ -234,11 +238,10 @@ venir :
   Ace, MV, MZ) : création de 2 projets basés sur ce fork et visant à
   reproduire les fonctionnalités des générations plus récentes de RPG
   Maker. Piste lointaine, non engagée.
-- **Manuel d'aide (Help Manual)** : les onglets implémentés de la Database
-  sont documentés ; la page de Monster Groups reste à compléter. Reste à
-  rédiger : les tutoriels (la page « General Tutorials » n'est qu'un
-  espace réservé). Les nouvelles pages sont rédigées en anglais et en
-  français.
+- **Manuel d'aide (Help Manual)** : les onglets implémentés de la Database,
+  y compris Monster Groups, sont documentés. Reste à rédiger ou compléter :
+  les tutoriels (la page « General Tutorials » n'est qu'un espace réservé).
+  Les nouvelles pages sont rédigées en anglais et en français.
 - **Traduction française de l'interface** + sélecteur de langue : faisable
   et bien cadré (l'interface est déjà structurée pour l'internationalisation
   Qt), non encore réalisé.
@@ -329,13 +332,14 @@ license)**
 - `install_fmod.sh` (obsolete, copied the removed FMOD library) replaced by
   `install_deps.sh`, which installs the Debian/Ubuntu dependencies
 
-**Feature implemented by this fork**
+**Features implemented by this fork**
 - **Database > Common Events** (never implemented by the original
   author): data model (name, trigger, switch, commands), a complete tab
   and a dedicated command browser. The 10 commands that need a map use the
   map selected in the editor as a reference map, and are greyed out when
-  no valid map exists. Without a game engine, the trigger and the switch
-  have no runtime effect. Details and limits: `UNIMPLEMENTED_FEATURES.md`.
+  no valid map exists. The initial engine does not yet execute events, so
+  the trigger and the switch have no runtime effect. Details and limits:
+  `UNIMPLEMENTED_FEATURES.md`.
 - **Database > Monster Groups** (never implemented by the original author):
   group management, alignment, per-terrain habitat, and monster layout,
   saved with the project.
@@ -359,13 +363,16 @@ license)**
 - **Silent failure** of the "Monster" importer on truecolor images: a
   call to `QImage::pixelIndex()` without checking that the source image
   is actually in palette mode
+- **RM2K3 imports**: unreadable images or images with incorrect dimensions
+  are now rejected with an explicit error message, instead of failing
+  silently or accessing invalid data.
 - **Qt 6 preparation**: the 184 deprecated-API warnings of Qt 5.15
   (`QString::SkipEmptyParts`, `split()`, `QFlags` initialized with `0`,
   `QLineF::intersect`, `resetMatrix`, `QList::swap`, `QDir::operator=`) are
   removed with their modern equivalents (`Qt::SkipEmptyParts`,
   `QGraphicsItem::GraphicsItemFlags()`, `intersects`, `resetTransform`,
-  `swapItemsAt`, `setPath`), with identical behavior. **Qt 5.14 or newer is
-  now required**
+  `swapItemsAt`, `setPath`), with identical behavior. **Qt 6 is now the
+  project's target version**
 - Windows compiler warnings: three missing `break` statements added in
   `clipboard.cpp`, and `MenuTableItem::getItemNode()` (unfinished class) now
   returns a valid XML node instead of returning nothing
@@ -465,10 +472,10 @@ updates are made:
   creation of 2 projects based on this fork, aiming to reproduce the
   features of newer RPG Maker generations. A distant possibility, not
   currently pursued.
-- **Help Manual**: the implemented Database tabs are documented; the Monster
-  Groups page still needs to be completed. Still to be written: the
-  tutorials (the "General Tutorials" page is only a placeholder). New pages
-  are written in English and French.
+- **Help Manual**: the implemented Database tabs, including Monster Groups,
+  are documented. Still to be written or completed: the tutorials (the
+  "General Tutorials" page is only a placeholder). New pages are written in
+  English and French.
 - **French UI translation** + language selector: feasible and
   well-scoped (the UI is already structured for Qt internationalization),
   not yet implemented.
@@ -483,9 +490,9 @@ updates are made:
 - **Icônes / Icons :** thème CrystalSVG de KDE / KDE's CrystalSVG icon
   theme
 - **Fork Qt6/SDL2 :** voir l'historique Git / see Git history
-- **Corrections et modifications de code de ce fork / This fork's code
-  changes and fixes :** rédigées par Claude (Anthropic) / written by
-  Claude (Anthropic)
+- **Corrections initiales du fork / Initial fork fixes :** Claude (Anthropic)
+- **Maintenance et fonctionnalités récentes / Recent maintenance and
+  features :** Vibe Code (Mistral AI) et contributeurs du fork
 
 - **Image de lancement / Splash screen :** voir ci-dessous / see below
 

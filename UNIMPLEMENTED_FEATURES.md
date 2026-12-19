@@ -15,10 +15,9 @@ l'auteur d'origine mais n'a jamais été implémenté, ou qui reste inachevé.
 Il est mis à jour à chaque nouvelle découverte au fil des tests fonctionnels
 du fork, désormais nommé **Open RPG Maker 2K3** (version 0.2.5).
 
-**Dernière mise à jour :** implémentation de Database > Monster Groups
-(section 3), mise à jour du guide de compilation Windows Qt6, après
-l'implémentation de Database > Common Events (section 2) et la revue
-systématique des 17 onglets de la fenêtre Database.
+**Dernière mise à jour :** synchronisation avec l'état actuel du fork :
+moteur Qt6 initial, Test Play, Create Game Disk, Common Events, Monster
+Groups, validation des imports RM2K3 et documentation de l'aide correspondante.
 
 ---
 
@@ -37,8 +36,9 @@ La validation automatique est disponible avec :
 
 **Reste à implémenter :** événements et conditions, collisions et phases de
 passabilité, combats et groupes de monstres, audio, menus, sauvegarde/chargement,
-et export d'un exécutable de jeu autonome. Le rendu des tuiles automatiques et
-animées doit aussi être aligné sur le rendu complet de l'éditeur.
+et packages binaires autonomes pour les jeux exportés. Le rendu des tuiles
+automatiques et animées doit aussi être aligné sur le rendu complet de
+l'éditeur.
 
 ---
 
@@ -76,8 +76,9 @@ animées doit aussi être aligné sur le rendu complet de l'éditeur.
 
 **Limites connues :**
 
-1. **Pas de moteur de jeu** (point 1) : le déclencheur et l'interrupteur
-   sont enregistrés mais n'ont aucun effet à l'exécution.
+1. **Moteur initial sans exécution des événements** (point 1) : le
+   déclencheur et l'interrupteur sont enregistrés mais n'ont aucun effet
+   à l'exécution.
 2. **Les ID d'événement sont résolus à l'exécution** sur la carte active,
    alors que les listes affichées dans l'éditeur proviennent de la carte
    de référence. Privilégier « le héros » ou « cet événement ».
@@ -169,10 +170,10 @@ des binaires officiels plutôt que sur une supposition.
 **Important — limite connue** : corriger cette conditionnelle rend le
 code source correctement préparé pour Windows/Mac, mais ne suffit pas à
 produire des exécutables Windows/Mac depuis cet environnement (Linux
-uniquement). Windows nécessiterait Qt5 et SDL2 compilés pour cible MinGW
-(non disponibles en paquets ici) ; Mac nécessiterait le SDK Apple, dont la
-licence interdit l'usage hors matériel Apple. Des builds réels pour ces
-plateformes nécessitent une compilation sur une vraie machine Windows/Mac.
+uniquement). Windows nécessite Qt6 et SDL2 pour MSYS2 UCRT64 (non
+disponibles dans cet environnement Linux) ; Mac nécessiterait le SDK Apple,
+dont la licence interdit l'usage hors matériel Apple. Des builds réels pour
+ces plateformes nécessitent une compilation sur une vraie machine Windows/Mac.
 
 ---
 
@@ -301,8 +302,7 @@ terminée.
 
 ## 9. Traduction française de l'interface + sélecteur de langue
 
-**Statut : faisable, cadré, non engagé — piste pour la phase
-d'amélioration.**
+**Statut : prévu dans la feuille de route du fork, non encore implémenté.**
 
 Question posée par Sébastien : l'interface n'existe qu'en anglais,
 est-il possible d'ajouter une traduction française complète avec un
@@ -335,8 +335,8 @@ mécanique et localisé.
 
 ## 10. Help Manual (aide) : contenu incomplet, bug Windows corrigé
 
-**Statut : lecteur corrigé (à valider sous Windows) ; contenu à
-rédiger.**
+**Statut : lecteur corrigé (à valider sous Windows) ; tutoriels à
+compléter.**
 
 Signalé lors des tests de la version Windows : chaque page du manuel
 affichait *« Le chemin réseau n'a pas été trouvé »* (`QtNetwork Error 203`).
@@ -352,15 +352,13 @@ affichait *« Le chemin réseau n'a pas été trouvé »* (`QtNetwork Error 203`
   perdait la lettre de lecteur. Validé : non-régression sous Linux
   (ouverture du manuel, page de tutoriel avec images, page de repli).
   **Non testé sous Windows** : à valider sur la prochaine compilation.
-- **Contenu** : la fenêtre Database compte **18 onglets** (et non 17).
-  Le manuel en documentait 3 (Tilesets, Terrain, Strings) et marquait à tort
-  les autres « Not Yet Implemented » alors que seuls Common Events (avant
-  ce fork) et Monster Groups l'étaient. Les pages des 17 onglets implémentés ont
-  depuis été rédigées, en anglais et en français sur la même page ;
-  l'aide contextuelle (bouton « Help » de la Database) les ouvre. Monster
-  Groups reste « non implémenté ». La page
-  « General Tutorials » était référencée sans fichier : c'est maintenant un
-  espace réservé (`generaltutorials.html`).
+- **Contenu** : la fenêtre Database compte **18 onglets**. Le manuel en
+  documentait initialement 3 (Tilesets, Terrain, Strings) et marquait à tort
+  les autres « Not Yet Implemented ». Les pages des onglets implémentés, y
+  compris Common Events et Monster Groups, ont été rédigées en anglais et
+  français sur la même page ; l'aide contextuelle (bouton « Help » de la
+  Database) les ouvre. Les tutoriels restent à compléter ; « General
+  Tutorials » est un espace réservé (`generaltutorials.html`).
 
 ---
 
@@ -443,6 +441,8 @@ non testé dans l'interface).
 - Les types Dungeon-Like Structure, Cavern, World Map et Maze sont
   implémentés ; le World Map a été essayé (réglages, génération et
   aperçu).
+- Les générateurs implémentés ont également été corrigés pour éviter les
+  plantages liés à une récursion excessive (réécriture itérative).
 
 ---
 
@@ -451,10 +451,10 @@ non testé dans l'interface).
 - Le `README`, `TODO` et `NEWS` d'origine sont essentiellement vides
   (sections sans contenu) — l'auteur n'a jamais documenté formellement ses
   intentions au-delà de ce qui précède.
-- Cette liste ne couvre que ce qui a été exploré jusqu'ici (création de
-  projet/carte, les 17 onglets de la base de données, et Common Events). Elle sera
-  complétée au fur et à mesure des tests des points suivants (import de
-  données externes RM2K3, audio en conditions réelles, etc.).
+- Cette liste couvre les explorations effectuées jusqu'ici : création de
+  projet/carte, les 18 onglets de la base de données, Common Events, les
+  imports RM2K3, l'audio et le moteur initial. Elle sera complétée au fil
+  des nouveaux tests.
 
 ---
 
@@ -467,9 +467,9 @@ author planned but never implemented, or left unfinished. It is updated
 whenever the fork's functional testing finds something new. The fork is
 now named **Open RPG Maker 2K3** (version 0.2.5).
 
-**Last update:** random map generators (section 12), help manual and incomplete Database features (sections 10 and 11), after the implementation of
-Database > Common Events (section 2) and the systematic review of the 17
-tabs of the Database window.
+**Last update:** synchronized with the current fork state: initial Qt6
+engine, Test Play, Create Game Disk, Common Events, Monster Groups, RM2K3
+import validation, and corresponding help documentation.
 
 ---
 
@@ -487,9 +487,9 @@ Automatic project validation is also available with:
 `OpenRPGMaker2K3Engine --check /path/to/project`.
 
 **Still to implement:** events and conditions, collision and passability
-phases, battles and monster groups, audio, menus, save/load, and export of
-a standalone game executable. Automatic and animated tile rendering must
-also be aligned with the editor's complete renderer.
+phases, battles and monster groups, audio, menus, save/load, and standalone
+binary packages for exported games. Automatic and animated tile rendering
+must also be aligned with the editor's complete renderer.
 
 ---
 
@@ -523,8 +523,8 @@ also be aligned with the editor's complete renderer.
 
 **Known limitations:**
 
-1. **No game engine** (point 1): the trigger and the switch are saved but
-   have no runtime effect.
+1. **Initial engine without event execution** (point 1): the trigger and
+   the switch are saved but have no runtime effect.
 2. **Event IDs are resolved at runtime** on the active map, while the
    lists shown in the editor come from the reference map. Prefer "the
    hero" or "this event".
@@ -610,9 +610,9 @@ evidence from the official binaries rather than guesswork.
 **Important, known limit:** fixing this conditional makes the source
 correctly prepared for Windows/Mac, but is not enough to produce
 Windows/Mac executables from this environment (Linux only). Windows would
-need Qt5 and SDL2 built for a MinGW target (not available as packages
-here); Mac would need the Apple SDK, whose license forbids use outside
-Apple hardware. Real builds for those platforms require compiling on a
+need Qt6 and SDL2 for MSYS2 UCRT64 (not available in this Linux
+environment); Mac would need the Apple SDK, whose license forbids use
+outside Apple hardware. Real builds for those platforms require compiling on a
 real Windows/Mac machine.
 
 ---
@@ -728,8 +728,7 @@ To be resumed once the current phase (fixes + GitHub fork) is complete.
 
 ## 9. French UI translation + language selector
 
-**Status: feasible, scoped, not started: a lead for the improvement
-phase.**
+**Status: planned in the fork roadmap, not yet implemented.**
 
 Question asked by Sébastien: the interface only exists in English; can a
 complete French translation be added, with a language selector in an
@@ -760,8 +759,8 @@ predictable: no data model rewrite, mechanical and localized work.
 
 ## 10. Help Manual: incomplete content, Windows bug fixed
 
-**Status: viewer fixed (to be validated on Windows); content still to be
-written.**
+**Status: viewer fixed (to be validated on Windows); tutorials still to be
+completed.**
 
 Reported while testing the Windows build: every manual page displayed
 *"Le chemin réseau n'a pas été trouvé"* (network path not found,
@@ -777,14 +776,12 @@ Reported while testing the Windows build: every manual page displayed
   the drive letter. Validated: no regression on Linux (manual opens,
   tutorial page with images, fallback page). **Not tested on Windows**: to
   be validated on the next build.
-- **Content**: the Database window has **18 tabs** (not 17). The manual
+- **Content**: the Database window has **18 tabs**. The manual originally
   documented 3 of them (Tilesets, Terrain, Strings) and wrongly marked the
-  others "Not Yet Implemented", whereas only Common Events (before this
-  fork) and Monster Groups were. The pages of the 17 implemented tabs have
-  since been written, in English and French on the same page; the context
-  help (Database "Help" button) opens them. Monster Groups remains "not
-  implemented". The "General Tutorials" page
-  was listed with no file: it is now a placeholder
+  others "Not Yet Implemented". The pages of the implemented tabs, including
+  Common Events and Monster Groups, have been written in English and French
+  on the same page; the context help (Database "Help" button) opens them.
+  Tutorials still need to be completed; "General Tutorials" is a placeholder
   (`generaltutorials.html`).
 
 ---
@@ -862,6 +859,8 @@ tested in the interface).
   compiled.
 - The Dungeon-Like Structure, Cavern, World Map and Maze types are
   implemented; the World Map was tried (settings, generation and preview).
+- The implemented generators have also been fixed to avoid crashes caused
+  by excessive recursion (rewritten iteratively).
 
 ---
 
@@ -870,5 +869,6 @@ tested in the interface).
 - The original `README`, `TODO` and `NEWS` are essentially empty
   (sections with no content): the author never formally documented their
   intentions beyond the above.
-- This list only covers what has been explored so far (project/map
-  creation, the 17 Database tabs, and Common Events).
+- This list covers the explorations completed so far: project/map
+  creation, the 18 Database tabs, Common Events, RM2K3 imports, audio, and
+  the initial engine.
