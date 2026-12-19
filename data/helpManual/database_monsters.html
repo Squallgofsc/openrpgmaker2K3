@@ -1,0 +1,82 @@
+<html>
+	<head><link rel="stylesheet" type="text/css" href="style.css"/></head>
+	<body>
+		<span style="font-family: monospace; font-size: 12pt;">[<a href="userinterfaces.html">User Interfaces</a>]-&gt;[<a href="database.html">Database</a>]-&gt;[Monsters Tab]</span><br/><br/>
+		<h2>English</h2>
+		<img src="images/Database_MonstersTab.png"/><br/>
+		A monster is an enemy that the party can fight.
+		<dl>
+			<dt>Monsters (list):</dt>
+			<dd>The list of monsters. Clicking on one displays its properties. The "Array Size" button changes the number of monsters.</dd>
+			<dt>Name:</dt>
+			<dd>The name of the selected monster. Changing it also updates the list.</dd>
+			<dt>Basic Stats:</dt>
+			<dd><i>Max HP</i> (1 to 99999), <i>Max MP</i> (1 to 9999), and <i>Attack</i>, <i>Defense</i>, <i>Wisdom</i> and <i>Agility</i> (1 to 999 each).</dd>
+			<dt>Monster Graphic:</dt>
+			<dd><i>Monster Animation</i> chooses the animation set of the monster (see the <a href="database_monsteranimations.html">Monster Animations tab</a>); its idle pose is shown in the preview. <i>Transparent</i> and <i>Flying</i> are options, and <i>Hue Shift</i> (0 to 359) changes the colors of the graphic.</dd>
+			<dt>Spoils:</dt>
+			<dd><i>Experience</i> (0 to 9999999) and <i>Money</i> (0 to 999999) given by the monster, and <i>Item Drops</i>: the <i>Probability</i> (0% to 100%) and the "Configure Items" button, which opens the Items Dropped window (see below).</dd>
+			<dt>Critical Hits:</dt>
+			<dd>Check the box to enable critical hits, with a <i>Rate</i> in percent and a <i>Multiplier</i>. The option <i>Attacks often miss</i> is below.</dd>
+			<dt>Condition Resist and Attribute Resist:</dt>
+			<dd>Click an entry to change its resistance rank: A, B, C, D, E, then back to A (as in the <a href="database_classes.html">Classes tab</a>).</dd>
+			<dt>Battle Event and A.I.:</dt>
+			<dd>Their "Configure" buttons are not implemented yet: they only display a "Not Implemented" message.</dd>
+			<dt>Behavior:</dt>
+			<dd>The actions the monster can perform in battle, with the <i>Action</i>, its <i>Precondition</i> and its <i>Priority</i>. The "+" button adds an action, the "-" button removes the selected one, and a double-click edits it (see below).</dd>
+		</dl>
+		<h3>Behavior action</h3>
+		<img src="images/Database_MonsterBehavior.png"/><br/>
+		<dl>
+			<dt>Trigger:</dt>
+			<dd>The <i>Precondition</i> that must be met for the action: <i>None</i>, <i>Switch</i>, <i>Turns Elapsed</i>, <i>Monsters Present</i>, <i>Monster HP</i>, <i>Monster MP</i>, <i>Party Level Average</i> or <i>Party Exhaustion</i>; and its <i>Priority</i> (50 by default).</dd>
+			<dt>Action Turns Switch ON / OFF:</dt>
+			<dd>Check a box to turn a switch ON or OFF when the action is performed, and choose the switch with the button next to it.</dd>
+			<dt>Action:</dt>
+			<dd><b>Basic</b>: <i>Attack</i>, <i>Double Attack</i>, <i>Defend</i>, <i>Observe Battle</i>, <i>Charge Up</i>, <i>Self-Destruct</i>, <i>Escape</i> or <i>No Action</i>. <b>Skill</b>: one of the skills. <b>Transform</b>: another monster.</dd>
+			<dt>Animation:</dt>
+			<dd>A preview of the monster, in the pose chosen in the box below it.</dd>
+		</dl>
+		<h3>Items Dropped</h3>
+		<img src="images/Database_MonsterItemDrops.png"/><br/>
+		The items the monster can drop, each with a priority. Use the "+" and "-" buttons to add and remove items.
+		<br/>
+		<h2>Fran&#231;ais</h2>
+		Un monstre est un ennemi que le groupe peut affronter.
+		<dl>
+			<dt>Monsters (liste) :</dt>
+			<dd>La liste des monstres. Cliquer sur l'un d'eux affiche ses propri&#233;t&#233;s. Le bouton "Array Size" change le nombre de monstres.</dd>
+			<dt>Name (nom) :</dt>
+			<dd>Le nom du monstre s&#233;lectionn&#233;. Le modifier met aussi &#224; jour la liste.</dd>
+			<dt>Basic Stats (statistiques de base) :</dt>
+			<dd><i>Max HP</i> (1 &#224; 99999), <i>Max MP</i> (1 &#224; 9999), ainsi que <i>Attack</i>, <i>Defense</i>, <i>Wisdom</i> et <i>Agility</i> (1 &#224; 999 chacune).</dd>
+			<dt>Monster Graphic (graphisme du monstre) :</dt>
+			<dd><i>Monster Animation</i> choisit l'ensemble d'animations du monstre (voir l'<a href="database_monsteranimations.html">onglet Monster Animations</a>) ; sa pose d'attente est affich&#233;e dans l'aper&#231;u. <i>Transparent</i> et <i>Flying</i> (volant) sont des options, et <i>Hue Shift</i> (d&#233;calage de teinte, 0 &#224; 359) change les couleurs du graphisme.</dd>
+			<dt>Spoils (butin) :</dt>
+			<dd><i>Experience</i> (0 &#224; 9999999) et <i>Money</i> (0 &#224; 999999) donn&#233;s par le monstre, et <i>Item Drops</i> : la probabilit&#233; (<i>Probability</i>, 0 % &#224; 100 %) et le bouton "Configure Items", qui ouvre la fen&#234;tre Items Dropped (voir plus bas).</dd>
+			<dt>Critical Hits (coups critiques) :</dt>
+			<dd>Cocher la case active les coups critiques, avec un taux (<i>Rate</i>) en pourcentage et un multiplicateur (<i>Multiplier</i>). L'option <i>Attacks often miss</i> (attaques rat&#233;es fr&#233;quemment) se trouve juste dessous.</dd>
+			<dt>Condition Resist et Attribute Resist :</dt>
+			<dd>Cliquer sur une entr&#233;e change son rang de r&#233;sistance : A, B, C, D, E, puis retour &#224; A (comme dans l'<a href="database_classes.html">onglet Classes</a>).</dd>
+			<dt>Battle Event et A.I. :</dt>
+			<dd>Leurs boutons "Configure" ne sont pas encore impl&#233;ment&#233;s : ils affichent seulement un message "Not Implemented".</dd>
+			<dt>Behavior (comportement) :</dt>
+			<dd>Les actions que le monstre peut effectuer en combat, avec l'action (<i>Action</i>), sa condition pr&#233;alable (<i>Precondition</i>) et sa priorit&#233; (<i>Priority</i>). Le bouton "+" ajoute une action, le bouton "-" supprime celle qui est s&#233;lectionn&#233;e, et un double-clic la modifie (voir plus bas).</dd>
+		</dl>
+		<h3>Action de comportement</h3>
+		<img src="images/Database_MonsterBehavior.png"/><br/>
+		<dl>
+			<dt>Trigger (d&#233;clencheur) :</dt>
+			<dd>La condition pr&#233;alable (<i>Precondition</i>) &#224; remplir pour l'action : <i>None</i>, <i>Switch</i>, <i>Turns Elapsed</i> (tours &#233;coul&#233;s), <i>Monsters Present</i> (monstres pr&#233;sents), <i>Monster HP</i>, <i>Monster MP</i>, <i>Party Level Average</i> (niveau moyen du groupe) ou <i>Party Exhaustion</i> (&#233;puisement du groupe) ; et sa priorit&#233; (<i>Priority</i>, 50 par d&#233;faut).</dd>
+			<dt>Action Turns Switch ON / OFF :</dt>
+			<dd>Cocher une case active ou d&#233;sactive un interrupteur lorsque l'action est effectu&#233;e ; l'interrupteur se choisit avec le bouton situ&#233; &#224; c&#244;t&#233;.</dd>
+			<dt>Action :</dt>
+			<dd><b>Basic</b> : <i>Attack</i>, <i>Double Attack</i>, <i>Defend</i>, <i>Observe Battle</i>, <i>Charge Up</i>, <i>Self-Destruct</i>, <i>Escape</i> ou <i>No Action</i>. <b>Skill</b> : l'une des comp&#233;tences. <b>Transform</b> : un autre monstre.</dd>
+			<dt>Animation :</dt>
+			<dd>Un aper&#231;u du monstre, dans la pose choisie dans la liste situ&#233;e dessous.</dd>
+		</dl>
+		<h3>Items Dropped (objets laiss&#233;s)</h3>
+		<img src="images/Database_MonsterItemDrops.png"/><br/>
+		Les objets que le monstre peut laisser, chacun avec une priorit&#233;. Les boutons "+" et "-" ajoutent et retirent des objets.
+	</body>
+</html>

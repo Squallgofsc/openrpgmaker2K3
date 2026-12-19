@@ -1,0 +1,88 @@
+<html>
+	<head><link rel="stylesheet" type="text/css" href="style.css"/></head>
+	<body>
+		<span style="font-family: monospace; font-size: 12pt;">[<a href="userinterfaces.html">User Interfaces</a>]-&gt;[<a href="database.html">Database</a>]-&gt;[Common Events Tab]</span><br/><br/>
+		<h2>English</h2>
+		<img src="images/Database_CommonEventsTab.png"/><br/>
+		A common event is a list of event commands that is not attached to any map. A new project contains no
+		common events.
+		<dl>
+			<dt>Common Events:</dt>
+			<dd>
+				The list of common events. Clicking on one displays its properties to the right. The &quot;Array Size&quot;
+				button changes the number of common events (from 0 to 5000); a confirmation is requested before
+				any common event is deleted.
+			</dd>
+			<dt>Name:</dt>
+			<dd>The name of the selected common event. Changing it also updates the list.</dd>
+			<dt>Trigger:</dt>
+			<dd>
+				<b>Call</b>: the common event only runs when an event calls it (&quot;Call Common Event&quot; command).
+				<b>Automatic start</b>: it starts by itself and blocks other events while it runs.
+				<b>Parallel process</b>: it runs in parallel with other events.
+			</dd>
+			<dt>Only run while switch is ON:</dt>
+			<dd>When checked, the common event is tied to the switch chosen in the box on the right.</dd>
+			<dt>Event Commands:</dt>
+			<dd>
+				The commands of the common event. Double-click a line (or press Enter) to insert a command, press
+				Space to edit the selected command, and press Delete to remove it. The available commands are the
+				same as for map events.
+			</dd>
+			<dt>Reference map:</dt>
+			<dd>
+				Ten commands need a map to be configured: Call Map Event, Change Event Location, Conditional Branch,
+				Flash Sprite, Hide Layer, Show Layer, Move Event, Pan Screen, Show Battle Animation and Store Event ID.
+				In a common event they use the map currently selected in the Map Selector, shown on the line above the
+				command list. If no map is selected, or the selected map has been deleted, these commands are greyed
+				out and the ones already in the list cannot be edited until you select an existing map and reopen the
+				Database. Event IDs are not tied to that map: they are resolved at run time on the map that is active,
+				so prefer &quot;Hero&quot; or &quot;This Event&quot; when possible.
+			</dd>
+		</dl>
+		<b>Note:</b> the game engine is not implemented yet, so the trigger and the switch are saved but have no effect
+		for now.
+		<br/><br/>
+		<h2>Fran&ccedil;ais</h2>
+		Un &eacute;v&eacute;nement commun est une liste de commandes d'&eacute;v&eacute;nement qui n'est rattach&eacute;e &agrave; aucune carte. Un nouveau
+		projet ne contient aucun &eacute;v&eacute;nement commun.
+		<dl>
+			<dt>Common Events (liste) :</dt>
+			<dd>
+				La liste des &eacute;v&eacute;nements communs. Cliquer sur l'un d'eux affiche ses propri&eacute;t&eacute;s &agrave; droite. Le bouton
+				&quot;Array Size&quot; change le nombre d'&eacute;v&eacute;nements communs (de 0 &agrave; 5000) ; une confirmation est demand&eacute;e
+				avant toute suppression.
+			</dd>
+			<dt>Name (nom) :</dt>
+			<dd>Le nom de l'&eacute;v&eacute;nement commun s&eacute;lectionn&eacute;. Le modifier met aussi &agrave; jour la liste.</dd>
+			<dt>Trigger (d&eacute;clencheur) :</dt>
+			<dd>
+				<b>Call</b> : l'&eacute;v&eacute;nement commun ne s'ex&eacute;cute que lorsqu'un &eacute;v&eacute;nement l'appelle (commande
+				&quot;Call Common Event&quot;).
+				<b>Automatic start</b> : il d&eacute;marre de lui-m&ecirc;me et bloque les autres &eacute;v&eacute;nements pendant son ex&eacute;cution.
+				<b>Parallel process</b> : il s'ex&eacute;cute en parall&egrave;le des autres &eacute;v&eacute;nements.
+			</dd>
+			<dt>Only run while switch is ON (ex&eacute;cuter seulement si l'interrupteur est activ&eacute;) :</dt>
+			<dd>Lorsque la case est coch&eacute;e, l'&eacute;v&eacute;nement commun est li&eacute; &agrave; l'interrupteur choisi dans la liste de droite.</dd>
+			<dt>Event Commands (commandes d'&eacute;v&eacute;nement) :</dt>
+			<dd>
+				Les commandes de l'&eacute;v&eacute;nement commun. Double-cliquer sur une ligne (ou appuyer sur Entr&eacute;e) ins&egrave;re une
+				commande, la barre d'espace modifie la commande s&eacute;lectionn&eacute;e et la touche Suppr. la supprime. Les
+				commandes disponibles sont les m&ecirc;mes que pour les &eacute;v&eacute;nements de carte.
+			</dd>
+			<dt>Reference map (carte de r&eacute;f&eacute;rence) :</dt>
+			<dd>
+				Dix commandes ont besoin d'une carte pour &ecirc;tre configur&eacute;es : Call Map Event, Change Event Location,
+				Conditional Branch, Flash Sprite, Hide Layer, Show Layer, Move Event, Pan Screen, Show Battle Animation et
+				Store Event ID. Dans un &eacute;v&eacute;nement commun, elles utilisent la carte actuellement s&eacute;lectionn&eacute;e dans le Map
+				Selector, indiqu&eacute;e sur la ligne au-dessus de la liste des commandes. Si aucune carte n'est s&eacute;lectionn&eacute;e, ou
+				si la carte s&eacute;lectionn&eacute;e a &eacute;t&eacute; supprim&eacute;e, ces commandes sont gris&eacute;es et celles d&eacute;j&agrave; pr&eacute;sentes ne
+				peuvent pas &ecirc;tre modifi&eacute;es tant qu'une carte existante n'est pas s&eacute;lectionn&eacute;e et la Database rouverte. Les
+				identifiants d'&eacute;v&eacute;nement ne sont pas li&eacute;s &agrave; cette carte : ils sont r&eacute;solus &agrave; l'ex&eacute;cution sur la carte active,
+				donc privil&eacute;giez &quot;Hero&quot; (le h&eacute;ros) ou &quot;This Event&quot; (cet &eacute;v&eacute;nement) quand c'est possible.
+			</dd>
+		</dl>
+		<b>Remarque :</b> le moteur de jeu n'est pas encore impl&eacute;ment&eacute; ; le d&eacute;clencheur et l'interrupteur sont donc
+		enregistr&eacute;s mais n'ont aucun effet pour l'instant.
+	</body>
+</html>

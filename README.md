@@ -1,11 +1,12 @@
-# Open RPG Maker — Fork Qt5/SDL2 (non-officiel) / Unofficial Qt5/SDL2 Fork
+# Open RPG Maker 2K3 — Fork Qt6/SDL2 (non-officiel) / Unofficial Qt6/SDL2 Fork
 
 > 🇫🇷 Ceci est un fork **non-officiel** d'Open RPG Maker 0.2.3, remis à jour
-> pour fonctionner sur les systèmes modernes. Il n'est pas affilié à
-> l'auteur d'origine.
+> pour fonctionner sur les systèmes modernes, sous le nom **Open RPG Maker
+> 2K3** (version 0.2.5). Il n'est pas affilié à l'auteur d'origine.
 >
 > 🇬🇧 This is an **unofficial** fork of Open RPG Maker 0.2.3, updated to run
-> on modern systems. It is not affiliated with the original author.
+> on modern systems, under the name **Open RPG Maker 2K3** (version
+> 0.2.5). It is not affiliated with the original author.
 
 ---
 
@@ -22,7 +23,10 @@ modernes (Qt4 n'est plus disponible dans les dépôts des distributions
 récentes) ni via son moteur audio d'origine (FMOD, propriétaire).
 
 Ce fork corrige ces problèmes pour permettre à quiconque de continuer à
-faire tourner, tester et améliorer ce logiciel.
+faire tourner, tester et améliorer ce logiciel. Il s'appelle désormais
+**Open RPG Maker 2K3** ; sa numérotation (0.2.5) lui est propre et est
+indépendante de celle du projet d'origine, dont la dernière version est
+la 0.2.3.
 
 ### Attribution et licence
 
@@ -31,11 +35,45 @@ ultérieure, telle que publiée par l'auteur d'origine). Tout le mérite du
 travail de conception original revient à **Justin "Tuxinator" Davis**
 (tuxdavis@gmail.com) et aux contributeurs ayant participé à la création
 de tous les visuels et graphiques : krkrbs420, Andrés Montalvo alias
-Ingfrith et Gambit. Ce fork n'est ni approuvé ni supervisé par l'auteur
+Ingfrith et Gambit. Open RPG Maker 2K3 est le nouveau nom donné à ce fork. Ce fork n'est ni approuvé ni supervisé par l'auteur
 d'origine — c'est un travail de maintenance communautaire, publié dans
 le même esprit de partage que le projet initial.
 
 ### Historique des corrections apportées par ce fork
+
+**Portage Qt6**
+- Migration de `QRegExp` vers `QRegularExpression` et des validateurs associés
+- Remplacement de QtWebKit par `QTextBrowser` pour le manuel d'aide
+- Build `qmake6` et chemins des en-têtes UI et des plugins corrigés
+
+**Renommage en Open RPG Maker 2K3 (version 0.2.5)**
+- Nom d'affichage « Open RPG Maker 2K3 » (fenêtres, menus, messages,
+  manuel d'aide) et version 0.2.5
+- Exécutable `OpenRPGMaker2K3`, fichier de projet `OpenRPGMaker2K3.pro` et
+  archives `openrpgmaker2k3-0.2.5-…`
+- Dossier utilisateur `~/.OpenRPGMaker` renommé en `~/.OpenRPGMaker2K3`,
+  avec **migration automatique** au premier lancement (le dossier est
+  renommé s'il existe et que le nouveau n'existe pas encore) ; sous
+  Windows, le dossier est celui du profil utilisateur
+- Identifiants XML (par exemple `openrpgmaker-commonevent`) et extension
+  `.orpgmresource` **inchangés**, pour que les projets existants restent
+  lisibles
+- Mentions de l'auteur d'origine, licence GPL et crédits conservées ; image
+  de lancement modifiée (voir « Crédits »)
+- **Migration corrigée** : les chemins mémorisés dans `config.xml` (dossier
+  des projets, dernier projet ouvert) pointaient encore vers l'ancien
+  dossier, ce qui rendait les anciens projets introuvables et faisait créer
+  les nouveaux à un mauvais endroit. Ils sont maintenant convertis vers
+  `.OpenRPGMaker2K3` ; si un dossier de projet est choisi à la place du
+  dossier qui contient les projets, son dossier parent est utilisé
+- Les fenêtres de choix de dossier (ouvrir ou créer un projet) s'ouvrent
+  dans le dossier des projets, et le champ « Project Path » est mis à jour
+  après un parcours
+- Manuel d'aide : deux entrées d'index sans « / » initial (`Terrain::GridDepth`
+  et `MapSprites`) corrigées ; page « Using the World Map Generator »
+  rédigée (elle était vide)
+- Icône `openrpgmaker.ico` intégrée à l'exécutable Windows (`RC_ICONS`)
+- Logo de la boîte « À propos » : « Open RPG Maker 2K3 »
 
 **Portage Qt4 → Qt5**
 - Modules Qt manquants (`webkitwidgets`, `widgets`, `printsupport`) ajoutés
@@ -52,6 +90,19 @@ le même esprit de partage que le projet initial.
   interface publique identique à l'originale (aucun appelant à modifier)
 - Le dossier `fmodex/` (bibliothèque et en-têtes propriétaires) a été
   entièrement retiré du dépôt
+- `run.sh` nettoyé : il ne référence plus `fmodex/lib` et se lance depuis
+  n'importe quel dossier
+- `install_fmod.sh` (obsolète, copiait la bibliothèque FMOD retirée)
+  remplacé par `install_deps.sh`, qui installe les dépendances Debian/Ubuntu
+
+**Fonctionnalité implémentée par ce fork**
+- **Database > Common Events** (jamais implémenté par l'auteur d'origine) :
+  modèle de données (nom, déclencheur, interrupteur, commandes),
+  onglet complet et navigateur de commandes dédié. Les 10 commandes qui
+  exigent une carte utilisent la carte sélectionnée dans l'éditeur comme
+  carte de référence, et sont grisées si aucune carte valide n'existe.
+  Sans moteur de jeu, le déclencheur et l'interrupteur n'ont pas d'effet à
+  l'exécution. Détails et limites : `UNIMPLEMENTED_FEATURES.md`.
 
 **Bugs corrigés (trouvés lors de tests fonctionnels approfondis)**
 - **Crash mémoire** à l'import de tileset RM2K3 (`importrm2k3tileset.cpp`)
@@ -67,6 +118,28 @@ le même esprit de partage que le projet initial.
 - **Échec silencieux** de l'import "Monster" sur des images en vraie
   couleur : appel à `QImage::pixelIndex()` sans vérifier que l'image est
   bien en mode palette
+- **Préparation à Qt 6** : les 184 avertissements d'API dépréciées de Qt 5.15
+  (`QString::SkipEmptyParts`, `split()`, `QFlags` initialisé par `0`,
+  `QLineF::intersect`, `resetMatrix`, `QList::swap`, `QDir::operator=`) sont
+  éliminés avec leurs équivalents modernes (`Qt::SkipEmptyParts`,
+  `QGraphicsItem::GraphicsItemFlags()`, `intersects`, `resetTransform`,
+  `swapItemsAt`, `setPath`), au comportement identique. **Qt 5.14 ou plus
+  récent est maintenant requis**
+- Avertissements du compilateur Windows : trois `break` manquants ajoutés
+  dans `clipboard.cpp` et `MenuTableItem::getItemNode()` (classe inachevée)
+  renvoie désormais un nœud XML valide au lieu de ne rien renvoyer
+- **Plantage des générateurs de cartes aléatoires** (World Map, Dungeon-Like
+  Structure et Maze) : trois fonctions (`createContinent`, `fillArea` et
+  `generateMaze`) étaient récursives avec une profondeur proportionnelle à la
+  taille de la carte (jusqu'à plusieurs dizaines de milliers d'appels), ce qui
+  dépassait la pile de 1 Mo de Windows et fermait l'application sans message.
+  Elles sont réécrites de façon itérative (mêmes résultats pour une même
+  graine) et la pile de l'exécutable Windows est portée à 16 Mo
+- **Manuel d'aide inaccessible sous Windows** : l'URL des pages était
+  construite avec `"file://" + chemin`, si bien que la lettre de lecteur
+  (`C:`) était lue comme un nom d'hôte réseau (« chemin réseau introuvable »).
+  Corrigé avec `QUrl::fromLocalFile()` / `toLocalFile()` (`helpmanual.cpp`) ;
+  correctif à valider sous Windows
 - **Affichage incohérent** de la durée/position dans l'aperçu musical
   (`Tools > Listen to Music`) quand la vitesse de lecture n'est pas 100%
 - **Conditionnelle de compilation multiplateforme** jamais finalisée par
@@ -82,20 +155,21 @@ méthode de diagnostic) est disponible dans l'historique du dépôt et dans
 
 #### Linux
 
-Dépendances (exemple pour Ubuntu/Debian) :
+Dépendances (exemple pour Ubuntu/Debian ; le script `install_deps.sh`
+fournit les paquets ci-dessous) :
 ```sh
-sudo apt install build-essential qtbase5-dev qt5-qmake qtbase5-dev-tools \
-                  qttools5-dev-tools libqt5webkit5-dev \
+sudo apt install build-essential pkg-config qt6-base-dev qmake6 \
+                  qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools \
                   libsdl2-dev libsdl2-mixer-dev
 ```
 
 Compilation :
 ```sh
-cd openrpgmaker-0.2.3-source
-qmake OpenRPGMaker.pro
+cd openrpgmaker2k3-0.2.5-source
+qmake6 OpenRPGMaker2K3.pro
 make
 ```
-L'exécutable `OpenRPGMaker` est généré à la racine du projet.
+L'exécutable `OpenRPGMaker2K3` est généré à la racine du projet.
 
 #### Windows
 
@@ -105,9 +179,9 @@ détaille pas à pas l'installation des outils et la compilation.
 #### macOS
 
 ```sh
-brew install qt@5 sdl2 sdl2_mixer
-cd openrpgmaker-0.2.3-source
-/usr/local/opt/qt@5/bin/qmake OpenRPGMaker.pro
+brew install qt6 sdl2 sdl2_mixer
+cd openrpgmaker2k3-0.2.5-source
+qmake6 OpenRPGMaker2K3.pro
 make
 ```
 Un exécutable macOS n'a pas pu être produit ni testé par ce fork (aucun
@@ -126,8 +200,9 @@ venir :
   d'origine, à aucune version connue du projet. L'éditeur permet de
   construire un jeu complet, mais aucun moyen de le lancer/tester
   n'existe actuellement.
-- **Database > Common Events** et **Database > Monster Groups** : jamais
-  implémentés ("Not Yet Implemented" affiché à l'écran).
+- **Database > Monster Groups** : jamais implémenté ("Not Yet Implemented"
+  affiché à l'écran). *(Common Events est désormais implémenté, avec
+  quelques limites : voir `UNIMPLEMENTED_FEATURES.md`.)*
 - **Menu Project > Create Game Disk** : jamais implémenté (fonction vide
   dans le code).
 - **Import externe** : plusieurs plugins échouent silencieusement (sans
@@ -138,6 +213,11 @@ venir :
   Ace, MV, MZ) : création de 2 projets basés sur ce fork et visant à
   reproduire les fonctionnalités des générations plus récentes de RPG
   Maker. Piste lointaine, non engagée.
+- **Manuel d'aide (Help Manual)** : les 17 onglets implémentés de la
+  Database sont documentés (Monster Groups, non implémenté, est signalé
+  comme tel). Reste à rédiger : les tutoriels (la page « General
+  Tutorials » n'est qu'un espace réservé). Les nouvelles pages sont
+  rédigées en anglais et en français.
 - **Traduction française de l'interface** + sélecteur de langue : faisable
   et bien cadré (l'interface est déjà structurée pour l'internationalisation
   Qt), non encore réalisé.
@@ -157,7 +237,9 @@ current distribution repositories), nor did its original audio backend
 (FMOD, proprietary).
 
 This fork fixes these issues so that anyone can keep running, testing,
-and improving this software.
+and improving this software. It is now called **Open RPG Maker 2K3**; its
+version numbering (0.2.5) is its own and independent of the original
+project's, whose last version is 0.2.3.
 
 ### Attribution and license
 
@@ -165,12 +247,45 @@ This project remains under the **GNU General Public License** (GPLv2 or
 later, as published by the original author). All credit for the original
 design work belongs to **Justin "Tuxinator" Davis** (tuxdavis@gmail.com)
 and the contributors who took part in creating all the visuals and
-graphics: krkrbs420, Andrés Montalvo aka Ingfrith, and Gambit. This fork
+graphics: krkrbs420, Andrés Montalvo aka Ingfrith, and Gambit. Open RPG Maker 2K3 is the new name given to this fork. This fork
 is neither endorsed nor supervised by the original author — it is a
 community maintenance effort, published in the same spirit of sharing as
 the original project.
 
 ### History of corrections made by this fork
+
+**Qt6 port**
+- Migrated `QRegExp` to `QRegularExpression` and the associated validators
+- Replaced QtWebKit with `QTextBrowser` for the help manual
+- Fixed the `qmake6` build and UI header/plugin paths
+
+**Rename to Open RPG Maker 2K3 (version 0.2.5)**
+- Display name "Open RPG Maker 2K3" (windows, menus, messages, help
+  manual) and version 0.2.5
+- Executable `OpenRPGMaker2K3`, project file `OpenRPGMaker2K3.pro` and
+  archives `openrpgmaker2k3-0.2.5-…`
+- User folder `~/.OpenRPGMaker` renamed to `~/.OpenRPGMaker2K3`, with an
+  **automatic migration** at first launch (the folder is renamed if it
+  exists and the new one does not exist yet); on Windows, the folder is in
+  the user profile
+- XML identifiers (for example `openrpgmaker-commonevent`) and the
+  `.orpgmresource` extension are **unchanged**, so that existing projects
+  stay readable
+- Original author mentions, GPL license and credits kept; splash screen
+  modified (see "Credits")
+- **Migration fixed**: the paths saved in `config.xml` (projects folder,
+  last opened project) still pointed to the old folder, which made the old
+  projects impossible to find and made new ones be created in the wrong
+  place. They are now converted to `.OpenRPGMaker2K3`; if a project folder
+  is chosen instead of the folder that contains the projects, its parent
+  folder is used
+- The folder choice windows (open or create a project) now open in the
+  projects folder, and the "Project Path" field is updated after browsing
+- Help manual: two index entries without a leading "/" (`Terrain::GridDepth`
+  and `MapSprites`) fixed; the "Using the World Map Generator" page was
+  written (it was empty)
+- `openrpgmaker.ico` icon embedded in the Windows executable (`RC_ICONS`)
+- Logo of the "About" window: "Open RPG Maker 2K3"
 
 **Qt4 → Qt5 port**
 - Missing Qt modules (`webkitwidgets`, `widgets`, `printsupport`) added to
@@ -188,6 +303,18 @@ license)**
   exact same public interface as the original (no caller code changed)
 - The `fmodex/` directory (proprietary library and headers) has been
   entirely removed from the repository
+- `run.sh` cleaned up: it no longer references `fmodex/lib` and can be
+  launched from any directory
+- `install_fmod.sh` (obsolete, copied the removed FMOD library) replaced by
+  `install_deps.sh`, which installs the Debian/Ubuntu dependencies
+
+**Feature implemented by this fork**
+- **Database > Common Events** (never implemented by the original
+  author): data model (name, trigger, switch, commands), a complete tab
+  and a dedicated command browser. The 10 commands that need a map use the
+  map selected in the editor as a reference map, and are greyed out when
+  no valid map exists. Without a game engine, the trigger and the switch
+  have no runtime effect. Details and limits: `UNIMPLEMENTED_FEATURES.md`.
 
 **Bugs fixed (found through extensive functional testing)**
 - **Memory corruption crash** when importing an RM2K3 tileset
@@ -202,6 +329,27 @@ license)**
 - **Silent failure** of the "Monster" importer on truecolor images: a
   call to `QImage::pixelIndex()` without checking that the source image
   is actually in palette mode
+- **Qt 6 preparation**: the 184 deprecated-API warnings of Qt 5.15
+  (`QString::SkipEmptyParts`, `split()`, `QFlags` initialized with `0`,
+  `QLineF::intersect`, `resetMatrix`, `QList::swap`, `QDir::operator=`) are
+  removed with their modern equivalents (`Qt::SkipEmptyParts`,
+  `QGraphicsItem::GraphicsItemFlags()`, `intersects`, `resetTransform`,
+  `swapItemsAt`, `setPath`), with identical behavior. **Qt 5.14 or newer is
+  now required**
+- Windows compiler warnings: three missing `break` statements added in
+  `clipboard.cpp`, and `MenuTableItem::getItemNode()` (unfinished class) now
+  returns a valid XML node instead of returning nothing
+- **Crash of the random map generators** (World Map, Dungeon-Like Structure
+  and Maze): three functions (`createContinent`, `fillArea` and
+  `generateMaze`) were recursive with a depth proportional to the map size
+  (up to tens of thousands of calls), which exceeded the 1 MB Windows stack
+  and closed the application without any message. They were rewritten
+  iteratively (same results for a given seed) and the stack of the Windows
+  executable was raised to 16 MB
+- **Help manual unreachable on Windows**: page URLs were built as
+  `"file://" + path`, so the drive letter (`C:`) was read as a network host
+  name ("network path not found"). Fixed with `QUrl::fromLocalFile()` /
+  `toLocalFile()` (`helpmanual.cpp`); fix still to be validated on Windows
 - **Inconsistent duration/position display** in the music preview
   (`Tools > Listen to Music`) when playback speed isn't 100%
 - **Cross-platform build conditional** never finished by the original
@@ -217,20 +365,21 @@ method) are available in the repository history and in
 
 #### Linux
 
-Dependencies (Ubuntu/Debian example):
+Dependencies (Ubuntu/Debian example; the `install_deps.sh` script
+installs the packages below):
 ```sh
-sudo apt install build-essential qtbase5-dev qt5-qmake qtbase5-dev-tools \
-                  qttools5-dev-tools libqt5webkit5-dev \
+sudo apt install build-essential pkg-config qt6-base-dev qmake6 \
+                  qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools \
                   libsdl2-dev libsdl2-mixer-dev
 ```
 
 Build:
 ```sh
-cd openrpgmaker-0.2.3-source
-qmake OpenRPGMaker.pro
+cd openrpgmaker2k3-0.2.5-source
+qmake6 OpenRPGMaker2K3.pro
 make
 ```
-The `OpenRPGMaker` executable is produced at the project root.
+The `OpenRPGMaker2K3` executable is produced at the project root.
 
 #### Windows
 
@@ -241,9 +390,9 @@ by step.
 #### macOS
 
 ```sh
-brew install qt@5 sdl2 sdl2_mixer
-cd openrpgmaker-0.2.3-source
-/usr/local/opt/qt@5/bin/qmake OpenRPGMaker.pro
+brew install qt6 sdl2 sdl2_mixer
+cd openrpgmaker2k3-0.2.5-source
+qmake6 OpenRPGMaker2K3.pro
 make
 ```
 A macOS executable could not be produced or tested by this fork (no Mac
@@ -261,8 +410,9 @@ updates are made:
 - **Game engine** (`src/engine`): never implemented by the original
   author, at any known version of the project. The editor lets you build
   a complete game, but there is currently no way to run or test it.
-- **Database > Common Events** and **Database > Monster Groups**: never
-  implemented ("Not Yet Implemented" shown on screen).
+- **Database > Monster Groups**: never implemented ("Not Yet Implemented"
+  shown on screen). *(Common Events is now implemented, with a few
+  limits: see `UNIMPLEMENTED_FEATURES.md`.)*
 - **Project menu > Create Game Disk**: never implemented (empty function
   body in the code).
 - **External import**: several plugins fail silently (no error message)
@@ -272,6 +422,10 @@ updates are made:
   creation of 2 projects based on this fork, aiming to reproduce the
   features of newer RPG Maker generations. A distant possibility, not
   currently pursued.
+- **Help Manual**: the 17 implemented Database tabs are documented
+  (Monster Groups, not implemented, is flagged as such). Still to be
+  written: the tutorials (the "General Tutorials" page is only a
+  placeholder). New pages are written in English and French.
 - **French UI translation** + language selector: feasible and
   well-scoped (the UI is already structured for Qt internationalization),
   not yet implemented.
@@ -285,9 +439,28 @@ updates are made:
   Gambit
 - **Icônes / Icons :** thème CrystalSVG de KDE / KDE's CrystalSVG icon
   theme
-- **Fork Qt5/SDL2 :** voir l'historique Git / see Git history
+- **Fork Qt6/SDL2 :** voir l'historique Git / see Git history
 - **Corrections et modifications de code de ce fork / This fork's code
   changes and fixes :** rédigées par Claude (Anthropic) / written by
   Claude (Anthropic)
+
+- **Image de lancement / Splash screen :** voir ci-dessous / see below
+
+**Image de lancement (`src/editor/images/splashScreen.png`)** : l'image
+d'origine provient du projet Open RPG Maker de Justin « Tuxinator » Davis
+(GPL) ; son illustratrice ou illustrateur n'est pas nommé dans les fichiers
+du projet. La version fournie ici a été modifiée par Claude (Anthropic)
+pour ce fork : le numéro de version est passé à « 0.2.5 » et une plaque de
+bois « 2K3 », générée par programmation, a été ajoutée. Le lettrage « Open
+RPG Maker », les personnages et le dragon sont ceux de l'image d'origine,
+non modifiés.
+
+**Splash screen (`src/editor/images/splashScreen.png`)**: the original
+image comes from Justin "Tuxinator" Davis's Open RPG Maker project (GPL);
+its illustrator is not named in the project files. The version provided
+here was modified by Claude (Anthropic) for this fork: the version number
+was changed to "0.2.5" and a programmatically generated wooden "2K3" plaque
+was added. The "Open RPG Maker" lettering, the characters and the dragon
+are those of the original image, unmodified.
 
 Licence / License : **GNU GPL v2 or later** — voir `COPYING`.

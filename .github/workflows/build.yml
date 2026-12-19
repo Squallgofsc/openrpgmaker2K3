@@ -1,0 +1,35 @@
+name: Build Qt6
+
+on:
+  push:
+    branches:
+      - 'vibe/**'
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential pkg-config qt6-base-dev qmake6 \
+            qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools \
+            libsdl2-dev libsdl2-mixer-dev
+
+      - name: Create build directory
+        run: mkdir -p build
+
+      - name: Configure
+        working-directory: build
+        run: qmake6 ../OpenRPGMaker2K3.pro
+
+      - name: Build
+        working-directory: build
+        run: make -j2
