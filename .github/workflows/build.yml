@@ -88,16 +88,16 @@ jobs:
       - name: Setup MSYS2
         uses: msys2/setup-msys2@v2
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           update: true
           install: >-
             make
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-qt6-base
-            mingw-w64-x86_64-qt6-tools
-            mingw-w64-x86_64-SDL2
-            mingw-w64-x86_64-SDL2_mixer
-            mingw-w64-x86_64-pkg-config
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-qt6-base
+            mingw-w64-ucrt-x86_64-qt6-tools
+            mingw-w64-ucrt-x86_64-sdl2-compat
+            mingw-w64-ucrt-x86_64-sdl2-mixer
+            mingw-w64-ucrt-x86_64-pkg-config
 
       - name: Build and check Windows
         shell: msys2 {0}
@@ -116,12 +116,12 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install dependencies
-        run: brew install qt@6 sdl2 sdl2_mixer pkg-config
+        run: brew install qt@6 sdl2 sdl2_mixer readline pkg-config
 
       - name: Build and check macOS
         run: |
           export PATH="$(brew --prefix qt@6)/bin:$PATH"
-          export PKG_CONFIG_PATH="$(brew --prefix qt@6)/lib/pkgconfig:$(brew --prefix sdl2)/lib/pkgconfig:$(brew --prefix sdl2_mixer)/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+          export PKG_CONFIG_PATH="$(brew --prefix qt@6)/lib/pkgconfig:$(brew --prefix sdl2)/lib/pkgconfig:$(brew --prefix sdl2_mixer)/lib/pkgconfig:$(brew --prefix readline)/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
           mkdir -p build
           cd build
           qmake6 ../OpenRPGMaker2K3.pro
