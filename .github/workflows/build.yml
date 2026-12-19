@@ -35,5 +35,95 @@ jobs:
         working-directory: build
         run: make -j2
 
+      - name: Random map generator regression tests
+        run: bash tests/run_randommap_tests.sh build
+        env:
+          QT_QPA_PLATFORM: offscreen
+
+      - name: Importer and XML data tests
+        run: bash tests/run_importer_tests.sh build
+        env:
+          QT_QPA_PLATFORM: offscreen
+
+      - name: Engine functional tests
+        run: bash tests/run_engine_tests.sh
+        env:
+          QT_QPA_PLATFORM: offscreen
+
+      - name: UI smoke tests
+        run: bash tests/run_ui_tests.sh build
+        env:
+          QT_QPA_PLATFORM: offscreen
+
       - name: Check engine project data
         run: QT_QPA_PLATFORM=offscreen ./OpenRPGMaker2K3Engine --check data/xmlfiles
+
+  sanitizer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential pkg-config qt6-base-dev qmake6 \
+            qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools \
+            libsdl2-dev libsdl2-mixer-dev
+
+      - name: Build and test with ASan/UBSan
+        run: bash tests/run_sanitizer_tests.sh build-sanitizer
+        env:
+          QT_QPA_PLATFORM: offscreen
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup MSYS2
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: >-
+            make
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-qt6-base
+            mingw-w64-x86_64-qt6-tools
+            mingw-w64-x86_64-SDL2
+            mingw-w64-x86_64-SDL2_mixer
+            mingw-w64-x86_64-pkg-config
+
+      - name: Build and check Windows
+        shell: msys2 {0}
+        run: |
+          mkdir -p build
+          cd build
+          qmake6 ../OpenRPGMaker2K3.pro
+          make -j2
+          QT_QPA_PLATFORM=offscreen ../OpenRPGMaker2K3Engine.exe --check ../data/xmlfiles
+
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: brew install qt@6 sdl2 sdl2_mixer pkg-config
+
+      - name: Build and check macOS
+        run: |
+          export PATH="$(brew --prefix qt@6)/bin:$PATH"
+          export PKG_CONFIG_PATH="$(brew --prefix qt@6)/lib/pkgconfig:$(brew --prefix sdl2)/lib/pkgconfig:$(brew --prefix sdl2_mixer)/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+          mkdir -p build
+          cd build
+          qmake6 ../OpenRPGMaker2K3.pro
+          make -j2
+          QT_QPA_PLATFORM=offscreen ../OpenRPGMaker2K3Engine --check ../data/xmlfiles
