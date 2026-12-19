@@ -205,10 +205,9 @@ venir :
   n'existe actuellement.
 - **Menu Project > Create Game Disk** : jamais implémenté (fonction vide
   dans le code).
-- **Import externe** : plusieurs plugins échouent silencieusement (sans
-  message d'erreur) sur des images ne respectant pas exactement le
-  format RM2K3 classique attendu — à améliorer avec un vrai retour
-  utilisateur.
+- **Import externe** : les images illisibles ou de dimensions incorrectes
+  sont désormais signalées par un message d'erreur. La traduction des
+  messages reste à faire.
 - **Fonctionnalités des générations RPG Maker plus récentes** (VX, VX
   Ace, MV, MZ) : création de 2 projets basés sur ce fork et visant à
   reproduire les fonctionnalités des générations plus récentes de RPG
@@ -415,9 +414,8 @@ updates are made:
   a complete game, but there is currently no way to run or test it.
 - **Project menu > Create Game Disk**: never implemented (empty function
   body in the code).
-- **External import**: several plugins fail silently (no error message)
-  on images that don't exactly match the expected classic RM2K3
-  format/dimensions — needs proper user feedback.
+- **External import**: unreadable images and incorrect dimensions now
+  produce an error message. Message translation is still pending.
 - **Features from newer RPG Maker generations** (VX, VX Ace, MV, MZ):
   creation of 2 projects based on this fork, aiming to reproduce the
   features of newer RPG Maker generations. A distant possibility, not

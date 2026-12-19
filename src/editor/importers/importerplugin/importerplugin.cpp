@@ -78,8 +78,26 @@ void ImporterPlugin::drawImage(QImage src, QRect srcRect, QImage &dst, QPoint ds
 	}
 }
 
+bool ImporterPlugin::validateImage(const QImage &image, const QString &fileLocation, const QString &imageType, int expectedWidth, int expectedHeight)
+{
+	if (image.isNull())
+	{
+		QMessageBox::critical(0, "Import Error", QString("Failed to load the %1 image \"%2\".").arg(imageType, fileLocation));
+		return false;
+	}
+	if (expectedWidth > 0 && expectedHeight > 0 && (image.width() != expectedWidth || image.height() != expectedHeight))
+	{
+		QMessageBox::warning(0, "Import Error", QString("Invalid %1 image dimensions for \"%2\".\nExpected %3 x %4 pixels, got %5 x %6 pixels.")
+			.arg(imageType, fileLocation).arg(expectedWidth).arg(expectedHeight).arg(image.width()).arg(image.height()));
+		return false;
+	}
+	return true;
+}
+
 bool ImporterPlugin::isImageEmpty(QImage image)
 {
+	if (image.isNull() || image.width() == 0 || image.height() == 0)
+		return true;
 	QRgb pixel, firstPixel = image.pixel(0, 0);
 	for (int y = 0; y < image.height(); ++y)
 	{

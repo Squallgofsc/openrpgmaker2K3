@@ -51,6 +51,8 @@ QString ImportRM2K3Background::getImporterDescription()
 void ImportRM2K3Background::importRM2K3Background(QString fileLocation)
 {
 	QImage background = QImage(fileLocation);
+	if (!validateImage(background, fileLocation, "Background"))
+		return;
 	QString backgroundLocation = ProjectData::projectLocation + "/images/backgrounds/" + QFileInfo(fileLocation).baseName() + ".png";
 	background.scaled(background.width() * 2, background.height() * 2).save(backgroundLocation);
 }

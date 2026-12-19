@@ -60,7 +60,7 @@ void ImportRM2K3Tileset::importRM2K3Tileset(QString fileLocation)
 	QImage animatedTileImage = QImage(64, 16, QImage::Format_ARGB32);
 	QImage autoTileImage = QImage(16, 80, QImage::Format_ARGB32);
 	QImage animatedAutoTileImage = QImage(48, 80, QImage::Format_ARGB32);
-	if (tilesetImage.width() != 480 || tilesetImage.height() != 256)
+	if (!validateImage(tilesetImage, fileLocation, "Tileset", 480, 256))
 		return;
 	QDir(ProjectData::projectLocation + "/images/tiles").mkdir(QFileInfo(fileLocation).baseName());
 	tilesetLocation = ProjectData::projectLocation + "/images/tiles/" + QFileInfo(fileLocation).baseName();

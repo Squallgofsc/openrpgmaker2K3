@@ -38,6 +38,7 @@ class ImporterPlugin : public QObject, ImporterPluginInterface
 		virtual QString getImporterDescription() = 0;
 	protected:
 		void drawImage(QImage src, QRect srcRect, QImage &dst, QPoint dstPoint, unsigned int src_tcolor);
+		bool validateImage(const QImage &image, const QString &fileLocation, const QString &imageType, int expectedWidth=0, int expectedHeight=0);
 		bool isImageEmpty(QImage image);
 		void copyDirectory(QString dirLocation, QString newLocation);
 		void copyFile(QString fileLocation, QString newLocation);

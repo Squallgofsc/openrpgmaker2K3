@@ -53,6 +53,11 @@ void ImportRM2K3Monster::importRM2K3Monster(QString fileLocation)
 {
 	MonsterAnimation *animation = new MonsterAnimation;
 	QImage oldImage = QImage(fileLocation);
+	if (!validateImage(oldImage, fileLocation, "Monster"))
+	{
+		delete animation;
+		return;
+	}
 	QImage newImage = QImage(oldImage.width(), oldImage.height(), QImage::Format_ARGB32);
 	QString monsterLocation = ProjectData::projectLocation + "/images/monsters/" + QFileInfo(fileLocation).baseName() + ".png";
 	for (int y = 0; y < oldImage.height(); ++y)

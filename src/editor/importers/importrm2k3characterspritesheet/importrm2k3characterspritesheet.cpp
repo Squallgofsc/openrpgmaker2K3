@@ -53,7 +53,7 @@ void ImportRM2K3CharacterSpriteSheet::importRM2K3CharacterSpriteSheet(QString fi
 	QString characterLocation;
 	QImage spriteSheet = QImage(fileLocation);
 	QImage characterSheet = QImage(72, 128, QImage::Format_ARGB32);
-	if (spriteSheet.width() != 288 || spriteSheet.height() != 256)
+	if (!validateImage(spriteSheet, fileLocation, "Character Sprite Sheet", 288, 256))
 		return;
 	characterLocation = ProjectData::projectLocation + "/images/sprites/" + QFileInfo(fileLocation).baseName();
 	drawImage(spriteSheet, QRect(0, 0, 72, 128), characterSheet, QPoint(0, 0), 0);

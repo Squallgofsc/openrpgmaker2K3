@@ -54,7 +54,7 @@ void ImportRM2K3BattleCharacter::importRM2K3BattleCharacter(QString fileLocation
 	QString characterLocation;
 	QImage spriteSheet = QImage(fileLocation);
 	QImage battleCharacter = QImage(144, 48, QImage::Format_ARGB32);
-	if (spriteSheet.width() != 144 || spriteSheet.height() != 384)
+	if (!validateImage(spriteSheet, fileLocation, "Battle Character", 144, 384))
 		return;
 	QDir(ProjectData::projectLocation + "/images/battlecharacters").mkdir(QFileInfo(fileLocation).baseName());
 	characterLocation = ProjectData::projectLocation + "/images/battlecharacters/" + QFileInfo(fileLocation).baseName();

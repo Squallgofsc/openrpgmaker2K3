@@ -178,36 +178,24 @@ plateformes nécessitent une compilation sur une vraie machine Windows/Mac.
 
 ---
 
-## 5. Import externe : échecs silencieux sans retour utilisateur
+## 5. Import externe : erreurs d'image explicites — CORRIGÉ
 
-**Statut : lacune UX, jamais traitée par l'auteur d'origine.**
+**Statut : corrigé par ce fork.**
 
-Testé lors de la revue systématique des 7 plugins d'import RM2K3 (point 3
-du plan de test). Trois plugins peuvent échouer **complètement
-silencieusement** — aucun message d'erreur, aucun avertissement — quand
-l'image fournie ne correspond pas exactement au format/dimensions RM2K3
-classique attendu :
+Le helper partagé `ImporterPlugin::validateImage()` vérifie maintenant que
+l'image a pu être chargée et, lorsque c'est nécessaire, que ses dimensions
+correspondent au format RM2K3 attendu. Les plugins Battle Character, Face
+Set, Character Sprite Sheet et Tileset affichent une erreur avec les
+dimensions attendues et obtenues au lieu de retourner silencieusement.
 
-- **Monster** : bug de code confirmé — `importrm2k3monster.cpp:62` appelle
-  `QImage::pixelIndex()` sans vérifier que l'image source est bien en mode
-  palette (`depth() <= 8`), contrairement au helper partagé
-  `ImporterPlugin::drawImage()` qui fait cette vérification correctement.
-  Sur une image en vraie couleur (24/32-bit), `pixelIndex()` échoue et
-  retourne toujours 0, ce qui fait que tous les pixels sont traités comme
-  transparents ; l'image résultante est alors jugée "vide" par
-  `isImageEmpty()` et la sauvegarde est silencieusement sautée. **Confirmé
-  fonctionnel avec une image à palette réelle** (test avec PNG 8-bit
-  indexé réussi).
-- **Battle Character** et **Face Set** : échec silencieux constaté avec
-  une image de test ne respectant pas les dimensions/décalages fixes
-  attendus (le découpage par rectangles codés en dur lit alors des zones
-  hors limites ou non pertinentes, produisant une image jugée "vide").
+Monster et Background signalent également une image illisible. Battle
+Animation refuse les dimensions nulles ou non multiples de 96 pixels avec
+un message explicite. `isImageEmpty()` gère aussi les images nulles sans
+accéder à un pixel invalide. Le bug `pixelIndex()` de Monster est protégé
+par un test de profondeur d'image (`depth() <= 8`) avant son appel.
 
-Dans tous les cas, l'utilisateur ne reçoit **aucune indication** que
-l'import a échoué — le dialogue se ferme normalement comme en cas de
-succès. À corriger : (a) le bug `pixelIndex()` de Monster, et (b) ajouter
-un message d'erreur explicite quand `isImageEmpty()` bloque une
-sauvegarde, pour tous les plugins concernés.
+**Limite connue :** les messages sont actuellement en anglais ; la
+traduction complète de l'interface reste à faire.
 
 ---
 
@@ -627,32 +615,24 @@ real Windows/Mac machine.
 
 ---
 
-## 5. External import: silent failures with no user feedback
+## 5. External import: explicit image errors — FIXED
 
-**Status: UX gap, never addressed by the original author.**
+**Status: fixed by this fork.**
 
-Found during the systematic review of the 7 RM2K3 import plugins. Three
-plugins can fail **completely silently** (no error message, no warning)
-when the supplied image does not exactly match the expected classic RM2K3
-format/dimensions:
+The shared `ImporterPlugin::validateImage()` helper now checks that an
+image could be loaded and, when required, that its dimensions match the
+expected RM2K3 format. Battle Character, Face Set, Character Sprite Sheet,
+and Tileset display an error containing the expected and actual dimensions
+instead of returning silently.
 
-- **Monster**: confirmed code bug. `importrm2k3monster.cpp:62` calls
-  `QImage::pixelIndex()` without checking that the source image is in
-  palette mode (`depth() <= 8`), unlike the shared helper
-  `ImporterPlugin::drawImage()` which checks it correctly. On a truecolor
-  (24/32-bit) image, `pixelIndex()` fails and always returns 0, so every
-  pixel is treated as transparent; the resulting image is then judged
-  "empty" by `isImageEmpty()` and the save is silently skipped.
-  **Confirmed working with a real palette image** (8-bit indexed PNG).
-- **Battle Character** and **Face Set**: silent failure seen with a test
-  image that does not match the expected fixed dimensions/offsets (the
-  hardcoded rectangle slicing then reads out-of-bounds or irrelevant
-  areas, producing an image judged "empty").
+Monster and Background also report unreadable images. Battle Animation
+rejects zero or non-96-pixel-multiple dimensions with an explicit message.
+`isImageEmpty()` handles null images without accessing an invalid pixel.
+The Monster `pixelIndex()` call is guarded by an image-depth check
+(`depth() <= 8`) before use.
 
-In every case the user gets **no indication** that the import failed; the
-dialog closes as it would on success. To fix: (a) the Monster
-`pixelIndex()` bug, and (b) add an explicit error message when
-`isImageEmpty()` blocks a save, for all affected plugins.
+**Known limitation:** messages are currently in English; full UI translation
+is still pending.
 
 ---
 

@@ -22,6 +22,7 @@
 #include <QImage>
 #include <QFileInfo>
 #include <QDir>
+#include <QMessageBox>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -52,6 +53,15 @@ QString ImportRM2K3BattleAnimation::getImporterDescription()
 void ImportRM2K3BattleAnimation::importRM2K3BattleAnimation(QString fileLocation)
 {
 	QImage battleAnimationSheet = QImage(fileLocation);
+	if (!validateImage(battleAnimationSheet, fileLocation, "Battle Animation"))
+		return;
+	if (battleAnimationSheet.width() == 0 || battleAnimationSheet.height() == 0
+		|| battleAnimationSheet.width() % 96 != 0 || battleAnimationSheet.height() % 96 != 0)
+	{
+		QMessageBox::warning(0, "Import Error", QString("Invalid Battle Animation image dimensions for \"%1\".\nWidth and height must be nonzero multiples of 96 pixels, got %2 x %3 pixels.")
+			.arg(fileLocation).arg(battleAnimationSheet.width()).arg(battleAnimationSheet.height()));
+		return;
+	}
 	QImage battleAnimation = QImage(96, 96, QImage::Format_ARGB32);
 	QString battleAnimationLocation;
 	int battleAnimationSheetWidth = battleAnimationSheet.width() / 96;
