@@ -51,7 +51,7 @@ qmake6 OpenRPGMaker2K3.pro
 mingw32-make -j4
 ```
 
-Si `qmake6` n’est pas disponible dans l’installation, utiliser `qmake`. L’exécutable `OpenRPGMaker2K3.exe` et les plugins d’import sont générés dans le dépôt.
+Si `qmake6` n’est pas disponible dans l’installation, utiliser `qmake`. L’exécutable `OpenRPGMaker2K3.exe`, le moteur `OpenRPGMaker2K3Engine.exe` et les plugins d’import sont générés dans le dépôt.
 
 ### 5. Préparer une version autonome
 
@@ -126,7 +126,7 @@ qmake6 OpenRPGMaker2K3.pro
 mingw32-make -j4
 ```
 
-If `qmake6` is unavailable, use `qmake`. The build produces `OpenRPGMaker2K3.exe` and the import plugins in the repository.
+If `qmake6` is unavailable, use `qmake`. The build produces `OpenRPGMaker2K3.exe`, the `OpenRPGMaker2K3Engine.exe` engine, and the import plugins in the repository.
 
 ### 5. Create a standalone distribution
 
