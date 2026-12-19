@@ -3,8 +3,9 @@ TARGET = importerplugin
 DEPENDPATH += .
 INCLUDEPATH += ../../
 DEFINES += VERSION=\\\"0.2.5\\\" TODO_LEVEL=0 FILE_FORMAT_VERSION=3
-CONFIG += debug staticlib
+CONFIG += debug staticlib link_pkgconfig
 QT += widgets
+PKGCONFIG += sdl2 SDL2_mixer
 DESTDIR = ../
 contains(QT_ARCH, x86_64) {
 	DEFINES += ARCH_TYPE=\\\"64\\\"
