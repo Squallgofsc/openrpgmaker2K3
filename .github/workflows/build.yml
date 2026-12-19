@@ -116,12 +116,12 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install dependencies
-        run: brew install qt@6 sdl2 sdl2_mixer readline pkg-config
+        run: brew install qtbase qttools sdl2 sdl2_mixer readline pkg-config
 
       - name: Build and check macOS
         run: |
-          export PATH="$(brew --prefix qt@6)/bin:$PATH"
-          export PKG_CONFIG_PATH="$(brew --prefix qt@6)/lib/pkgconfig:$(brew --prefix sdl2)/lib/pkgconfig:$(brew --prefix sdl2_mixer)/lib/pkgconfig:$(brew --prefix readline)/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+          export PATH="$(brew --prefix qtbase)/bin:$PATH"
+          export PKG_CONFIG_PATH="$(brew --prefix qtbase)/lib/pkgconfig:$(brew --prefix sdl2)/lib/pkgconfig:$(brew --prefix sdl2_mixer)/lib/pkgconfig:$(brew --prefix readline)/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
           mkdir -p build
           cd build
           qmake6 ../OpenRPGMaker2K3.pro
