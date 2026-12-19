@@ -1,0 +1,19 @@
+Editor - Linux
+    Run ./compile.sh from the repository root.
+    Arguments passed to compile.sh are forwarded to make.
+
+Editor - Windows
+    See BUILD_WINDOWS.md.
+
+Engine - Linux, Windows and macOS
+    Not ready.
+
+Runtime and build dependencies - Linux (Debian/Ubuntu)
+    Qt6, SDL2, SDL2_mixer, pkg-config and a C++17 compiler.
+    Run ./install_deps.sh or install the packages listed in README.md.
+
+Build
+    qmake6 OpenRPGMaker2K3.pro
+    make
+
+The help manual uses QTextBrowser; QtWebKit is not required.

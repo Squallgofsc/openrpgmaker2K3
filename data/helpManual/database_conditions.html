@@ -1,0 +1,72 @@
+<html>
+	<head><link rel="stylesheet" type="text/css" href="style.css"/></head>
+	<body>
+		<span style="font-family: monospace; font-size: 12pt;">[<a href="userinterfaces.html">User Interfaces</a>]-&gt;[<a href="database.html">Database</a>]-&gt;[Conditions Tab]</span><br/><br/>
+		<h2>English</h2>
+		<img src="images/Database_ConditionsTab.png"/><br/>
+		A condition is a status such as poison or sleep that can affect a character or a monster.
+		<dl>
+			<dt>Conditions (list):</dt>
+			<dd>The list of conditions (a new project contains Death, Poison, Blind, Silence, Berserk, Confused, Sleep, Paralyze, Stun and Haste). Clicking on one displays its properties. The "Array Size" button changes the number of conditions. <b>Death</b> (0000) is special: only its name, extent, icon and susceptibility can be edited, the other fields are disabled.</dd>
+			<dt>Name:</dt>
+			<dd>The name of the selected condition. Changing it also updates the list.</dd>
+			<dt>Extent of Effect:</dt>
+			<dd><b>Ends After Battle</b> or <b>Persists After Battle</b>. When the condition ends after battle, the "Field Map" effects on HP and MP are disabled.</dd>
+			<dt>Icon:</dt>
+			<dd>Click the button to choose the condition's icon. Only 16x16 PNG images from the project's icons folder can be chosen.</dd>
+			<dt>Group and Priority:</dt>
+			<dd>Group goes from 0 (shown as N/A) to 8 and Priority from 0 to 100. The editor only stores these values; how they are used depends on the game engine, which is not implemented yet.</dd>
+			<dt>Action Restriction:</dt>
+			<dd>What the afflicted character can do: <i>No Restriction</i>, <i>No Action Allowed</i>, <i>Attack Allies Randomly</i>, <i>Attack Enemies Randomly</i> or <i>Attack Both Randomly</i>.</dd>
+			<dt>Susceptibility:</dt>
+			<dd>One value for each of the five resistance ranks A to E, in percent (0% to 1000%). A character's rank for this condition is set in the "Condition Resist" list of the Characters, Classes and Monsters tabs.</dd>
+			<dt>Recovery:</dt>
+			<dd><i>Recovery Over Time</i>: the condition abates after a number of turns (0 to 999) and/or has a percentage chance (0% to 100%) of being cured at each turn. <i>Recovery From Physical Damage</i>: the percentage chance that the condition abates when the afflicted character receives physical damage.</dd>
+			<dt>Base Stat Alteration:</dt>
+			<dd>Attack, Defense, Wisdom and Agility, each from 0% to 200% (100% means no change).</dd>
+			<dt>Hit Percentage:</dt>
+			<dd>The hit chance of the afflicted character, from 0% to 100%.</dd>
+			<dt>Prevent the Following Skills from Being Used:</dt>
+			<dd>Check "Skills with an Attack influence of ... or more" and/or "Skills with a Wisdom Influence of ... or more" (0 to 999) to prevent the use of skills with at least that influence.</dd>
+			<dt>Animation:</dt>
+			<dd>A number from 1 to 32 chooses the battle pose displayed for the condition. The preview box is not implemented yet: it only shows a placeholder.</dd>
+			<dt>Effect on HP / Effect on MP:</dt>
+			<dd>Choose <b>None</b>, <b>Recovery</b> or <b>Damage</b>. <i>Damage Per Turn in Battle</i> sets a percentage of the maximum HP (or MP) and/or a fixed amount (0 to 999) applied each turn in battle. <i>Field Map</i> sets an amount applied every given number of steps (1 to 999) on the map; it is only available when the condition persists after battle.</dd>
+			<dt>Additional Effects:</dt>
+			<dd><i>Reflect Skills</i>, <i>Lock Equipment</i>, and, for both <i>Evading</i> and <i>Critical Hits</i>, the choice <b>No Change</b>, <b>Always</b> or <b>Never</b>.</dd>
+		</dl>
+		<br/>
+		<h2>Fran&#231;ais</h2>
+		Une condition est un &#233;tat, comme le poison ou le sommeil, qui peut affecter un personnage ou un monstre.
+		<dl>
+			<dt>Conditions (liste) :</dt>
+			<dd>La liste des conditions (un nouveau projet contient Death, Poison, Blind, Silence, Berserk, Confused, Sleep, Paralyze, Stun et Haste). Cliquer sur l'une d'elles affiche ses propri&#233;t&#233;s. Le bouton "Array Size" change le nombre de conditions. <b>Death</b> (0000) est particuli&#232;re : seuls son nom, sa port&#233;e, son ic&#244;ne et sa sensibilit&#233; sont modifiables, les autres champs sont d&#233;sactiv&#233;s.</dd>
+			<dt>Name (nom) :</dt>
+			<dd>Le nom de la condition s&#233;lectionn&#233;e. Le modifier met aussi &#224; jour la liste.</dd>
+			<dt>Extent of Effect (port&#233;e de l'effet) :</dt>
+			<dd><b>Ends After Battle</b> (se termine apr&#232;s le combat) ou <b>Persists After Battle</b> (persiste apr&#232;s le combat). Lorsque la condition se termine apr&#232;s le combat, les effets "Field Map" sur les PV et les PM sont d&#233;sactiv&#233;s.</dd>
+			<dt>Icon (ic&#244;ne) :</dt>
+			<dd>Cliquer sur le bouton pour choisir l'ic&#244;ne de la condition. Seules les images PNG de 16x16 pixels du dossier d'ic&#244;nes du projet peuvent &#234;tre choisies.</dd>
+			<dt>Group et Priority (groupe et priorit&#233;) :</dt>
+			<dd>Group va de 0 (affich&#233; N/A) &#224; 8 et Priority de 0 &#224; 100. L'&#233;diteur se contente d'enregistrer ces valeurs ; leur utilisation d&#233;pend du moteur de jeu, qui n'est pas encore impl&#233;ment&#233;.</dd>
+			<dt>Action Restriction (restriction d'action) :</dt>
+			<dd>Ce que le personnage affect&#233; peut faire : <i>No Restriction</i>, <i>No Action Allowed</i>, <i>Attack Allies Randomly</i>, <i>Attack Enemies Randomly</i> ou <i>Attack Both Randomly</i>.</dd>
+			<dt>Susceptibility (sensibilit&#233;) :</dt>
+			<dd>Une valeur pour chacun des cinq rangs de r&#233;sistance A &#224; E, en pourcentage (0 % &#224; 1000 %). Le rang d'un personnage pour cette condition se r&#232;gle dans la liste "Condition Resist" des onglets Characters, Classes et Monsters.</dd>
+			<dt>Recovery (gu&#233;rison) :</dt>
+			<dd><i>Recovery Over Time</i> : la condition dispara&#238;t apr&#232;s un certain nombre de tours (0 &#224; 999) et/ou a un pourcentage de chances (0 % &#224; 100 %) d'&#234;tre gu&#233;rie &#224; chaque tour. <i>Recovery From Physical Damage</i> : le pourcentage de chances que la condition disparaisse lorsque le personnage affect&#233; subit des d&#233;g&#226;ts physiques.</dd>
+			<dt>Base Stat Alteration (alt&#233;ration des statistiques) :</dt>
+			<dd>Attack, Defense, Wisdom et Agility, de 0 % &#224; 200 % chacune (100 % signifie aucun changement).</dd>
+			<dt>Hit Percentage (taux de toucher) :</dt>
+			<dd>Les chances de toucher du personnage affect&#233;, de 0 % &#224; 100 %.</dd>
+			<dt>Prevent the Following Skills from Being Used (interdire les comp&#233;tences suivantes) :</dt>
+			<dd>Cocher "Skills with an Attack influence of ... or more" et/ou "Skills with a Wisdom Influence of ... or more" (0 &#224; 999) interdit l'usage des comp&#233;tences dont l'influence est au moins &#233;gale &#224; cette valeur.</dd>
+			<dt>Animation :</dt>
+			<dd>Un nombre de 1 &#224; 32 choisit la pose de combat affich&#233;e pour la condition. L'aper&#231;u n'est pas encore impl&#233;ment&#233; : la zone n'affiche qu'un carr&#233; de remplacement.</dd>
+			<dt>Effect on HP / Effect on MP (effet sur les PV / PM) :</dt>
+			<dd>Choisir <b>None</b>, <b>Recovery</b> ou <b>Damage</b>. <i>Damage Per Turn in Battle</i> r&#232;gle un pourcentage des PV (ou PM) maximum et/ou un montant fixe (0 &#224; 999) appliqu&#233; &#224; chaque tour de combat. <i>Field Map</i> r&#232;gle un montant appliqu&#233; tous les N pas (1 &#224; 999) sur la carte ; il n'est disponible que si la condition persiste apr&#232;s le combat.</dd>
+			<dt>Additional Effects (effets suppl&#233;mentaires) :</dt>
+			<dd><i>Reflect Skills</i> (renvoi des comp&#233;tences), <i>Lock Equipment</i> (&#233;quipement verrouill&#233;) et, pour <i>Evading</i> (esquive) comme pour <i>Critical Hits</i> (coups critiques), le choix <b>No Change</b>, <b>Always</b> ou <b>Never</b>.</dd>
+		</dl>
+	</body>
+</html>

@@ -1,0 +1,98 @@
+<html>
+	<head><link rel="stylesheet" type="text/css" href="style.css"/></head>
+	<body>
+		<span style="font-family: monospace; font-size: 12pt;">[<a href="userinterfaces.html">User Interfaces</a>]-&gt;[<a href="database.html">Database</a>]-&gt;[Skills Tab]</span><br/><br/>
+		<h2>English</h2>
+		<img src="images/Database_SkillsTab.png"/><br/>
+		A skill is an ability that a character can use. The options below depend on its type.
+		<dl>
+			<dt>Skills (list):</dt>
+			<dd>The list of skills. Clicking on one displays its properties. The "Array Size" button changes the number of skills.</dd>
+			<dt>Name:</dt>
+			<dd>The name of the selected skill. Changing it also updates the list.</dd>
+			<dt>Type:</dt>
+			<dd><b>Normal</b>, <b>Teleport</b>, <b>Escape</b> or <b>Switch</b>, plus any subset you add. The type decides which options are displayed below. The tool button opens the Skill Subsets window (see below).</dd>
+			<dt>MP Consumed:</dt>
+			<dd>The MP cost, either a fixed number (<i>#</i>, 0 to 9999) or a percentage (<i>%</i>, 0% to 100%).</dd>
+			<dt>Description:</dt>
+			<dd>The description of the skill. It is shared by all the types: changing it in one type changes it in the others.</dd>
+		</dl>
+		<h3>Normal skills</h3>
+		<dl>
+			<dt>Target:</dt>
+			<dd><i>Single Enemy</i>, <i>All Enemies</i>, <i>Self</i>, <i>Single Ally</i> or <i>All Allies</i>.</dd>
+			<dt>Effect Rating and Success Rate:</dt>
+			<dd>The effect rating (0 to 9999) and the success rate (0% to 100%) of the skill.</dd>
+			<dt>Animation:</dt>
+			<dd>The "Set" button is not implemented yet: it only displays a "Not Implemented" message.</dd>
+			<dt>Decrease / Increase:</dt>
+			<dd>Check the statistics affected by the skill: <i>HP</i>, <i>MP</i>, <i>Attack</i>, <i>Defense</i>, <i>Wisdom</i> and <i>Agility</i>, plus <i>Absorb</i> and <i>Ignore Defense</i>. The title reads <b>Decrease</b> when the target is an enemy and <b>Increase</b> when it is yourself or an ally.</dd>
+			<dt>Attribute:</dt>
+			<dd>The attributes of the skill. The "Reduce Resis." check box ("Increase Resis." for yourself or an ally) is tied to the same rule.</dd>
+			<dt>Conditions:</dt>
+			<dd>Choose <b>Inflict</b> or <b>Remove</b>, check the conditions concerned and set the <i>Effectiveness</i> (0% to 100%).</dd>
+			<dt>Battle Animation and Global Animation:</dt>
+			<dd>The animations played by the skill, chosen from the Battle Animations and Global Animations tabs.</dd>
+			<dt>Battle Animation Preview:</dt>
+			<dd>The "Play Preview" button and its tool button are not implemented yet: they only display a "Not Implemented" message.</dd>
+			<dt>Attack Influence, Wisdom Influence and Variance:</dt>
+			<dd>Three sliders from 0 to 10 (5 by default).</dd>
+		</dl>
+		<h3>Other types</h3>
+		<dl>
+			<dt>Teleport and Escape:</dt>
+			<dd>Only the sound effect can be set: <i>Play Sound Effect</i> shows (OFF) when there is none, and the "..." button chooses one.</dd>
+			<dt>Switch:</dt>
+			<dd>The sound effect (as above), the switch to turn ON (double-click it, or use the "..." button, to choose another one) and <i>Activation Allowed</i>: <i>Field</i> and/or <i>Battle</i>.</dd>
+		</dl>
+		<h3>Skill Subsets</h3>
+		<img src="images/Database_SkillSubsets.png"/><br/>
+		The list of skill types. The first four (Normal, Teleport, Escape and Switch) are built in and cannot be edited; the "+" and "-" buttons add and remove other subsets.
+		<br/>
+		<h2>Fran&#231;ais</h2>
+		Une comp&#233;tence est une capacit&#233; qu'un personnage peut utiliser. Les options ci-dessous d&#233;pendent de son type.
+		<dl>
+			<dt>Skills (liste) :</dt>
+			<dd>La liste des comp&#233;tences. Cliquer sur l'une d'elles affiche ses propri&#233;t&#233;s. Le bouton "Array Size" change le nombre de comp&#233;tences.</dd>
+			<dt>Name (nom) :</dt>
+			<dd>Le nom de la comp&#233;tence s&#233;lectionn&#233;e. Le modifier met aussi &#224; jour la liste.</dd>
+			<dt>Type :</dt>
+			<dd><b>Normal</b>, <b>Teleport</b> (t&#233;l&#233;portation), <b>Escape</b> (fuite) ou <b>Switch</b> (interrupteur), plus les sous-ensembles que vous ajoutez. Le type d&#233;termine les options affich&#233;es dessous. Le bouton outil ouvre la fen&#234;tre Skill Subsets (voir plus bas).</dd>
+			<dt>MP Consumed (PM consomm&#233;s) :</dt>
+			<dd>Le co&#251;t en PM, soit un nombre fixe (<i>#</i>, de 0 &#224; 9999), soit un pourcentage (<i>%</i>, de 0 % &#224; 100 %).</dd>
+			<dt>Description :</dt>
+			<dd>La description de la comp&#233;tence. Elle est partag&#233;e par tous les types : la modifier dans un type la modifie dans les autres.</dd>
+		</dl>
+		<h3>Comp&#233;tences normales</h3>
+		<dl>
+			<dt>Target (cible) :</dt>
+			<dd><i>Single Enemy</i> (un ennemi), <i>All Enemies</i> (tous les ennemis), <i>Self</i> (soi-m&#234;me), <i>Single Ally</i> (un alli&#233;) ou <i>All Allies</i> (tous les alli&#233;s).</dd>
+			<dt>Effect Rating et Success Rate (puissance et taux de r&#233;ussite) :</dt>
+			<dd>La puissance (0 &#224; 9999) et le taux de r&#233;ussite (0 % &#224; 100 %) de la comp&#233;tence.</dd>
+			<dt>Animation :</dt>
+			<dd>Le bouton "Set" n'est pas encore impl&#233;ment&#233; : il affiche seulement un message "Not Implemented".</dd>
+			<dt>Decrease / Increase (diminuer / augmenter) :</dt>
+			<dd>Cocher les statistiques affect&#233;es par la comp&#233;tence : <i>HP</i>, <i>MP</i>, <i>Attack</i>, <i>Defense</i>, <i>Wisdom</i> et <i>Agility</i>, ainsi que <i>Absorb</i> et <i>Ignore Defense</i>. Le titre affiche <b>Decrease</b> lorsque la cible est un ennemi et <b>Increase</b> lorsque c'est soi-m&#234;me ou un alli&#233;.</dd>
+			<dt>Attribute (attribut) :</dt>
+			<dd>Les attributs de la comp&#233;tence. La case "Reduce Resis." ("Increase Resis." pour soi-m&#234;me ou un alli&#233;) suit la m&#234;me r&#232;gle.</dd>
+			<dt>Conditions :</dt>
+			<dd>Choisir <b>Inflict</b> (infliger) ou <b>Remove</b> (retirer), cocher les conditions concern&#233;es et r&#233;gler l'<i>Effectiveness</i> (efficacit&#233;, 0 % &#224; 100 %).</dd>
+			<dt>Battle Animation et Global Animation :</dt>
+			<dd>Les animations jou&#233;es par la comp&#233;tence, choisies parmi celles des onglets Battle Animations et Global Animations.</dd>
+			<dt>Battle Animation Preview (aper&#231;u) :</dt>
+			<dd>Le bouton "Play Preview" et son bouton outil ne sont pas encore impl&#233;ment&#233;s : ils affichent seulement un message "Not Implemented".</dd>
+			<dt>Attack Influence, Wisdom Influence et Variance :</dt>
+			<dd>Trois curseurs de 0 &#224; 10 (5 par d&#233;faut).</dd>
+		</dl>
+		<h3>Autres types</h3>
+		<dl>
+			<dt>Teleport et Escape :</dt>
+			<dd>Seul l'effet sonore est r&#233;glable : <i>Play Sound Effect</i> affiche (OFF) s'il n'y en a pas, et le bouton "..." permet d'en choisir un.</dd>
+			<dt>Switch :</dt>
+			<dd>L'effet sonore (comme ci-dessus), l'interrupteur &#224; activer (double-cliquer dessus, ou utiliser le bouton "...", pour en choisir un autre) et <i>Activation Allowed</i> : <i>Field</i> (carte) et/ou <i>Battle</i> (combat).</dd>
+		</dl>
+		<h3>Skill Subsets (sous-ensembles de comp&#233;tences)</h3>
+		<img src="images/Database_SkillSubsets.png"/><br/>
+		La liste des types de comp&#233;tences. Les quatre premiers (Normal, Teleport, Escape et Switch) sont int&#233;gr&#233;s et ne peuvent pas &#234;tre modifi&#233;s ; les boutons "+" et "-" ajoutent et retirent d'autres sous-ensembles.
+	</body>
+</html>

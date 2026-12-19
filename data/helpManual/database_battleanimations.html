@@ -1,0 +1,80 @@
+<html>
+	<head><link rel="stylesheet" type="text/css" href="style.css"/></head>
+	<body>
+		<span style="font-family: monospace; font-size: 12pt;">[<a href="userinterfaces.html">User Interfaces</a>]-&gt;[<a href="database.html">Database</a>]-&gt;[Battle Animations Tab]</span><br/><br/>
+		<h2>English</h2>
+		<img src="images/Database_BattleAnimationsTab.png"/><br/>
+		A battle animation is a sequence of frames made of images, played during battles.
+		<dl>
+			<dt>Animations (list):</dt>
+			<dd>The list of animations. The "Array Size" button changes their number.</dd>
+			<dt>Animation Name:</dt>
+			<dd>The name of the selected animation.</dd>
+			<dt>Num Frames and Frame No.:</dt>
+			<dd>The number of frames of the animation (the "..." button opens a window to change it). The <i>Frame No.</i> list selects the frame to edit; "Back" and "Next" move to the previous and next frames. <i>Frame Rate</i> goes from 1 to 24 frames per second (12 by default).</dd>
+			<dt>Animation:</dt>
+			<dd>The canvas where a frame is built. Images are cells that can be dragged from the <i>Animation Images</i> strip into the canvas and moved there; a frame holds up to 16 cells. Right-click a cell for its menu: Cut, Copy, Paste, Delete, Move Forward, Move Back, Move To Front, Move To Back and Cell Properties. <i>Zoom</i> goes from 25% to Fit To Window.</dd>
+			<dt>Animation Images:</dt>
+			<dd>The image sheets of the animation (up to 256), displayed at the bottom with a counter. The "+" button opens the image browser on the project's animations folder (192x192 images) and the "-" button removes the selected image.</dd>
+			<dt>Options:</dt>
+			<dd><i>Clone Previous</i> replaces the current frame with a copy of the previous one (not available on the first frame). <i>Mass Copy/Clear</i>, <i>Autocomplete</i> and <i>Mass Modify</i> work on several frames at once (see below). <i>Play</i> plays the animation.</dd>
+			<dt>Additional Effects:</dt>
+			<dd>The effects played at a given frame (sound, flash, shake). The "+" button adds one, the "-" button removes the selected one and the tool button edits it.</dd>
+			<dt>Grid:</dt>
+			<dd><i>Show Grid</i> displays a grid in the canvas, <i>Snap to Grid</i> makes the cells snap to it, and <i>Grid Size</i> goes from 2x2 to 64x64.</dd>
+			<dt>Target:</dt>
+			<dd>The monster, chosen in the list, whose idle graphic is shown as the target of the animation in the preview.</dd>
+			<dt>X-Axis Line and Y-Axis Line:</dt>
+			<dd>The two green lines of the canvas mark the position of the target. <i>X-Axis Line</i> (Left, Center or Right) and <i>Y-Axis Line</i> (Top, Middle or Bottom) choose which edge of the target is placed on them.</dd>
+		</dl>
+		<h3>Mass Copy/Clear</h3>
+		<img src="images/Database_AnimMassCopy.png"/><br/>
+		Copies (<i>Copy</i>) the <i>Source Frame</i> to every frame of the <i>Frame Range</i>, or clears (<i>Clear</i>) them.
+		<h3>Autocomplete</h3>
+		<img src="images/Database_AnimAutocomplete.png"/><br/>
+		Fills the frames of the <i>Frame Range</i> and the cells of the <i>Cell Range</i> by carrying through from the previous frame the checked properties: <i>Image ID</i>, <i>Opacity</i>, <i>Scale</i>, <i>Tint Color</i>, <i>Rotation</i> and <i>Tint Amount</i>.
+		<h3>Mass Modify</h3>
+		<img src="images/Database_AnimMassModify.png"/><br/>
+		Sets the checked properties (<i>Image ID</i>, <i>Scale</i>, <i>Rotation</i>, <i>Opacity</i>, <i>Tint Color</i> and <i>Tint Amount</i>) on the <i>Affected Cells</i> of the <i>Affected Frames</i>.
+		<h3>Additional effect</h3>
+		<img src="images/Database_AnimEffect.png"/><br/>
+		The <i>Frame</i> where the effect happens, a <i>Sound Effect</i>, a <i>Flash</i> (<i>Scope</i>: None, target or Screen; a <i>Color</i> and an <i>Opacity</i>) and a <i>Shake</i> (<i>Shake Scope</i>: None, target or Screen; a <i>Shake Magnitude</i>).
+		<br/>
+		<h2>Fran&#231;ais</h2>
+		Une animation de combat est une suite d'images compos&#233;es de cellules, jou&#233;e pendant les combats.
+		<dl>
+			<dt>Animations (liste) :</dt>
+			<dd>La liste des animations. Le bouton "Array Size" change leur nombre.</dd>
+			<dt>Animation Name (nom) :</dt>
+			<dd>Le nom de l'animation s&#233;lectionn&#233;e.</dd>
+			<dt>Num Frames et Frame No. :</dt>
+			<dd>Le nombre d'images (frames) de l'animation (le bouton "..." ouvre une fen&#234;tre pour le changer). La liste <i>Frame No.</i> s&#233;lectionne l'image &#224; modifier ; "Back" et "Next" passent &#224; l'image pr&#233;c&#233;dente et suivante. <i>Frame Rate</i> va de 1 &#224; 24 images par seconde (12 par d&#233;faut).</dd>
+			<dt>Animation :</dt>
+			<dd>Le canevas o&#249; une image est construite. Les images sont des cellules que l'on glisse de la bande <i>Animation Images</i> vers le canevas et que l'on y d&#233;place ; une image contient jusqu'&#224; 16 cellules. Un clic droit sur une cellule ouvre son menu : Cut, Copy, Paste, Delete, Move Forward, Move Back, Move To Front, Move To Back et Cell Properties. <i>Zoom</i> va de 25 % &#224; Fit To Window (ajuster &#224; la fen&#234;tre).</dd>
+			<dt>Animation Images (images d'animation) :</dt>
+			<dd>Les planches d'images de l'animation (jusqu'&#224; 256), affich&#233;es en bas avec un compteur. Le bouton "+" ouvre le navigateur d'images sur le dossier d'animations du projet (images de 192x192) et le bouton "-" retire l'image s&#233;lectionn&#233;e.</dd>
+			<dt>Options :</dt>
+			<dd><i>Clone Previous</i> remplace l'image courante par une copie de la pr&#233;c&#233;dente (indisponible sur la premi&#232;re image). <i>Mass Copy/Clear</i>, <i>Autocomplete</i> et <i>Mass Modify</i> agissent sur plusieurs images &#224; la fois (voir plus bas). <i>Play</i> joue l'animation.</dd>
+			<dt>Additional Effects (effets suppl&#233;mentaires) :</dt>
+			<dd>Les effets jou&#233;s &#224; une image donn&#233;e (son, flash, secousse). Le bouton "+" en ajoute un, le bouton "-" supprime celui qui est s&#233;lectionn&#233; et le bouton outil le modifie.</dd>
+			<dt>Grid (grille) :</dt>
+			<dd><i>Show Grid</i> affiche une grille dans le canevas, <i>Snap to Grid</i> aimante les cellules dessus, et <i>Grid Size</i> va de 2x2 &#224; 64x64.</dd>
+			<dt>Target (cible) :</dt>
+			<dd>Le monstre, choisi dans la liste, dont le graphisme d'attente est affich&#233; comme cible de l'animation dans l'aper&#231;u.</dd>
+			<dt>X-Axis Line et Y-Axis Line :</dt>
+			<dd>Les deux lignes vertes du canevas marquent la position de la cible. <i>X-Axis Line</i> (Left, Center ou Right : gauche, centre ou droite) et <i>Y-Axis Line</i> (Top, Middle ou Bottom : haut, milieu ou bas) choisissent quel bord de la cible est plac&#233; dessus.</dd>
+		</dl>
+		<h3>Mass Copy/Clear</h3>
+		<img src="images/Database_AnimMassCopy.png"/><br/>
+		Copie (<i>Copy</i>) l'image source (<i>Source Frame</i>) vers chaque image de la plage (<i>Frame Range</i>), ou les vide (<i>Clear</i>).
+		<h3>Autocomplete</h3>
+		<img src="images/Database_AnimAutocomplete.png"/><br/>
+		Remplit les images de la plage <i>Frame Range</i> et les cellules de la plage <i>Cell Range</i> en reportant depuis l'image pr&#233;c&#233;dente les propri&#233;t&#233;s coch&#233;es : <i>Image ID</i>, <i>Opacity</i>, <i>Scale</i>, <i>Tint Color</i>, <i>Rotation</i> et <i>Tint Amount</i>.
+		<h3>Mass Modify</h3>
+		<img src="images/Database_AnimMassModify.png"/><br/>
+		Applique les propri&#233;t&#233;s coch&#233;es (<i>Image ID</i>, <i>Scale</i>, <i>Rotation</i>, <i>Opacity</i>, <i>Tint Color</i> et <i>Tint Amount</i>) aux cellules choisies (<i>Affected Cells</i>) des images choisies (<i>Affected Frames</i>).
+		<h3>Effet suppl&#233;mentaire</h3>
+		<img src="images/Database_AnimEffect.png"/><br/>
+		L'image (<i>Frame</i>) o&#249; l'effet se produit, un effet sonore (<i>Sound Effect</i>), un flash (<i>Flash</i> : port&#233;e <i>Scope</i> None, target ou Screen ; couleur <i>Color</i> et opacit&#233; <i>Opacity</i>) et une secousse (<i>Shake</i> : port&#233;e <i>Shake Scope</i> None, target ou Screen ; amplitude <i>Shake Magnitude</i>).
+	</body>
+</html>

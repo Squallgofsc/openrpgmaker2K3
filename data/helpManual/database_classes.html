@@ -1,0 +1,76 @@
+<html>
+	<head><link rel="stylesheet" type="text/css" href="style.css"/></head>
+	<body>
+		<span style="font-family: monospace; font-size: 12pt;">[<a href="userinterfaces.html">User Interfaces</a>]-&gt;[<a href="database.html">Database</a>]-&gt;[Classes Tab]</span><br/><br/>
+		<h2>English</h2>
+		<img src="images/Database_ClassesTab.png"/><br/>
+		A class defines the statistics, commands, skills and resistances of a kind of character.
+		<dl>
+			<dt>Classes (list):</dt>
+			<dd>The list of classes. Clicking on one displays its properties. The "Array Size" button changes the number of classes.</dd>
+			<dt>Name:</dt>
+			<dd>The name of the selected class. Changing it also updates the list.</dd>
+			<dt>Sprite:</dt>
+			<dd>The character sprite used by the class (choose it in the box below the preview) and its opacity in percent.</dd>
+			<dt>Options:</dt>
+			<dd><i>Duel Wielding</i>, <i>Equipment Locked</i>, <i>A.I. Controlled</i> and <i>Mighty Guard</i>. Their effect on a game is up to the game engine, which is not implemented yet.</dd>
+			<dt>Base Stats:</dt>
+			<dd>One graph per statistic (Max HP, Max MP, Attack, Defense, Wisdom and Agility) showing its value for the levels 1 to 99. <b>Double-click a graph</b> to open the stat editor (see below).</dd>
+			<dt>Experience Curve:</dt>
+			<dd>Shows the Primary and Secondary values of the curve. Click the tool button, or double-click the graph, to open the experience curve editor (see below).</dd>
+			<dt>Battle Commands:</dt>
+			<dd>The (up to six) commands available to the class in battle, chosen in the boxes. The "Configure" button opens the project's list of battle commands (see below).</dd>
+			<dt>Skill Progression:</dt>
+			<dd>The skills learned by the class and the level at which they are learned. Click the "+" button to add one, the "-" button to remove the selected one, or double-click a line to edit it.</dd>
+			<dt>Condition Resist / Attribute Resist:</dt>
+			<dd>Click an entry to change its resistance rank. Each click moves to the next rank: A, B, C, D, E, then back to A. The effect of each rank is set in the Conditions tab (Susceptibility) and in the Attributes tab (Damage Multiplier).</dd>
+		</dl>
+		<h3>Stat editor</h3>
+		<img src="images/Database_StatEditor.png"/><br/>
+		One tab per statistic, with a bar graph of the values for the levels 1 to 99. Click a bar to select its level and set its value, or use the <i>Level</i> box and the value box below it. <i>Specify Endpoints</i> asks for the values at level 1 and level 99 and an acceleration of the growth, and builds the whole curve from them. The <i>Quick Curve</i> buttons (<i>Outstanding</i>, <i>Above Average</i>, <i>Average</i>, <i>Below Average</i>) build a curve from random endpoints chosen in a range that depends on the button and on the statistic; for Max HP, the Outstanding curve starts between 500 and 599 and ends between 8000 and 9999 at level 99.
+		<h3>Experience curve editor</h3>
+		<img src="images/Database_ExperienceCurveEditor.png"/><br/>
+		The <i>Total Experience</i> tab lists the total experience needed to reach each level, and the <i>Experience Per Level</i> tab the experience needed for each level. The <i>Primary</i> and <i>Secondary</i> boxes (and sliders) define the curve; the graph on the right shows the result.
+		<h3>Battle commands</h3>
+		<img src="images/Database_ConfigureBattleCommands.png"/><br/>
+		The project's list of battle commands (a new project has Attack, Skill, Defend, Item and Escape). Each command has a name and a type: <i>Attack</i>, <i>Skill</i>, <i>Skill Subset</i>, <i>Defend</i>, <i>Item</i>, <i>Escape</i> or <i>Link to Event</i>. The "Array Size" button changes the number of commands.
+		<h3>Skill learned</h3>
+		<img src="images/Database_SkillLearned.png"/><br/>
+		Chooses the level at which a skill is learned and the skill.
+		<br/>
+		<h2>Fran&#231;ais</h2>
+		Une classe d&#233;finit les statistiques, les commandes, les comp&#233;tences et les r&#233;sistances d'un type de personnage.
+		<dl>
+			<dt>Classes (liste) :</dt>
+			<dd>La liste des classes. Cliquer sur l'une d'elles affiche ses propri&#233;t&#233;s. Le bouton "Array Size" change le nombre de classes.</dd>
+			<dt>Name (nom) :</dt>
+			<dd>Le nom de la classe s&#233;lectionn&#233;e. Le modifier met aussi &#224; jour la liste.</dd>
+			<dt>Sprite :</dt>
+			<dd>Le sprite de personnage utilis&#233; par la classe (&#224; choisir dans la liste sous l'aper&#231;u) et son opacit&#233; en pourcentage.</dd>
+			<dt>Options :</dt>
+			<dd><i>Duel Wielding</i> (double arme), <i>Equipment Locked</i> (&#233;quipement verrouill&#233;), <i>A.I. Controlled</i> (contr&#244;l&#233; par l'IA) et <i>Mighty Guard</i> (garde puissante). Leur effet en jeu d&#233;pend du moteur de jeu, qui n'est pas encore impl&#233;ment&#233;.</dd>
+			<dt>Base Stats (statistiques de base) :</dt>
+			<dd>Un graphique par statistique (Max HP, Max MP, Attack, Defense, Wisdom et Agility) montrant sa valeur pour les niveaux 1 &#224; 99. <b>Double-cliquer sur un graphique</b> ouvre l'&#233;diteur de statistiques (voir plus bas).</dd>
+			<dt>Experience Curve (courbe d'exp&#233;rience) :</dt>
+			<dd>Affiche les valeurs Primary et Secondary de la courbe. Cliquer sur le bouton outil, ou double-cliquer sur le graphique, ouvre l'&#233;diteur de courbe d'exp&#233;rience (voir plus bas).</dd>
+			<dt>Battle Commands (commandes de combat) :</dt>
+			<dd>Les commandes (jusqu'&#224; six) dont dispose la classe en combat, choisies dans les listes. Le bouton "Configure" ouvre la liste des commandes de combat du projet (voir plus bas).</dd>
+			<dt>Skill Progression (progression des comp&#233;tences) :</dt>
+			<dd>Les comp&#233;tences apprises par la classe et le niveau auquel elles sont apprises. Le bouton "+" en ajoute une, le bouton "-" supprime celle qui est s&#233;lectionn&#233;e, et un double-clic sur une ligne permet de la modifier.</dd>
+			<dt>Condition Resist / Attribute Resist (r&#233;sistances) :</dt>
+			<dd>Cliquer sur une entr&#233;e change son rang de r&#233;sistance. Chaque clic passe au rang suivant : A, B, C, D, E, puis retour &#224; A. L'effet de chaque rang se r&#232;gle dans l'onglet Conditions (Susceptibility) et dans l'onglet Attributes (Damage Multiplier).</dd>
+		</dl>
+		<h3>&#201;diteur de statistiques</h3>
+		<img src="images/Database_StatEditor.png"/><br/>
+		Un onglet par statistique, avec un graphique en barres des valeurs pour les niveaux 1 &#224; 99. Cliquer sur une barre s&#233;lectionne son niveau et r&#232;gle sa valeur ; on peut aussi utiliser la bo&#238;te <i>Level</i> et la bo&#238;te de valeur situ&#233;e dessous. <i>Specify Endpoints</i> demande les valeurs aux niveaux 1 et 99 ainsi qu'une acc&#233;l&#233;ration de la croissance, et construit toute la courbe &#224; partir de l&#224;. Les boutons <i>Quick Curve</i> (<i>Outstanding</i>, <i>Above Average</i>, <i>Average</i>, <i>Below Average</i>) construisent une courbe &#224; partir de valeurs d'extr&#233;mit&#233;s al&#233;atoires, tir&#233;es dans une plage qui d&#233;pend du bouton et de la statistique ; pour Max HP, la courbe Outstanding commence entre 500 et 599 et finit entre 8000 et 9999 au niveau 99.
+		<h3>&#201;diteur de courbe d'exp&#233;rience</h3>
+		<img src="images/Database_ExperienceCurveEditor.png"/><br/>
+		L'onglet <i>Total Experience</i> liste l'exp&#233;rience totale n&#233;cessaire pour atteindre chaque niveau, et l'onglet <i>Experience Per Level</i> l'exp&#233;rience n&#233;cessaire pour chaque niveau. Les bo&#238;tes (et curseurs) <i>Primary</i> et <i>Secondary</i> d&#233;finissent la courbe ; le graphique de droite montre le r&#233;sultat.
+		<h3>Commandes de combat</h3>
+		<img src="images/Database_ConfigureBattleCommands.png"/><br/>
+		La liste des commandes de combat du projet (un nouveau projet contient Attack, Skill, Defend, Item et Escape). Chaque commande a un nom et un type : <i>Attack</i>, <i>Skill</i>, <i>Skill Subset</i>, <i>Defend</i>, <i>Item</i>, <i>Escape</i> ou <i>Link to Event</i>. Le bouton "Array Size" change le nombre de commandes.
+		<h3>Comp&#233;tence apprise</h3>
+		<img src="images/Database_SkillLearned.png"/><br/>
+		Choisit le niveau auquel une comp&#233;tence est apprise, ainsi que la comp&#233;tence.
+	</body>
+</html>

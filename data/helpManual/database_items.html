@@ -1,0 +1,88 @@
+<html>
+	<head><link rel="stylesheet" type="text/css" href="style.css"/></head>
+	<body>
+		<span style="font-family: monospace; font-size: 12pt;">[<a href="userinterfaces.html">User Interfaces</a>]-&gt;[<a href="database.html">Database</a>]-&gt;[Items Tab]</span><br/><br/>
+		<h2>English</h2>
+		<img src="images/Database_ItemsTab.png"/><br/>
+		An item is an object that the party can own. Its type decides its properties.
+		<dl>
+			<dt>Items (list):</dt>
+			<dd>The list of items. Clicking on one displays its properties. The "Array Size" button changes the number of items. Items named with dashes are separators of type Common Item.</dd>
+			<dt>Name, Price and Description:</dt>
+			<dd>The name of the item, its price (0 to 999999) and its description.</dd>
+			<dt>Type:</dt>
+			<dd><b>Common Item</b>, <b>Weapon</b>, <b>Shield</b>, <b>Armor</b>, <b>Helmet</b>, <b>Accessory</b>, <b>Medicine</b>, <b>Skill Book</b>, <b>Seed</b>, <b>Skill Scroll</b>, <b>Switch</b> or <b>Event</b>. The type decides which options are displayed (see below).</dd>
+			<dt>Number of Uses:</dt>
+			<dd><i>Unlimited</i>, <i>One Use (Normal)</i> or two to five uses. It is available for Medicine, Skill Book, Seed, Skill Scroll, Switch and Event items. (The title of this box reads "Nunber of Uses" in the program.)</dd>
+			<dt>Usable By:</dt>
+			<dd>Choose <b>Character</b> or <b>Class</b>, then check the characters or classes that can use the item. Clicking a line toggles its check box. This list exists for every type except Common Item, Switch and Event.</dd>
+		</dl>
+		<h3>Options by type</h3>
+		<dl>
+			<dt>Common Item:</dt>
+			<dd>No other option.</dd>
+			<dt>Weapon:</dt>
+			<dd><i>Hands Required</i> (One or Both), <i>Invoke Skill When Used</i>, <i>Stat Change</i> for Attack, Defense, Wisdom and Agility (-500 to 500), <i>Attack Animation</i> (a battle animation), <i>MP Consumed</i> (0 to 999), <i>Hit Probability</i> and <i>Critical Bonus</i> (0% to 100%), the <i>Attack Attribute</i> list, <i>Conditions</i> to inflict or remove with an <i>Effectiveness</i> (0% to 100%), and the options <i>Always Attack First</i>, <i>Attack Twice</i>, <i>Attack All Enemies</i>, <i>Ignore Enemy Evasion</i>, <i>Cursed</i> and <i>Usable on the Dead</i>. The "Set" button of <i>Animation</i> is not implemented yet: it only displays a "Not Implemented" message.</dd>
+			<dt>Shield, Armor, Helmet and Accessory:</dt>
+			<dd><i>Invoke Skill When Used</i>, <i>Stat Change</i> (-500 to 500), a <i>Resistance</i> list of attributes, <i>Conditions</i> to resist or inflict with a <i>Resistance</i> percentage (0% to 100%), and the options <i>Prevent Critical Hits</i>, <i>Increase Evasion</i>, <i>Half MP Consumption</i>, <i>No Terrain Damage</i> and <i>Cursed</i>.</dd>
+			<dt>Medicine:</dt>
+			<dd><i>Target</i> (Single Ally or All Allies), the conditions it cures, <i>HP Recovery</i> and <i>MP Recovery</i> (a percentage of the maximum plus a fixed amount, up to 9999 for HP and 999 for MP), and the options <i>Only Usable on Field Map</i> and <i>Only Usable On Dead Characters</i>.</dd>
+			<dt>Skill Book:</dt>
+			<dd>The <i>Skill Learned</i> by the character.</dd>
+			<dt>Seed:</dt>
+			<dd><i>Base Stat Change</i>: the change of Max HP, Max MP, Attack, Defense, Wisdom and Agility (-50 to 50 each).</dd>
+			<dt>Skill Scroll:</dt>
+			<dd>The <i>Skill Invoked</i> and the <i>Message Shown When Used</i>: the item name or the skill name.</dd>
+			<dt>Switch:</dt>
+			<dd><i>Turn Switch ON</i>: the switch to turn on (use the "..." button to choose it) and <i>Activation Allowed</i>: <i>Field</i> and/or <i>Battle</i>.</dd>
+			<dt>Event:</dt>
+			<dd><i>Activation Allowed</i>: <i>Field</i> and/or <i>Battle</i>. The <i>Event</i> area is empty: the editor for the event of the item is not implemented yet.</dd>
+		</dl>
+		<h3>Weapon</h3>
+		<img src="images/Database_ItemsWeapon.png"/><br/>
+		<h3>Armor</h3>
+		<img src="images/Database_ItemsArmor.png"/><br/>
+		<h3>Seed</h3>
+		<img src="images/Database_ItemsSeed.png"/><br/>
+		<h3>Switch</h3>
+		<img src="images/Database_ItemsSwitch.png"/><br/>
+		<h3>Event</h3>
+		<img src="images/Database_ItemsEvent.png"/><br/>
+		<br/>
+		<h2>Fran&#231;ais</h2>
+		Un objet est un &#233;l&#233;ment que le groupe peut poss&#233;der. Son type d&#233;termine ses propri&#233;t&#233;s.
+		<dl>
+			<dt>Items (liste) :</dt>
+			<dd>La liste des objets. Cliquer sur l'un d'eux affiche ses propri&#233;t&#233;s. Le bouton "Array Size" change le nombre d'objets. Les objets dont le nom est fait de tirets sont des s&#233;parateurs de type Common Item.</dd>
+			<dt>Name, Price et Description (nom, prix et description) :</dt>
+			<dd>Le nom de l'objet, son prix (0 &#224; 999999) et sa description.</dd>
+			<dt>Type :</dt>
+			<dd><b>Common Item</b> (objet commun), <b>Weapon</b> (arme), <b>Shield</b> (bouclier), <b>Armor</b> (armure), <b>Helmet</b> (casque), <b>Accessory</b> (accessoire), <b>Medicine</b> (m&#233;dicament), <b>Skill Book</b> (livre de comp&#233;tence), <b>Seed</b> (graine), <b>Skill Scroll</b> (parchemin de comp&#233;tence), <b>Switch</b> (interrupteur) ou <b>Event</b> (&#233;v&#233;nement). Le type d&#233;termine les options affich&#233;es (voir plus bas).</dd>
+			<dt>Number of Uses (nombre d'utilisations) :</dt>
+			<dd><i>Unlimited</i> (illimit&#233;), <i>One Use (Normal)</i> ou de deux &#224; cinq utilisations. Disponible pour les objets Medicine, Skill Book, Seed, Skill Scroll, Switch et Event. (Le titre de cette bo&#238;te s'&#233;crit "Nunber of Uses" dans le programme.)</dd>
+			<dt>Usable By (utilisable par) :</dt>
+			<dd>Choisir <b>Character</b> ou <b>Class</b>, puis cocher les personnages ou les classes qui peuvent utiliser l'objet. Cliquer sur une ligne bascule sa case. Cette liste existe pour tous les types sauf Common Item, Switch et Event.</dd>
+		</dl>
+		<h3>Options selon le type</h3>
+		<dl>
+			<dt>Common Item :</dt>
+			<dd>Aucune autre option.</dd>
+			<dt>Weapon (arme) :</dt>
+			<dd><i>Hands Required</i> (une main ou les deux), <i>Invoke Skill When Used</i> (comp&#233;tence invoqu&#233;e &#224; l'utilisation), <i>Stat Change</i> pour Attack, Defense, Wisdom et Agility (-500 &#224; 500), <i>Attack Animation</i> (une animation de combat), <i>MP Consumed</i> (0 &#224; 999), <i>Hit Probability</i> et <i>Critical Bonus</i> (0 % &#224; 100 %), la liste <i>Attack Attribute</i>, des <i>Conditions</i> &#224; infliger ou retirer avec une <i>Effectiveness</i> (0 % &#224; 100 %), et les options <i>Always Attack First</i>, <i>Attack Twice</i>, <i>Attack All Enemies</i>, <i>Ignore Enemy Evasion</i>, <i>Cursed</i> et <i>Usable on the Dead</i>. Le bouton "Set" de <i>Animation</i> n'est pas encore impl&#233;ment&#233; : il affiche seulement un message "Not Implemented".</dd>
+			<dt>Shield, Armor, Helmet et Accessory :</dt>
+			<dd><i>Invoke Skill When Used</i>, <i>Stat Change</i> (-500 &#224; 500), une liste d'attributs <i>Resistance</i>, des <i>Conditions</i> &#224; repousser ou infliger avec un pourcentage <i>Resistance</i> (0 % &#224; 100 %), et les options <i>Prevent Critical Hits</i>, <i>Increase Evasion</i>, <i>Half MP Consumption</i>, <i>No Terrain Damage</i> et <i>Cursed</i>.</dd>
+			<dt>Medicine (m&#233;dicament) :</dt>
+			<dd><i>Target</i> (un alli&#233; ou tous les alli&#233;s), les conditions soign&#233;es, <i>HP Recovery</i> et <i>MP Recovery</i> (un pourcentage du maximum plus un montant fixe, jusqu'&#224; 9999 pour les PV et 999 pour les PM), et les options <i>Only Usable on Field Map</i> et <i>Only Usable On Dead Characters</i>.</dd>
+			<dt>Skill Book :</dt>
+			<dd>La comp&#233;tence apprise (<i>Skill Learned</i>) par le personnage.</dd>
+			<dt>Seed (graine) :</dt>
+			<dd><i>Base Stat Change</i> : la variation de Max HP, Max MP, Attack, Defense, Wisdom et Agility (-50 &#224; 50 chacune).</dd>
+			<dt>Skill Scroll :</dt>
+			<dd>La comp&#233;tence invoqu&#233;e (<i>Skill Invoked</i>) et le message affich&#233; &#224; l'utilisation (<i>Message Shown When Used</i>) : le nom de l'objet ou le nom de la comp&#233;tence.</dd>
+			<dt>Switch :</dt>
+			<dd><i>Turn Switch ON</i> : l'interrupteur &#224; activer (le bouton "..." permet de le choisir) et <i>Activation Allowed</i> : <i>Field</i> (carte) et/ou <i>Battle</i> (combat).</dd>
+			<dt>Event :</dt>
+			<dd><i>Activation Allowed</i> : <i>Field</i> et/ou <i>Battle</i>. La zone <i>Event</i> est vide : l'&#233;diteur de l'&#233;v&#233;nement de l'objet n'est pas encore impl&#233;ment&#233;.</dd>
+		</dl>
+	</body>
+</html>
