@@ -21,13 +21,13 @@
 
 #define DEBUG_MESSAGE "%s: %d\n", __FILE__, __LINE__
 #define DO_PRAGMA(x) _Pragma(#x)
-#define ERROR(x) DO_PRAGMA(message ("ERROR: "x))
+#define ERROR(x) DO_PRAGMA(message ("ERROR: " #x))
 
 #ifndef TODO
 #if (TODO_LEVEL == 0)
 #define TODO(x) //x
 #elif (TODO_LEVEL == 1)
-#define TODO(x) DO_PRAGMA(message ("TODO: "x))
+#define TODO(x) DO_PRAGMA(message ("TODO: " #x))
 #endif // TODO_LEVEL
 #endif // TODO
 
@@ -223,45 +223,45 @@ class ProjectData
 			private:
 				void setType()
 				{
-					if (typeid(T) == typeid(Attribute))
+					if (typeid(T *) == typeid(Attribute *))
 						type = TYPE_ATTRIBUTE;
-					else if (typeid(T) == typeid(BattleAnimation))
+					else if (typeid(T *) == typeid(BattleAnimation *))
 						type = TYPE_BATTLEANIMATION;
-					else if (typeid(T) == typeid(Character))
+					else if (typeid(T *) == typeid(Character *))
 						type = TYPE_CHARACTER;
-					else if (typeid(T) == typeid(CharacterSprite))
+					else if (typeid(T *) == typeid(CharacterSprite *))
 						type = TYPE_CHARACTERSPRITE;
-					else if (typeid(T) == typeid(Class))
+					else if (typeid(T *) == typeid(Class *))
 						type = TYPE_CLASS;
-					else if (typeid(T) == typeid(CommonEvent))
+					else if (typeid(T *) == typeid(CommonEvent *))
 						type = TYPE_COMMONEVENT;
-					else if (typeid(T) == typeid(Condition))
+					else if (typeid(T *) == typeid(Condition *))
 						type = TYPE_CONDITION;
-					else if (typeid(T) == typeid(Font))
+					else if (typeid(T *) == typeid(Font *))
 						type = TYPE_FONT;
-					else if (typeid(T) == typeid(GlobalAnimation))
+					else if (typeid(T *) == typeid(GlobalAnimation *))
 						type = TYPE_GLOBALANIMATION;
-					else if (typeid(T) == typeid(Item))
+					else if (typeid(T *) == typeid(Item *))
 						type = TYPE_ITEM;
-					else if (typeid(T) == typeid(MainMenuLayout))
+					else if (typeid(T *) == typeid(MainMenuLayout *))
 						type = TYPE_MAINMENULAYOUT;
-					else if (typeid(T) == typeid(Map))
+					else if (typeid(T *) == typeid(Map *))
 						type = TYPE_MAP;
-					else if (typeid(T) == typeid(MonsterAnimation))
+					else if (typeid(T *) == typeid(MonsterAnimation *))
 						type = TYPE_MONSTERANIMATION;
-					else if (typeid(T) == typeid(Monster))
+					else if (typeid(T *) == typeid(Monster *))
 						type = TYPE_MONSTER;
-					else if (typeid(T) == typeid(MonsterGroup))
+					else if (typeid(T *) == typeid(MonsterGroup *))
 						type = TYPE_MONSTERGROUP;
-					else if (typeid(T) == typeid(PopupMenuLayout))
+					else if (typeid(T *) == typeid(PopupMenuLayout *))
 						type = TYPE_POPUPMENULAYOUT;
-					else if (typeid(T) == typeid(Skill))
+					else if (typeid(T *) == typeid(Skill *))
 						type = TYPE_SKILL;
-					else if (typeid(T) == typeid(Terrain))
+					else if (typeid(T *) == typeid(Terrain *))
 						type = TYPE_TERRAIN;
-					else if (typeid(T) == typeid(Tileset))
+					else if (typeid(T *) == typeid(Tileset *))
 						type = TYPE_TILESET;
-					else if (typeid(T) == typeid(Vehicle))
+					else if (typeid(T *) == typeid(Vehicle *))
 						type = TYPE_VEHICLE;
 					else
 					{
