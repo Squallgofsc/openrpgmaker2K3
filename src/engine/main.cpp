@@ -1,4 +1,5 @@
 #include <QApplication>
+#include <QCoreApplication>
 #include <QDir>
 #include <QMessageBox>
 #include <QTextStream>
@@ -10,6 +11,9 @@ int main(int argc, char *argv[])
 	const QStringList arguments = application.arguments();
 	const bool checkOnly = arguments.contains("--check");
 	QString projectPath = QDir::currentPath();
+	const QString bundledProject = QCoreApplication::applicationDirPath() + "/project";
+	if (QDir(bundledProject).exists())
+		projectPath = bundledProject;
 	for (int i = 1; i < arguments.size(); ++i)
 	{
 		if (arguments[i] != "--check")

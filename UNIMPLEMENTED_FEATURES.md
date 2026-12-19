@@ -238,18 +238,23 @@ Testé et validé : à 200%, l'affichage montre maintenant la vraie durée
 
 ---
 
-## 7. Menu Project > Create Game Disk
+## 7. Menu Project > Create Game Disk — IMPLÉMENTÉ
 
-**Statut : jamais implémenté.**
+**Statut : implémenté par ce fork.**
 
-Testé lors du point 5 (Play Test / génération de jeu). Le clic ne produit
-**aucun retour visuel et aucun fichier sur disque** — action totalement
-silencieuse. Confirmé dans le code source :
-`MainWindow::on_aCreateGameDisk_triggered()` ne contient que
-`TODO("Implement function");`, une macro qui ne fait littéralement rien à
-l'exécution. Cohérent avec le constat déjà fait sur le moteur de jeu
-(point 1) : sans moteur, il n'y a de toute façon rien de "jouable" à
-empaqueter dans un disque de jeu.
+Le menu sauvegarde le projet, demande un dossier de destination vide et
+crée une structure de jeu contenant `project/`, `data/`, l'exécutable
+`OpenRPGMaker2K3Engine`, les lanceurs `run.sh` et `run.bat`, ainsi qu'un
+`README.txt`. Le moteur trouve automatiquement le projet exporté dans
+`project/`.
+
+**Validation effectuée sous Linux :** export du projet modèle, vérification
+que le moteur copié charge le projet exporté avec `--check`, et refus d'une
+destination non vide.
+
+**Limites connues :** le deployment Windows avec `windeployqt6` n'a pas été
+testé sur Windows. Linux et macOS nécessitent encore un runtime Qt6 sur la
+machine cible ; un package binaire totalement autonome reste à produire.
 
 ---
 
@@ -665,16 +670,22 @@ position advances normally to the end, with no freeze.
 
 ---
 
-## 7. Project > Create Game Disk menu
+## 7. Project > Create Game Disk menu — IMPLEMENTED
 
-**Status: never implemented.**
+**Status: implemented by this fork.**
 
-Found during point 5 (Play Test / game generation). Clicking it produces
-**no visual feedback and no file on disk**: a totally silent action.
-Confirmed in the source: `MainWindow::on_aCreateGameDisk_triggered()` only
-contains `TODO("Implement function");`, a macro that does literally
-nothing at runtime. Consistent with the game engine finding (point 1):
-without an engine there is nothing "playable" to package into a game disk.
+The menu saves the project, asks for an empty destination folder, and creates
+a game structure containing `project/`, `data/`, the `OpenRPGMaker2K3Engine`
+executable, `run.sh` and `run.bat` launchers, and a `README.txt`. The engine
+automatically finds the exported project in `project/`.
+
+**Validated on Linux:** exported the template project, verified that the
+copied engine loads the exported project with `--check`, and confirmed that
+a non-empty destination is refused.
+
+**Known limitations:** Windows deployment with `windeployqt6` has not been
+tested on Windows. Linux and macOS still require a Qt6 runtime on the target
+machine; a fully standalone binary package remains to be produced.
 
 ---
 

@@ -171,6 +171,7 @@ HEADERS += about.h \
 					 getnumberdialog.h \
 					 getpartymemberdialog.h \
 					 getrandomnumberdialog.h \
+					 gamedisk.h \
 					 globalanimationpreview.h \
 					 helpmanual.h \
 					 imagebrowser.h \
@@ -402,6 +403,7 @@ SOURCES += animationautocomplete.cpp \
 					 getnumberdialog.cpp \
 					 getpartymemberdialog.cpp \
 					 getrandomnumberdialog.cpp \
+					 gamedisk.cpp \
 					 globalanimationpreview.cpp \
 					 helpmanual.cpp \
 					 imagebrowser.cpp \

@@ -110,6 +110,8 @@ le même esprit de partage que le projet initial.
   déplacement au clavier et changement de carte. **Game > Test Play** lance
   le moteur avec le projet courant ; les événements, combats, collisions,
   l'audio et la sauvegarde restent à implémenter.
+- **Project > Create Game Disk** : export du projet avec le moteur, les
+  ressources et les lanceurs, dans un dossier de destination vide.
 
 **Bugs corrigés (trouvés lors de tests fonctionnels approfondis)**
 - **Crash mémoire** à l'import de tileset RM2K3 (`importrm2k3tileset.cpp`)
@@ -190,6 +192,9 @@ quitte. Pour valider un projet sans ouvrir de fenêtre :
 ```sh
 QT_QPA_PLATFORM=offscreen ./OpenRPGMaker2K3Engine --check /chemin/du/projet
 ```
+Pour créer un dossier de jeu exporté, utiliser **Project > Create Game Disk**
+et choisir un dossier vide. Le dossier contient `project/`, `data/`, le
+moteur et les lanceurs `run.sh` / `run.bat`.
 
 #### Windows
 
@@ -218,9 +223,10 @@ venir :
 
 - **Moteur de jeu** (`src/engine`) : la base de rendu et de déplacement est
   disponible. Restent à implémenter les événements, collisions, combats,
-  menus, audio, sauvegarde/chargement et l'export d'un jeu autonome.
-- **Menu Project > Create Game Disk** : jamais implémenté (fonction vide
-  dans le code).
+  menus, audio, sauvegarde/chargement et les packages binaires autonomes.
+- **Menu Project > Create Game Disk** : l'export est disponible ; la
+  validation Windows et les packages binaires autonomes Linux/macOS restent
+  à tester/produire.
 - **Import externe** : les images illisibles ou de dimensions incorrectes
   sont désormais signalées par un message d'erreur. La traduction des
   messages reste à faire.
@@ -337,6 +343,8 @@ license)**
   keyboard movement, and map switching. **Game > Test Play** launches the
   engine with the current project; events, battles, collision, audio, and
   save/load remain to be implemented.
+- **Project > Create Game Disk**: exports the project with the engine,
+  resources, and launchers into an empty destination folder.
 
 **Bugs fixed (found through extensive functional testing)**
 - **Memory corruption crash** when importing an RM2K3 tileset
@@ -415,6 +423,9 @@ To validate a project without opening a window:
 ```sh
 QT_QPA_PLATFORM=offscreen ./OpenRPGMaker2K3Engine --check /path/to/project
 ```
+To create an exported game folder, choose **Project > Create Game Disk** and
+select an empty folder. It contains `project/`, `data/`, the engine, and the
+`run.sh` / `run.bat` launchers.
 
 #### Windows
 
@@ -444,9 +455,10 @@ updates are made:
 
 - **Game engine** (`src/engine`): the initial rendering and movement base
   is available. Events, collision, battles, menus, audio, save/load, and
-  standalone game export remain to be implemented.
-- **Project menu > Create Game Disk**: never implemented (empty function
-  body in the code).
+  standalone binary packages remain to be implemented.
+- **Project menu > Create Game Disk**: export is available; Windows
+  validation and standalone Linux/macOS binary packages remain to be
+  tested/produced.
 - **External import**: unreadable images and incorrect dimensions now
   produce an error message. Message translation is still pending.
 - **Features from newer RPG Maker generations** (VX, VX Ace, MV, MZ):

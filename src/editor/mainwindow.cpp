@@ -19,6 +19,7 @@
 #include <QMessageBox>
 #include <QProcess>
 #include <QFileInfo>
+#include <QFileDialog>
 #include <QCloseEvent>
 #include <QDir>
 #include <QGuiApplication>
@@ -37,6 +38,7 @@
 #include "importer.h"
 #include "loading.h"
 #include "helpmanual.h"
+#include "gamedisk.h"
 #include "mainwindow.h"
 #include "userpaths.h"
 #include "mappreview.h"
@@ -411,7 +413,19 @@ void MainWindow::on_aChangeProjectName_triggered()
 
 void MainWindow::on_aCreateGameDisk_triggered()
 {
-	TODO("Implement function");
+	if (!ProjectData::open)
+		return;
+	ProjectData::saveProject();
+	const QString destination = QFileDialog::getExistingDirectory(this, "Choose Game Disk Destination", ProjectData::projectsdir);
+	if (destination.isEmpty())
+		return;
+	QString error;
+	if (!GameDisk::create(ProjectData::projectLocation, destination, error))
+	{
+		QMessageBox::critical(this, "Game Disk Error", error);
+		return;
+	}
+	QMessageBox::information(this, "Game Disk Created", QString("The game disk was created in:\n%1").arg(QDir(destination).absolutePath()));
 }
 
 void MainWindow::on_aSaveChanges_triggered()
