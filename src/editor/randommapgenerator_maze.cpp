@@ -179,11 +179,8 @@ void RandomMapGenerator_Maze::generateMaze(unsigned long seed)
 			{
 				for (x = 0; x < mapWidth; ++x)
 				{
-					if (mapData[y * mapWidth + x] == CELL_UNVISITED)
-					{
-						fixMaze(x, y);
+					if (mapData[y * mapWidth + x] == CELL_UNVISITED && fixMaze(x, y))
 						found1 = true;
-					}
 				}
 			}
 			if (!found1)
@@ -204,11 +201,8 @@ void RandomMapGenerator_Maze::generateMaze(unsigned long seed)
 			{
 				for (x = 0; x < mapWidth; ++x)
 				{
-					if (mapData[y * mapWidth + x] == CELL_UNVISITED)
-					{
-						fixMaze(x, y);
+					if (mapData[y * mapWidth + x] == CELL_UNVISITED && fixMaze(x, y))
 						found1 = true;
-					}
 				}
 			}
 			if (!found1)
@@ -229,11 +223,8 @@ void RandomMapGenerator_Maze::generateMaze(unsigned long seed)
 			{
 				for (x = 0; x < mapWidth; ++x)
 				{
-					if (mapData[y * mapWidth + x] == CELL_UNVISITED)
-					{
-						fixMaze(x, y);
+					if (mapData[y * mapWidth + x] == CELL_UNVISITED && fixMaze(x, y))
 						found1 = true;
-					}
 				}
 			}
 			if (!found1)
@@ -254,11 +245,8 @@ void RandomMapGenerator_Maze::generateMaze(unsigned long seed)
 			{
 				for (x = 0; x < mapWidth; ++x)
 				{
-					if (mapData[y * mapWidth + x] == CELL_UNVISITED)
-					{
-						fixMaze(x, y);
+					if (mapData[y * mapWidth + x] == CELL_UNVISITED && fixMaze(x, y))
 						found1 = true;
-					}
 				}
 			}
 			if (!found1)

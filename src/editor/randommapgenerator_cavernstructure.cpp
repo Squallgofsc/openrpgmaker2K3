@@ -439,8 +439,10 @@ void RandomMapGenerator_CavernStructure::init()
 	numToPlace = placeFloor * (mapWidth * mapHeight);
 	if (numToPlace < 10)
 		numToPlace = 10;
-	while (numPlaced < numToPlace)
+	int floorAttempts = 0;
+	while (numPlaced < numToPlace && floorAttempts < numToPlace * 100 + 100)
 	{
+		++floorAttempts;
 		int x = (int)numberGenerator.getRandomNumber(0ul, (unsigned long)(mapWidth - 1));
 		int y = (int)numberGenerator.getRandomNumber(0ul, (unsigned long)(mapHeight - 1));
 		if (mapData1[y * mapWidth + x] == SPACE_UNUSED)
@@ -453,8 +455,10 @@ void RandomMapGenerator_CavernStructure::init()
 	numToPlace = placeCeiling * (mapWidth * mapHeight);
 	if (numToPlace < 10)
 		numToPlace = 10;
-	while (numPlaced < numToPlace)
+	int ceilingAttempts = 0;
+	while (numPlaced < numToPlace && ceilingAttempts < numToPlace * 100 + 100)
 	{
+		++ceilingAttempts;
 		int x = (int)numberGenerator.getRandomNumber(0ul, (unsigned long)(mapWidth - 1));
 		int y = (int)numberGenerator.getRandomNumber(0ul, (unsigned long)(mapHeight - 1));
 		if (mapData1[y * mapWidth + x] == SPACE_UNUSED && numNeighbors(x, y, SPACE_UNUSED) == 4)
@@ -664,7 +668,7 @@ void RandomMapGenerator_CavernStructure::placeWalls()
 									mapData2[location] = SPACE_UPPERWALL;
 							}
 						}
-						if (y3 >= 0 && y3 < mapHeight)
+						if (y2 >= 0 && y2 < mapHeight && y3 >= 0 && y3 < mapHeight)
 						{
 							int type1 = mapData1[y2 * mapWidth + x];
 							int type2 = mapData1[y3 * mapWidth + x];

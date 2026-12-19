@@ -478,6 +478,8 @@ void RandomMapGenerator_WorldMap::generateWorldMap(unsigned long seed)
 	int phase = 0;
 	bool done = false;
 	bool runCleanPhase = false;
+	const int maxCleaningPasses = 10;
+	int cleanPasses = 0;
 	cancel = false;
 	progressIndicator = new DualProgressIndicator("Generating World Map");
 	progressIndicator->setOverallProgressBarRange(0, 6);
@@ -748,12 +750,12 @@ void RandomMapGenerator_WorldMap::generateWorldMap(unsigned long seed)
 	numberGenerator.seedGenerator(seed);
 	if (mapData1 != NULL)
 	{
-		delete mapData1;
+		delete[] mapData1;
 		mapData1 = NULL;
 	}
 	if (mapData2 != NULL)
 	{
-		delete mapData2;
+		delete[] mapData2;
 		mapData2 = NULL;
 	}
 	mapData1 = new MapData[mapSize * mapSize];
@@ -797,7 +799,8 @@ void RandomMapGenerator_WorldMap::generateWorldMap(unsigned long seed)
 		{
 			if (runCleanPhase)
 			{
-				if (cleanPhase1())
+				const bool clean = cleanPhase1();
+				if (clean || ++cleanPasses >= maxCleaningPasses)
 				{
 					++phase;
 					progressIndicator->setOverallProgressBarValue(phase);
@@ -936,14 +939,22 @@ void RandomMapGenerator_WorldMap::on_sbNumTerrain_valueChanged(int value)
 
 void RandomMapGenerator_WorldMap::on_tbContinentTile_tileChanged(unsigned short value)
 {
-	ProjectData::DataReference<Tileset> *tilesetRef;
-	int continent = sbContinentNumber->value() - 1;
-	continents[continent].tileData.tilesetID = (unsigned char)((value >> 8u) % 256);
-	continents[continent].tileData.tileID = (unsigned char)(value % 256);
+	const int continent = sbContinentNumber->value() - 1;
+	const int tilesetID = (value >> 8u) % 256;
+	const int tileID = value % 256;
+	if (continent < 0 || continent >= 5 || tilesetID >= ProjectData::tilesetNames.size())
+		return;
+	ProjectData::DataReference<Tileset> *tilesetRef = new ProjectData::DataReference<Tileset>(tilesetID, __FILE__, __LINE__);
+	if (tileID >= (*tilesetRef)->numTiles())
+	{
+		delete tilesetRef;
+		return;
+	}
+	continents[continent].tileData.tilesetID = (unsigned char)tilesetID;
+	continents[continent].tileData.tileID = (unsigned char)tileID;
 	continents[continent].tileData.tileFlags = 0xff;
-	tilesetRef = new ProjectData::DataReference<Tileset>((value >> 8u) % 256, __FILE__, __LINE__);
-	for (int i = 0; i < 32; ++i)
-		continents[continent].tileData.phasePassability[i] = (*tilesetRef)->getTile(value % 256)->getPhasePassability(i);
+	for (int i = 0; i < NUM_PHASES; ++i)
+		continents[continent].tileData.phasePassability[i] = (*tilesetRef)->getTile(tileID)->getPhasePassability(i);
 	delete tilesetRef;
 }
 
@@ -1017,19 +1028,24 @@ void RandomMapGenerator_WorldMap::on_sbTerrainNumber_valueChanged(int value)
 
 void RandomMapGenerator_WorldMap::on_tbTerrainTile_tileChanged(unsigned short value)
 {
-	ProjectData::DataReference<Tileset> *tilesetRef;
-	int continent = sbContinentNumber->value() - 1;
-	int terrain = sbTerrainNumber->value() - 1;
-	if (continent != -1 && terrain != -1)
+	const int continent = sbContinentNumber->value() - 1;
+	const int terrain = sbTerrainNumber->value() - 1;
+	const int tilesetID = (value >> 8u) % 256;
+	const int tileID = value % 256;
+	if (continent < 0 || continent >= 5 || terrain < 0 || terrain >= continents[continent].numTerrain || tilesetID >= ProjectData::tilesetNames.size())
+		return;
+	ProjectData::DataReference<Tileset> *tilesetRef = new ProjectData::DataReference<Tileset>(tilesetID, __FILE__, __LINE__);
+	if (tileID >= (*tilesetRef)->numTiles())
 	{
-		continents[continent].terrain[terrain].tileData.tilesetID = (unsigned char)((value >> 8u) % 256);
-		continents[continent].terrain[terrain].tileData.tileID = (unsigned char)(value % 256);
-		continents[continent].terrain[terrain].tileData.tileFlags = 0xff;
-		tilesetRef = new ProjectData::DataReference<Tileset>((value >> 8u) % 256, __FILE__, __LINE__);
-		for (int i = 0; i < 32; ++i)
-			continents[continent].terrain[terrain].tileData.phasePassability[i] = (*tilesetRef)->getTile(value % 256)->getPhasePassability(i);
 		delete tilesetRef;
+		return;
 	}
+	continents[continent].terrain[terrain].tileData.tilesetID = (unsigned char)tilesetID;
+	continents[continent].terrain[terrain].tileData.tileID = (unsigned char)tileID;
+	continents[continent].terrain[terrain].tileData.tileFlags = 0xff;
+	for (int i = 0; i < NUM_PHASES; ++i)
+		continents[continent].terrain[terrain].tileData.phasePassability[i] = (*tilesetRef)->getTile(tileID)->getPhasePassability(i);
+	delete tilesetRef;
 }
 
 void RandomMapGenerator_WorldMap::on_rbTAmount_Few_toggled(bool on)
@@ -1208,46 +1224,52 @@ int RandomMapGenerator_WorldMap::numCardinalNeighbors(int x, int y, int continen
 
 void RandomMapGenerator_WorldMap::init()
 {
-	MapData *pMapData1;
-	int x, y, numToPlace, numPlaced;
+	auto placeTiles = [&](int continent, int count, bool water)
+	{
+		int numPlaced = 0;
+		int attempts = 0;
+		const int maxAttempts = count * 100 + 100;
+		while (numPlaced < count && attempts < maxAttempts)
+		{
+			++attempts;
+			const int x = (int)numberGenerator.getRandomNumber(0ul, (unsigned long)(mapSize - 1));
+			const int y = (int)numberGenerator.getRandomNumber(0ul, (unsigned long)(mapSize - 1));
+			MapData *pMapData1 = &mapData1[y * mapSize + x];
+			if (pMapData1->unused && pMapData1->continent == 0 && numCardinalNeighbors(x, y, 0, 0, true) == 4)
+			{
+				pMapData1->continent = continent;
+				pMapData1->terrain = 0;
+				pMapData1->unused = !water;
+				++numPlaced;
+			}
+		}
+		for (int y = 0; y < mapSize && numPlaced < count; ++y)
+		{
+			for (int x = 0; x < mapSize && numPlaced < count; ++x)
+			{
+				MapData *pMapData1 = &mapData1[y * mapSize + x];
+				if (pMapData1->unused && pMapData1->continent == 0 && numCardinalNeighbors(x, y, 0, 0, true) == 4)
+				{
+					pMapData1->continent = continent;
+					pMapData1->terrain = 0;
+					pMapData1->unused = !water;
+					++numPlaced;
+				}
+			}
+		}
+	};
 	for (int i = 0; i < numContinents; ++i)
 	{
+		int numToPlace;
 		if (continents[i].amount == AMOUNT_FEW)
 			numToPlace = mapSize * mapSize / 1000;
 		else if (continents[i].amount == AMOUNT_NORMAL)
 			numToPlace = mapSize * mapSize / 500;
-		else if (continents[i].amount == AMOUNT_LOTS)
+		else
 			numToPlace = mapSize * mapSize / 250;
-		numPlaced = 0;
-		while (numPlaced < numToPlace)
-		{
-			x = (int)numberGenerator.getRandomNumber(0ul, (unsigned long)(mapSize - 1));
-			y = (int)numberGenerator.getRandomNumber(0ul, (unsigned long)(mapSize - 1));
-			pMapData1 = &mapData1[y * mapSize + x];
-			if (pMapData1->unused && pMapData1->continent == 0 && numCardinalNeighbors(x, y, 0, 0, true) == 4)
-			{
-				pMapData1->continent = i + 1;
-				pMapData1->terrain = 0;
-				pMapData1->unused = true;
-				++numPlaced;
-			}
-		}
+		placeTiles(i + 1, numToPlace, false);
 	}
-	numToPlace = mapSize / 5;
-	numPlaced = 0;
-	while (numPlaced < numToPlace)
-	{
-		x = (int)numberGenerator.getRandomNumber(0ul, (unsigned long)(mapSize - 1));
-		y = (int)numberGenerator.getRandomNumber(0ul, (unsigned long)(mapSize - 1));
-		pMapData1 = &mapData1[y * mapSize + x];
-		if (pMapData1->unused && pMapData1->continent == 0 && numCardinalNeighbors(x, y, 0, 0, true) == 4)
-		{
-			pMapData1->continent = 0;
-			pMapData1->terrain = 0;
-			pMapData1->unused = false;
-			++numPlaced;
-		}
-	}
+	placeTiles(0, mapSize / 5, true);
 }
 
 void RandomMapGenerator_WorldMap::runInitPhase1()
@@ -1453,13 +1475,14 @@ bool RandomMapGenerator_WorldMap::cleanPhase1()
 			numNeighbors += numDiagonalNeighbors(x, y, pMapData1->continent, pMapData1->terrain, pMapData1->unused);
 			if (numNeighbors < 3)
 			{
+				if (!pMapData1->unused || pMapData1->continent != 0 || pMapData1->terrain != 0)
+					isClean = false;
 				pMapData1->continent = 0;
 				pMapData1->terrain = 0;
 				pMapData1->unused = true;
 				pMapData2->continent = 0;
 				pMapData2->terrain = 0;
 				pMapData2->unused = true;
-				isClean = false;
 			}
 		}
 	}

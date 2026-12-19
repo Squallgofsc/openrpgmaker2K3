@@ -337,20 +337,27 @@ void RandomMapGenerator_DungeonStructure::generateDungeonStructure(unsigned long
 	minHallLength = sbMinHallLength->value();
 	maxHallLength = sbMaxHallLength->value();
 	roomsPlaced = 0;
+	roomPlacementAttempts = maxPlacementAttempts;
 	roomWidth = (int)(numberGenerator.getRandomNumber((unsigned long)(minRoomWidth * 1000), (unsigned long)(maxRoomWidth * 1000)) / 1000ul) + 2;
 	roomHeight = (int)(numberGenerator.getRandomNumber((unsigned long)(minRoomHeight * 1000), (unsigned long)(maxRoomHeight * 1000)) / 1000ul) + 2;
 	addArea(0, 0, roomWidth, roomHeight, DIR_NORTH | DIR_SOUTH | DIR_EAST | DIR_WEST, SPACE_ROOMFLOOR);
 	++roomsPlaced;
 	while (roomsPlaced < numRooms)
 	{
+		const int previousMapSize = generatedMap.size();
+		const int previousRoomsPlaced = roomsPlaced;
+		int hallPlacementAttempts = 0;
 		QCoreApplication::processEvents();
 		done = false;
 		if (roomPlacementAttempts != maxPlacementAttempts)
 			done = true;
-		while (!done)
+		while (!done && hallPlacementAttempts < maxPlacementAttempts)
 		{
+			++hallPlacementAttempts;
 			hallLength = (int)(numberGenerator.getRandomNumber((unsigned long)(minHallLength * 1000), (unsigned long)(maxHallLength * 1000)) / 1000);
 			wallIndex = getRandomPoint();
+			if (wallIndex < 0)
+				break;
 			point = wallList[wallIndex];
 			availableDirections = 0;
 			north = false;
@@ -445,6 +452,8 @@ void RandomMapGenerator_DungeonStructure::generateDungeonStructure(unsigned long
 		{
 			int max = 0;
 			wallIndex = getRandomPoint();
+			if (wallIndex < 0)
+				break;
 			point = wallList[wallIndex];
 			north = false;
 			south = false;
@@ -476,6 +485,11 @@ void RandomMapGenerator_DungeonStructure::generateDungeonStructure(unsigned long
 				++max;
 			if (west)
 				++max;
+			if (max == 0)
+			{
+				++roomPlacementAttempts;
+				continue;
+			}
 			randomNumber = (int)(numberGenerator.getRandomNumber(1000ul, (unsigned long)(max * 1000)) / 1000ul);
 			if (north)
 			{
@@ -483,7 +497,7 @@ void RandomMapGenerator_DungeonStructure::generateDungeonStructure(unsigned long
 				if (randomNumber == 0)
 				{
 					max = 0;
-					bool spaceAvailable[roomWidth - 2];
+					QVector<bool> spaceAvailable(roomWidth - 2);
 					for (int i = 0; i < roomWidth - 2; ++i)
 					{
 						spaceAvailable[i] = isSpaceAvailable(point.x - i - 1, point.y - roomHeight, roomWidth, roomHeight);
@@ -523,7 +537,7 @@ void RandomMapGenerator_DungeonStructure::generateDungeonStructure(unsigned long
 				if (randomNumber == 0)
 				{
 					max = 0;
-					bool spaceAvailable[roomWidth - 2];
+					QVector<bool> spaceAvailable(roomWidth - 2);
 					for (int i = 0; i < roomWidth - 2; ++i)
 					{
 						spaceAvailable[i] = isSpaceAvailable(point.x - i - 1, point.y + 1, roomWidth, roomHeight);
@@ -563,7 +577,7 @@ void RandomMapGenerator_DungeonStructure::generateDungeonStructure(unsigned long
 				if (randomNumber == 0)
 				{
 					max = 0;
-					bool spaceAvailable[roomHeight - 2];
+					QVector<bool> spaceAvailable(roomHeight - 2);
 					for (int i = 0; i < roomHeight - 2; ++i)
 					{
 						spaceAvailable[i] = isSpaceAvailable(point.x + 1, point.y - i - 1, roomWidth, roomHeight);
@@ -603,7 +617,7 @@ void RandomMapGenerator_DungeonStructure::generateDungeonStructure(unsigned long
 				if (randomNumber == 0)
 				{
 					max = 0;
-					bool spaceAvailable[roomHeight - 2];
+					QVector<bool> spaceAvailable(roomHeight - 2);
 					for (int i = 0; i < roomHeight - 2; ++i)
 					{
 						spaceAvailable[i] = isSpaceAvailable(point.x - roomWidth, point.y - i - 1, roomWidth, roomHeight);
@@ -639,6 +653,8 @@ void RandomMapGenerator_DungeonStructure::generateDungeonStructure(unsigned long
 			}
 			++roomPlacementAttempts;
 		}
+		if (generatedMap.size() == previousMapSize && roomsPlaced == previousRoomsPlaced)
+			break;
 	}
 	if (cbRemoveDeadEnds->isChecked())
 		cleanDungeon();
@@ -728,15 +744,21 @@ bool RandomMapGenerator_DungeonStructure::Point::operator>(const RandomMapGenera
 
 int RandomMapGenerator_DungeonStructure::getRandomPoint()
 {
-	int randomPoint;
-	bool done = false;
-	while (!done)
+	if (wallList.isEmpty())
+		return -1;
+	const int maxAttempts = wallList.size() * 20 + 20;
+	for (int attempt = 0; attempt < maxAttempts; ++attempt)
 	{
-		randomPoint = (int)numberGenerator.getRandomNumber(1ul, (unsigned long)wallList.size()) - 1;
+		const int randomPoint = (int)numberGenerator.getRandomNumber(1ul, (unsigned long)wallList.size()) - 1;
 		if (isAdjacentToFloor(wallList[randomPoint]))
-			done = true;
+			return randomPoint;
 	}
-	return randomPoint;
+	for (int i = 0; i < wallList.size(); ++i)
+	{
+		if (isAdjacentToFloor(wallList[i]))
+			return i;
+	}
+	return -1;
 }
 
 bool RandomMapGenerator_DungeonStructure::isSpaceAvailable(int x, int y, int w, int h)
@@ -954,7 +976,7 @@ void RandomMapGenerator_DungeonStructure::placeWalls()
 									mapData[location] = SPACE_UPPERWALL;
 							}
 						}
-						if (y3 >= 0 && y3 < mapHeight)
+						if (y2 >= 0 && y2 < mapHeight && y3 >= 0 && y3 < mapHeight)
 						{
 							int type1 = mapData[y2 * mapWidth + x];
 							int type2 = mapData[y3 * mapWidth + x];
@@ -995,9 +1017,9 @@ void RandomMapGenerator_DungeonStructure::placeFloors()
 			else if (mapData[y * mapWidth + x] == SPACE_ROOMFLOOR)
 			{
 				max = 0;
-				if (cbUseHallFloorB->isChecked())
+				if (cbUseRoomFloorB->isChecked())
 					++max;
-				if (cbUseHallFloorC->isChecked())
+				if (cbUseRoomFloorC->isChecked())
 					++max;
 				randomNumber = (int)(numberGenerator.getRandomNumber(0ul, (unsigned long)(max * 1000)) / 1000ul);
 				if (randomNumber == 0)
@@ -1151,7 +1173,7 @@ void RandomMapGenerator_DungeonStructure::removeWall(Point point)
 
 void RandomMapGenerator_DungeonStructure::removeWall(int index)
 {
-	if (generatedMap.contains(wallList[index]))
+	if (index >= 0 && index < wallList.size() && generatedMap.contains(wallList[index]))
 	{
 		generatedMap[wallList[index]] = SPACE_HALLFLOOR;
 		wallList.removeAt(index);
