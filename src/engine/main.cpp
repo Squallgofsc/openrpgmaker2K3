@@ -1,0 +1,34 @@
+#include <QApplication>
+#include <QDir>
+#include <QMessageBox>
+#include <QTextStream>
+#include "engine.h"
+
+int main(int argc, char *argv[])
+{
+	QApplication application(argc, argv);
+	const QStringList arguments = application.arguments();
+	const bool checkOnly = arguments.contains("--check");
+	QString projectPath = QDir::currentPath();
+	for (int i = 1; i < arguments.size(); ++i)
+	{
+		if (arguments[i] != "--check")
+		{
+			projectPath = arguments[i];
+			break;
+		}
+	}
+	Engine engine;
+	if (!engine.loadProject(projectPath))
+	{
+		if (checkOnly)
+			QTextStream(stderr) << engine.errorString() << Qt::endl;
+		else
+			QMessageBox::critical(nullptr, "Open RPG Maker 2K3 Engine", engine.errorString());
+		return 1;
+	}
+	if (checkOnly)
+		return 0;
+	engine.show();
+	return application.exec();
+}

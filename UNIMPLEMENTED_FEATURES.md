@@ -22,25 +22,23 @@ systématique des 17 onglets de la fenêtre Database.
 
 ---
 
-## 1. Moteur de jeu (`src/engine`)
+## 1. Moteur de jeu (`src/engine`) — BASE IMPLÉMENTÉE
 
-**Statut : jamais implémenté, à aucune version connue du projet.**
+**Statut : première base Qt6 implémentée par ce fork.**
 
-- Le dossier `src/engine` est **vide** dans l'archive source officielle
-  0.2.3 elle-même (pas une erreur de notre archive).
-- Confirmé explicitement par le fichier `INSTALL` d'origine : *"Engine -
-  Linux: Not ready"* et *"Engine - Windows: Not ready"*.
-- Confirmé par le changelog officiel de la version 0.2.1 sur SourceForge :
-  le moteur ne faisait à l'époque que charger les données XML, sans aucun
-  rendu.
-- Confirmé par plusieurs avis d'utilisateurs sur la page SourceForge du
-  projet (2014, 2016, 2025) : aucun n'a jamais pu "jouer" un jeu créé avec
-  l'éditeur, faute de bouton "Play"/moteur d'exécution.
+Le nouvel exécutable `OpenRPGMaker2K3Engine` charge les fichiers XML d'un
+projet, décode les couches de cartes, charge les tuiles et affiche la carte.
+Le bouton **Game > Test Play** de l'éditeur lance ce moteur avec le projet
+courant. Les flèches déplacent le marqueur du joueur, **Tab** change de carte
+et **Échap** quitte le moteur.
 
-**Conséquence concrète :** l'éditeur permet de construire un jeu complet
-(cartes, bases de données, ressources), mais il n'existe **aucun moyen de
-le lancer ou de le tester réellement**, ni dans l'éditeur (pas de mode
-"playtest"), ni en dehors (pas d'exécutable de jeu généré).
+La validation automatique est disponible avec :
+`OpenRPGMaker2K3Engine --check /chemin/du/projet`.
+
+**Reste à implémenter :** événements et conditions, collisions et phases de
+passabilité, combats et groupes de monstres, audio, menus, sauvegarde/chargement,
+et export d'un exécutable de jeu autonome. Le rendu des tuiles automatiques et
+animées doit aussi être aligné sur le rendu complet de l'éditeur.
 
 ---
 
@@ -470,24 +468,23 @@ tabs of the Database window.
 
 ---
 
-## 1. Game engine (`src/engine`)
+## 1. Game engine (`src/engine`) — INITIAL BASE IMPLEMENTED
 
-**Status: never implemented, at any known version of the project.**
+**Status: initial Qt6 base implemented by this fork.**
 
-- The `src/engine` folder is **empty** in the official 0.2.3 source
-  archive itself (not an error in our archive).
-- Confirmed by the original `INSTALL` file: *"Engine - Linux: Not ready"*
-  and *"Engine - Windows: Not ready"*.
-- Confirmed by the official 0.2.1 changelog on SourceForge: the engine
-  only loaded the XML data, with no rendering.
-- Confirmed by several user reviews on the project's SourceForge page
-  (2014, 2016, 2025): nobody could ever "play" a game made with the
-  editor, for lack of a "Play" button or runtime.
+The new `OpenRPGMaker2K3Engine` executable loads a project's XML files,
+decodes map layers, loads tiles, and displays the map. The editor's
+**Game > Test Play** button launches this engine with the current project.
+Arrow keys move the player marker, **Tab** switches maps, and **Escape**
+quits the engine.
 
-**Practical consequence:** the editor can build a complete game (maps,
-databases, resources), but there is **no way to run or test it**, neither
-in the editor (no "playtest" mode) nor outside (no generated game
-executable).
+Automatic project validation is also available with:
+`OpenRPGMaker2K3Engine --check /path/to/project`.
+
+**Still to implement:** events and conditions, collision and passability
+phases, battles and monster groups, audio, menus, save/load, and export of
+a standalone game executable. Automatic and animated tile rendering must
+also be aligned with the editor's complete renderer.
 
 ---
 

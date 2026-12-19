@@ -106,6 +106,10 @@ le même esprit de partage que le projet initial.
 - **Database > Monster Groups** (jamais implémenté par l'auteur d'origine) :
   gestion des groupes, alignement, habitat par terrain et disposition des
   monstres, avec sauvegarde dans le projet.
+- **Moteur de jeu — base Qt6** : chargement des cartes XML, rendu des tuiles,
+  déplacement au clavier et changement de carte. **Game > Test Play** lance
+  le moteur avec le projet courant ; les événements, combats, collisions,
+  l'audio et la sauvegarde restent à implémenter.
 
 **Bugs corrigés (trouvés lors de tests fonctionnels approfondis)**
 - **Crash mémoire** à l'import de tileset RM2K3 (`importrm2k3tileset.cpp`)
@@ -172,7 +176,20 @@ cd openrpgmaker2k3-0.2.5-source
 qmake6 OpenRPGMaker2K3.pro
 make
 ```
-L'exécutable `OpenRPGMaker2K3` est généré à la racine du projet.
+L'exécutable `OpenRPGMaker2K3` est généré à la racine du projet. Le build
+produit aussi `OpenRPGMaker2K3Engine`.
+
+#### Moteur de jeu (base)
+
+Lancer le moteur avec un projet :
+```sh
+./OpenRPGMaker2K3Engine /chemin/du/projet
+```
+Les flèches déplacent le marqueur, **Tab** change de carte et **Échap**
+quitte. Pour valider un projet sans ouvrir de fenêtre :
+```sh
+QT_QPA_PLATFORM=offscreen ./OpenRPGMaker2K3Engine --check /chemin/du/projet
+```
 
 #### Windows
 
@@ -199,10 +216,9 @@ Ce qui suit recense tout ce qui reste non implémenté ou incomplet,
 découvert au fil des tests et qui sera rajouté au fil des mises à jour à
 venir :
 
-- **Moteur de jeu** (`src/engine`) : jamais implémenté par l'auteur
-  d'origine, à aucune version connue du projet. L'éditeur permet de
-  construire un jeu complet, mais aucun moyen de le lancer/tester
-  n'existe actuellement.
+- **Moteur de jeu** (`src/engine`) : la base de rendu et de déplacement est
+  disponible. Restent à implémenter les événements, collisions, combats,
+  menus, audio, sauvegarde/chargement et l'export d'un jeu autonome.
 - **Menu Project > Create Game Disk** : jamais implémenté (fonction vide
   dans le code).
 - **Import externe** : les images illisibles ou de dimensions incorrectes
@@ -317,6 +333,10 @@ license)**
 - **Database > Monster Groups** (never implemented by the original author):
   group management, alignment, per-terrain habitat, and monster layout,
   saved with the project.
+- **Game engine — initial Qt6 base**: XML map loading, tile rendering,
+  keyboard movement, and map switching. **Game > Test Play** launches the
+  engine with the current project; events, battles, collision, audio, and
+  save/load remain to be implemented.
 
 **Bugs fixed (found through extensive functional testing)**
 - **Memory corruption crash** when importing an RM2K3 tileset
@@ -381,7 +401,20 @@ cd openrpgmaker2k3-0.2.5-source
 qmake6 OpenRPGMaker2K3.pro
 make
 ```
-The `OpenRPGMaker2K3` executable is produced at the project root.
+The `OpenRPGMaker2K3` executable is produced at the project root. The build
+also produces `OpenRPGMaker2K3Engine`.
+
+#### Game engine (initial base)
+
+Run the engine with a project:
+```sh
+./OpenRPGMaker2K3Engine /path/to/project
+```
+Arrow keys move the marker, **Tab** switches maps, and **Escape** quits.
+To validate a project without opening a window:
+```sh
+QT_QPA_PLATFORM=offscreen ./OpenRPGMaker2K3Engine --check /path/to/project
+```
 
 #### Windows
 
@@ -409,9 +442,9 @@ The following tracks everything still unimplemented or incomplete,
 discovered through testing, and will keep being added to as future
 updates are made:
 
-- **Game engine** (`src/engine`): never implemented by the original
-  author, at any known version of the project. The editor lets you build
-  a complete game, but there is currently no way to run or test it.
+- **Game engine** (`src/engine`): the initial rendering and movement base
+  is available. Events, collision, battles, menus, audio, save/load, and
+  standalone game export remain to be implemented.
 - **Project menu > Create Game Disk**: never implemented (empty function
   body in the code).
 - **External import**: unreadable images and incorrect dimensions now

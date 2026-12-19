@@ -17,6 +17,8 @@
  ****************************************************************************/
 
 #include <QMessageBox>
+#include <QProcess>
+#include <QFileInfo>
 #include <QCloseEvent>
 #include <QDir>
 #include <QGuiApplication>
@@ -467,8 +469,18 @@ void MainWindow::on_aFindEvent_triggered()
 
 void MainWindow::on_aTestPlay_triggered()
 {
-	TODO("Implement Function");
-	QMessageBox::information(this, "Feature Not Implemented", "The engine is not yet fully implemented, but is coming soon. Until then please continue to review Open RPG Maker 2K3 and submit any feature requests or bug reports to the Open RPG Maker forum.");
+	ProjectData::saveProject();
+	QString enginePath = QCoreApplication::applicationDirPath() + "/OpenRPGMaker2K3Engine";
+#ifdef Q_OS_WIN
+	enginePath += ".exe";
+#endif
+	if (!QFileInfo::exists(enginePath))
+	{
+		QMessageBox::warning(this, "Engine Not Found", QString("The game engine executable was not found:\n%1\nBuild the project again to include src/engine.").arg(enginePath));
+		return;
+	}
+	if (!QProcess::startDetached(enginePath, QStringList() << ProjectData::projectLocation))
+		QMessageBox::warning(this, "Engine Error", QString("Failed to start the game engine:\n%1").arg(enginePath));
 }
 
 void MainWindow::on_aGameOptions_FS_toggled(bool on)

@@ -3,6 +3,7 @@ name: Build Qt6
 on:
   push:
     branches:
+      - main
       - 'vibe/**'
   pull_request:
     branches:
@@ -33,3 +34,6 @@ jobs:
       - name: Build
         working-directory: build
         run: make -j2
+
+      - name: Check engine project data
+        run: QT_QPA_PLATFORM=offscreen ./OpenRPGMaker2K3Engine --check data/xmlfiles

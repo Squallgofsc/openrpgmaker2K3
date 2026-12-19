@@ -6,7 +6,13 @@ Editor - Windows
     See BUILD_WINDOWS.md.
 
 Engine - Linux, Windows and macOS
-    Not ready.
+    Initial Qt6 engine: map loading, tile rendering, keyboard movement,
+    and map switching. It does not implement events, battles, audio,
+    collision, or save/load yet.
+    Run ./OpenRPGMaker2K3Engine /path/to/project from the repository root.
+    Controls: arrow keys move, Tab switches maps, Escape quits.
+    Validate a project without opening a window:
+    QT_QPA_PLATFORM=offscreen ./OpenRPGMaker2K3Engine --check /path/to/project
 
 Runtime and build dependencies - Linux (Debian/Ubuntu)
     Qt6, SDL2, SDL2_mixer, pkg-config and a C++17 compiler.
