@@ -314,7 +314,7 @@ terminée.
 
 ## 9. Traduction française de l'interface + sélecteur de langue
 
-**Statut : infrastructure et premier lot implémentés ; traduction complète en cours.**
+**Statut : infrastructure et premiers lots implémentés ; traduction complète en cours.**
 
 Question posée par Sébastien : l'interface n'existe qu'en anglais,
 est-il possible d'ajouter une traduction française complète avec un
@@ -328,19 +328,19 @@ mécanisme d'internationalisation standard de Qt. Le gros du travail
 mécanique (rendre chaque chaîne traduisible) est donc déjà fait, sans
 qu'aucune modification n'ait été nécessaire pour ce fork.
 
-**Premier lot livré :**
+**Premiers lots livrés :**
 1. Chargeur Qt partagé par l'éditeur et le moteur, avec catalogs dans
    `data/translations`.
 2. Préférence FR/EN persistante (`QSettings`) et substitution
    `OPENRPGMAKER_LANGUAGE=fr|en` pour les tests et les exports.
 3. Menu **Language** dans la barre de menus de la fenêtre principale, avec
    rétranslation à chaud.
-4. Catalogues `.ts`/`.qm` couvrant le moteur et la fenêtre principale
-   (123 messages au total).
+4. Catalogues `.ts`/`.qm` couvrant le moteur, la fenêtre principale et un
+   sous-ensemble de la Database (317 messages au total).
 
 **Reste à faire :**
-1. Traduire les autres fichiers `.ui`, les dialogues et les littéraux codés
-   en dur dans le code C++.
+1. Traduire les autres onglets de la Database, les autres fichiers `.ui`, les
+   dialogues et les littéraux codés en dur dans le code C++.
 2. Étendre les tests de non-régression à chaque nouveau lot.
 3. Valider la présentation française sur Windows et macOS.
 
@@ -756,7 +756,7 @@ To be resumed once the current phase (fixes + GitHub fork) is complete.
 
 ## 9. French UI translation + language selector
 
-**Status: infrastructure and first batch implemented; complete translation is in progress.**
+**Status: infrastructure and first batches implemented; complete translation is in progress.**
 
 Question asked by Sébastien: the interface only exists in English; can a
 complete French translation be added, with a language selector in an
@@ -769,17 +769,18 @@ nullptr)`, Qt's standard internationalization mechanism. The bulk of the
 mechanical work (making each string translatable) is therefore already
 done, with no change needed for this fork.
 
-**First batch delivered:**
+**First batches delivered:**
 1. Shared Qt loader for the editor and engine, with catalogs in
    `data/translations`.
 2. Persistent FR/EN preference (`QSettings`) and
    `OPENRPGMAKER_LANGUAGE=fr|en` override for tests and exports.
 3. **Language** menu in the main window menu bar, with live retranslation.
-4. `.ts`/`.qm` catalogs covering the engine and main window (123 messages
-   in total).
+4. `.ts`/`.qm` catalogs covering the engine, main window and a subset of the
+   Database (317 messages in total).
 
 **Remaining work:**
-1. Translate the other `.ui` files, dialogs and hard-coded C++ literals.
+1. Translate the other Database tabs, other `.ui` files, dialogs and
+   hard-coded C++ literals.
 2. Extend regression tests with each new batch.
 3. Validate the French layout on Windows and macOS.
 

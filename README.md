@@ -253,9 +253,10 @@ venir :
   les tutoriels (la page « General Tutorials » n'est qu'un espace réservé).
   Les nouvelles pages sont rédigées en anglais et en français.
 - **Traduction française de l'interface** + sélecteur de langue : l'infrastructure
-  Qt est en place et le premier lot est livré (moteur et fenêtre principale,
-  123 chaînes). Le menu **Language** permet de choisir FR/EN ; les autres
-  fenêtres, dialogues et littéraux codés en dur restent à traduire par lots.
+  Qt est en place et les premiers lots sont livrés (moteur, fenêtre principale
+  et sous-ensemble de la Database, 317 messages). Le menu **Language** permet
+  de choisir FR/EN ; les autres fenêtres, dialogues et littéraux codés en dur
+  restent à traduire par lots.
 
 ---
 
@@ -495,9 +496,9 @@ updates are made:
   "General Tutorials" page is only a placeholder). New pages are written in
   English and French.
 - **French UI translation** + language selector: the Qt infrastructure and
-  first batch are delivered (engine and main window, 123 strings). The
-  **Language** menu selects FR/EN; other windows, dialogs and hard-coded
-  literals remain to be translated in batches.
+  first batches are delivered (engine, main window and a subset of the
+  Database, 317 messages). The **Language** menu selects FR/EN; other windows,
+  dialogs and hard-coded literals remain to be translated in batches.
 
 ---
 

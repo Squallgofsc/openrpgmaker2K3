@@ -2,6 +2,1070 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fr_FR">
     <context>
+        <name>Database</name>
+        <message>
+            <location filename="../../src/editor/database.ui" line="26" />
+            <source>Database</source>
+            <translation>Base de données</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database.ui" line="131" />
+            <source>Section</source>
+            <translation>Section</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database.ui" line="170" />
+            <source>Tilesets</source>
+            <translation>Jeux de tuiles</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database.ui" line="192" />
+            <source>Terrain</source>
+            <translation>Terrain</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database.ui" line="211" />
+            <source>Characters</source>
+            <translation>Personnages</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database.ui" line="230" />
+            <source>Classes</source>
+            <translation>Classes</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database.ui" line="249" />
+            <source>Character Sprites</source>
+            <translation>Sprites de personnages</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database.ui" line="268" />
+            <source>Skills</source>
+            <translation>Compétences</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database.ui" line="287" />
+            <source>Items</source>
+            <translation>Objets</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database.ui" line="306" />
+            <source>Battle Animations</source>
+            <translation>Animations de combat</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database.ui" line="325" />
+            <source>Global Animations</source>
+            <translation>Animations globales</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database.ui" line="351" />
+            <source>Attributes</source>
+            <translation>Attributs</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database.ui" line="370" />
+            <source>Conditions</source>
+            <translation>Conditions</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database.ui" line="389" />
+            <source>Strings</source>
+            <translation>Chaînes</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database.ui" line="408" />
+            <source>System</source>
+            <translation>Système</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database.ui" line="427" />
+            <source>Common Events</source>
+            <translation>Événements communs</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database.ui" line="446" />
+            <source>Monster Animations</source>
+            <translation>Animations de monstres</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database.ui" line="465" />
+            <source>Monsters</source>
+            <translation>Monstres</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database.ui" line="484" />
+            <source>Monster Groups</source>
+            <translation>Groupes de monstres</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database.ui" line="503" />
+            <source>Screen Layouts</source>
+            <translation>Dispositions d'écran</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database.ui" line="578" />
+            <source>Shift Up</source>
+            <translation>Déplacer vers le haut</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database.ui" line="587" />
+            <source>Shift Down</source>
+            <translation>Déplacer vers le bas</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database.ui" line="596" />
+            <source>Shift Left</source>
+            <translation>Déplacer vers la gauche</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database.ui" line="605" />
+            <source>Shift Right</source>
+            <translation>Déplacer vers la droite</translation>
+        </message>
+    </context>
+    <context>
+        <name>Database_Attributes</name>
+        <message>
+            <location filename="../../src/editor/database_attributes.ui" line="26" />
+            <source>Attributes Tab</source>
+            <translation>Onglet Attributs</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_attributes.ui" line="131" />
+            <source>Attributes</source>
+            <translation>Attributs</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_attributes.ui" line="181" />
+            <source>Array Size</source>
+            <translation>Taille du tableau</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_attributes.ui" line="242" />
+            <source>Name</source>
+            <translation>Nom</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_attributes.ui" line="313" />
+            <source>Attribute Type</source>
+            <translation>Type d'attribut</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_attributes.ui" line="332" />
+            <source>Weapon</source>
+            <translation>Arme</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_attributes.ui" line="342" />
+            <source>Magic</source>
+            <translation>Magie</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_attributes.ui" line="388" />
+            <source>Damage Multiplier</source>
+            <translation>Multiplicateur de dégâts</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_attributes.ui" line="433" />
+            <location filename="../../src/editor/database_attributes.ui" line="502" />
+            <location filename="../../src/editor/database_attributes.ui" line="571" />
+            <location filename="../../src/editor/database_attributes.ui" line="640" />
+            <location filename="../../src/editor/database_attributes.ui" line="709" />
+            <source>%</source>
+            <translation>%</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_attributes.ui" line="455" />
+            <location filename="../../src/editor/database_attributes.ui" line="524" />
+            <location filename="../../src/editor/database_attributes.ui" line="593" />
+            <location filename="../../src/editor/database_attributes.ui" line="662" />
+            <location filename="../../src/editor/database_attributes.ui" line="731" />
+            <source>...</source>
+            <translation>...</translation>
+        </message>
+    </context>
+    <context>
+        <name>Database_Classes</name>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="26" />
+            <source>Classes Tab</source>
+            <translation>Onglet Classes</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="125" />
+            <source>Classes</source>
+            <translation>Classes</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="175" />
+            <source>Array Size</source>
+            <translation>Taille du tableau</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="236" />
+            <source>Name</source>
+            <translation>Nom</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="307" />
+            <source>Sprite</source>
+            <translation>Sprite</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="417" />
+            <source>Opacity</source>
+            <translation>Opacité</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="442" />
+            <source>%</source>
+            <translation>%</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="470" />
+            <location filename="../../src/editor/database_classes.ui" line="1247" />
+            <location filename="../../src/editor/database_classes.ui" line="1620" />
+            <location filename="../../src/editor/database_classes.ui" line="1631" />
+            <source>...</source>
+            <translation>...</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="544" />
+            <source>Options</source>
+            <translation>Options</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="572" />
+            <source>Duel Wielding</source>
+            <translation>Combat à deux armes</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="579" />
+            <source>Equipment Locked</source>
+            <translation>Équipement verrouillé</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="586" />
+            <source>A.I. Controlled</source>
+            <translation>Contrôlé par l'IA</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="593" />
+            <source>Mighty Guard</source>
+            <translation>Garde puissante</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="673" />
+            <source>Base Stats</source>
+            <translation>Statistiques de base</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="736" />
+            <source>Max HP</source>
+            <translation>PV max</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="813" />
+            <source>Attack</source>
+            <translation>Attaque</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="890" />
+            <source>Wisdom</source>
+            <translation>Sagesse</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="974" />
+            <source>Max MP</source>
+            <translation>PM max</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="1051" />
+            <source>Defense</source>
+            <translation>Défense</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="1128" />
+            <source>Agility</source>
+            <translation>Agilité</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="1207" />
+            <source>Experience Curve</source>
+            <translation>Courbe d'expérience</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="1240" />
+            <source>Primary: 0; Secondary: 0;</source>
+            <translation>Principal : 0 ; Secondaire : 0 ;</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="1330" />
+            <source>Battle Commands</source>
+            <translation>Commandes de combat</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="1355" />
+            <location filename="../../src/editor/database_classes.ui" line="1364" />
+            <location filename="../../src/editor/database_classes.ui" line="1373" />
+            <location filename="../../src/editor/database_classes.ui" line="1382" />
+            <location filename="../../src/editor/database_classes.ui" line="1391" />
+            <location filename="../../src/editor/database_classes.ui" line="1400" />
+            <source>(NONE)</source>
+            <translation>(AUCUN)</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="1429" />
+            <source>Row</source>
+            <translation>Rangée</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="1462" />
+            <source>Configure</source>
+            <translation>Configurer</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="1528" />
+            <source>Skill Progression</source>
+            <translation>Progression des compétences</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="1592" />
+            <source>Lvl</source>
+            <translation>Niv.</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="1597" />
+            <source>Skill Learned</source>
+            <translation>Compétence apprise</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="1688" />
+            <source>Condition Resist</source>
+            <translation>Résistance aux conditions</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_classes.ui" line="1771" />
+            <source>Attribute Resist</source>
+            <translation>Résistance aux attributs</translation>
+        </message>
+    </context>
+    <context>
+        <name>Database_CommonEvents</name>
+        <message>
+            <location filename="../../src/editor/database_commonevents.ui" line="10" />
+            <source>Common Events Tab</source>
+            <translation>Onglet Événements communs</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_commonevents.ui" line="77" />
+            <location filename="../../src/editor/database_commonevents.ui" line="96" />
+            <source>Common Events</source>
+            <translation>Événements communs</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_commonevents.ui" line="101" />
+            <source>Array Size</source>
+            <translation>Taille du tableau</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_commonevents.ui" line="110" />
+            <source>Name:</source>
+            <translation>Nom :</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_commonevents.ui" line="112" />
+            <source>Trigger:</source>
+            <translation>Déclencheur :</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_commonevents.ui" line="115" />
+            <source>Call (run only when called by an event)</source>
+            <translation>Appel (exécution uniquement lorsqu'un événement l'appelle)</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_commonevents.ui" line="116" />
+            <source>Automatic start (blocks other events)</source>
+            <translation>Démarrage automatique (bloque les autres événements)</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_commonevents.ui" line="117" />
+            <source>Parallel process</source>
+            <translation>Processus parallèle</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_commonevents.ui" line="120" />
+            <source>Only run while switch is ON:</source>
+            <translation>Exécuter uniquement si l'interrupteur est ACTIVÉ :</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_commonevents.ui" line="127" />
+            <source>Event Commands (double-click or Enter to insert, Space to edit, Delete to remove)</source>
+            <translation>Commandes d'événement (double-clic ou Entrée pour insérer, Espace pour modifier, Suppr pour supprimer)</translation>
+        </message>
+    </context>
+    <context>
+        <name>Database_MonsterGroups</name>
+        <message>
+            <location filename="../../src/editor/database_monstergroups.ui" line="8" />
+            <location filename="../../src/editor/database_monstergroups.ui" line="18" />
+            <source>Monster Groups</source>
+            <translation>Groupes de monstres</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monstergroups.ui" line="29" />
+            <source>Array Size</source>
+            <translation>Taille du tableau</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monstergroups.ui" line="39" />
+            <source>Group properties</source>
+            <translation>Propriétés du groupe</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monstergroups.ui" line="41" />
+            <source>Name</source>
+            <translation>Nom</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monstergroups.ui" line="43" />
+            <source>Alignment</source>
+            <translation>Alignement</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monstergroups.ui" line="46" />
+            <source>Manual</source>
+            <translation>Manuel</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monstergroups.ui" line="47" />
+            <source>Automatic</source>
+            <translation>Automatique</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monstergroups.ui" line="55" />
+            <source>Monster layout</source>
+            <translation>Disposition des monstres</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monstergroups.ui" line="60" />
+            <source>Add Monster</source>
+            <translation>Ajouter un monstre</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monstergroups.ui" line="67" />
+            <source>Monster</source>
+            <translation>Monstre</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monstergroups.ui" line="68" />
+            <source>X</source>
+            <translation>X</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monstergroups.ui" line="69" />
+            <source>Y</source>
+            <translation>Y</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monstergroups.ui" line="74" />
+            <source>Delete Selected Monster</source>
+            <translation>Supprimer le monstre sélectionné</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monstergroups.ui" line="82" />
+            <source>Habitat by terrain</source>
+            <translation>Habitat par terrain</translation>
+        </message>
+    </context>
+    <context>
+        <name>Database_Monsters</name>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="26" />
+            <source>Monsters Tab</source>
+            <translation>Onglet Monstres</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="125" />
+            <source>Monsters</source>
+            <translation>Monstres</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="175" />
+            <source>Array Size</source>
+            <translation>Taille du tableau</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="273" />
+            <source>Name</source>
+            <translation>Nom</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="367" />
+            <source>Basic Stats</source>
+            <translation>Statistiques de base</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="428" />
+            <source>Max HP</source>
+            <translation>PV max</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="472" />
+            <location filename="../../src/editor/database_monsters.ui" line="557" />
+            <location filename="../../src/editor/database_monsters.ui" line="660" />
+            <location filename="../../src/editor/database_monsters.ui" line="745" />
+            <location filename="../../src/editor/database_monsters.ui" line="848" />
+            <location filename="../../src/editor/database_monsters.ui" line="933" />
+            <location filename="../../src/editor/database_monsters.ui" line="1574" />
+            <location filename="../../src/editor/database_monsters.ui" line="1656" />
+            <location filename="../../src/editor/database_monsters.ui" line="1792" />
+            <location filename="../../src/editor/database_monsters.ui" line="2097" />
+            <location filename="../../src/editor/database_monsters.ui" line="2213" />
+            <location filename="../../src/editor/database_monsters.ui" line="2632" />
+            <location filename="../../src/editor/database_monsters.ui" line="2643" />
+            <source>...</source>
+            <translation>...</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="516" />
+            <source>Max MP</source>
+            <translation>PM max</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="619" />
+            <source>Attack</source>
+            <translation>Attaque</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="704" />
+            <source>Defense</source>
+            <translation>Défense</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="807" />
+            <source>Wisdom</source>
+            <translation>Sagesse</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="892" />
+            <source>Agility</source>
+            <translation>Agilité</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="1029" />
+            <source>Monster Graphic</source>
+            <translation>Graphisme du monstre</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="1151" />
+            <source>Monster Animation</source>
+            <translation>Animation du monstre</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="1212" />
+            <location filename="../../src/editor/database_monsters.ui" line="2268" />
+            <source>Options</source>
+            <translation>Options</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="1237" />
+            <source>Transparent</source>
+            <translation>Transparent</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="1244" />
+            <source>Flying</source>
+            <translation>Volant</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="1290" />
+            <source>Hue Shift</source>
+            <translation>Teinte</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="1472" />
+            <source>Spoils</source>
+            <translation>Butin</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="1533" />
+            <source>Experience</source>
+            <translation>Expérience</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="1618" />
+            <source>Money</source>
+            <translation>Argent</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="1718" />
+            <source>Item Drops</source>
+            <translation>Objets lâchés</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="1758" />
+            <source>Probability:</source>
+            <translation>Probabilité :</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="1770" />
+            <location filename="../../src/editor/database_monsters.ui" line="2072" />
+            <source>%</source>
+            <translation>%</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="1808" />
+            <source>Configure Items</source>
+            <translation>Configurer les objets</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="1968" />
+            <source>Critical Hits</source>
+            <translation>Coups critiques</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="2032" />
+            <source>Rate:</source>
+            <translation>Taux :</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="2142" />
+            <source>Multiplier:</source>
+            <translation>Multiplicateur :</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="2182" />
+            <source>x</source>
+            <translation>x</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="2296" />
+            <source>Attacks often miss</source>
+            <translation>Les attaques manquent souvent</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="2354" />
+            <source>Battle Event</source>
+            <translation>Événement de combat</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="2373" />
+            <location filename="../../src/editor/database_monsters.ui" line="2436" />
+            <source>Configure</source>
+            <translation>Configurer</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="2417" />
+            <source>A.I.</source>
+            <translation>IA</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="2524" />
+            <source>Behavior</source>
+            <translation>Comportement</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="2586" />
+            <source>Action</source>
+            <translation>Action</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="2591" />
+            <source>Precondition</source>
+            <translation>Condition préalable</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="2596" />
+            <source>Priority</source>
+            <translation>Priorité</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="2703" />
+            <source>Condition Resist</source>
+            <translation>Résistance aux conditions</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsters.ui" line="2798" />
+            <source>Attribute Resist</source>
+            <translation>Résistance aux attributs</translation>
+        </message>
+    </context>
+    <context>
+        <name>Database_ScreenLayouts</name>
+        <message>
+            <location filename="../../src/editor/database_screenlayouts.ui" line="26" />
+            <source>Screen Layouts Tab</source>
+            <translation>Onglet Dispositions d'écran</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_screenlayouts.ui" line="119" />
+            <source>Layouts</source>
+            <translation>Dispositions</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_screenlayouts.ui" line="157" />
+            <source>1</source>
+            <translation>1</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_screenlayouts.ui" line="174" />
+            <source>Name:</source>
+            <translation>Nom :</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_screenlayouts.ui" line="246" />
+            <location filename="../../src/editor/database_screenlayouts.ui" line="249" />
+            <source>New Main Menu</source>
+            <translation>Nouveau menu principal</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_screenlayouts.ui" line="258" />
+            <location filename="../../src/editor/database_screenlayouts.ui" line="261" />
+            <source>Delete Menu</source>
+            <translation>Supprimer le menu</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_screenlayouts.ui" line="270" />
+            <location filename="../../src/editor/database_screenlayouts.ui" line="273" />
+            <source>New Popup Menu</source>
+            <translation>Nouveau menu contextuel</translation>
+        </message>
+    </context>
+    <context>
+        <name>Database_Terrain</name>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="26" />
+            <source>Terrain Tab</source>
+            <translation>Onglet Terrain</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="125" />
+            <location filename="../../src/editor/database_terrain.ui" line="189" />
+            <source>Terrain</source>
+            <translation>Terrain</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="203" />
+            <source>Array Size</source>
+            <translation>Taille du tableau</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="273" />
+            <source>Name</source>
+            <translation>Nom</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="343" />
+            <source>Damage</source>
+            <translation>Dégâts</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="384" />
+            <location filename="../../src/editor/database_terrain.ui" line="475" />
+            <location filename="../../src/editor/database_terrain.ui" line="596" />
+            <location filename="../../src/editor/database_terrain.ui" line="1271" />
+            <location filename="../../src/editor/database_terrain.ui" line="1360" />
+            <location filename="../../src/editor/database_terrain.ui" line="1557" />
+            <location filename="../../src/editor/database_terrain.ui" line="1640" />
+            <location filename="../../src/editor/database_terrain.ui" line="1865" />
+            <location filename="../../src/editor/database_terrain.ui" line="1995" />
+            <location filename="../../src/editor/database_terrain.ui" line="2125" />
+            <location filename="../../src/editor/database_terrain.ui" line="2255" />
+            <source>...</source>
+            <translation>...</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="431" />
+            <source>Enc. Mult.</source>
+            <translation>Mult. de rencontre</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="450" />
+            <location filename="../../src/editor/database_terrain.ui" line="1843" />
+            <location filename="../../src/editor/database_terrain.ui" line="1973" />
+            <location filename="../../src/editor/database_terrain.ui" line="2103" />
+            <location filename="../../src/editor/database_terrain.ui" line="2233" />
+            <source>%</source>
+            <translation>%</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="522" />
+            <source>Sound Effect</source>
+            <translation>Effet sonore</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="565" />
+            <source>(OFF)</source>
+            <translation>(DÉSACTIVÉ)</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="634" />
+            <source>Play only if damaged</source>
+            <translation>Jouer uniquement si des dégâts sont subis</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="698" />
+            <source>Background Association</source>
+            <translation>Association d'arrière-plan</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="753" />
+            <location filename="../../src/editor/database_terrain.ui" line="856" />
+            <location filename="../../src/editor/database_terrain.ui" line="1130" />
+            <source>Background</source>
+            <translation>Arrière-plan</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="769" />
+            <source>Frame</source>
+            <translation>Cadre</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="815" />
+            <source>Global Animation</source>
+            <translation>Animation globale</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="872" />
+            <location filename="../../src/editor/database_terrain.ui" line="1425" />
+            <source>Foreground</source>
+            <translation>Premier plan</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="960" />
+            <source>Background Image</source>
+            <translation>Image d'arrière-plan</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="1039" />
+            <source>*Map properties can overide this setting.</source>
+            <translation>*Les propriétés de la carte peuvent remplacer ce paramètre.</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="1192" />
+            <location filename="../../src/editor/database_terrain.ui" line="1484" />
+            <source>Set</source>
+            <translation>Définir</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="1202" />
+            <location filename="../../src/editor/database_terrain.ui" line="1494" />
+            <source>H. Scroll</source>
+            <translation>Défilement H.</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="1221" />
+            <location filename="../../src/editor/database_terrain.ui" line="1310" />
+            <location filename="../../src/editor/database_terrain.ui" line="1513" />
+            <location filename="../../src/editor/database_terrain.ui" line="1596" />
+            <source>Speed:</source>
+            <translation>Vitesse :</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="1291" />
+            <location filename="../../src/editor/database_terrain.ui" line="1577" />
+            <source>V. Scroll</source>
+            <translation>Défilement V.</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="1736" />
+            <source>Special Battle Types</source>
+            <translation>Types de combat spéciaux</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="1755" />
+            <source>Initiative</source>
+            <translation>Initiative</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="1787" />
+            <location filename="../../src/editor/database_terrain.ui" line="2047" />
+            <source>(Party)</source>
+            <translation>(Groupe)</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="1885" />
+            <source>Back Attack</source>
+            <translation>Attaque par derrière</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="1917" />
+            <location filename="../../src/editor/database_terrain.ui" line="2177" />
+            <source>(Enemy)</source>
+            <translation>(Ennemi)</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="2015" />
+            <location filename="../../src/editor/database_terrain.ui" line="2145" />
+            <source>Surround Attack</source>
+            <translation>Attaque entourante</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="2314" />
+            <source>Grid Depth of Field</source>
+            <translation>Profondeur de champ de la grille</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="2333" />
+            <source>Shallow</source>
+            <translation>Peu profond</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="2343" />
+            <source>Deep</source>
+            <translation>Profond</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="2355" />
+            <source>Custom</source>
+            <translation>Personnalisé</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="2454" />
+            <source>Sprite Display</source>
+            <translation>Affichage des sprites</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="2497" />
+            <source>Normal</source>
+            <translation>Normal</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="2507" />
+            <source>Obscure Bottom Third</source>
+            <translation>Masquer le tiers inférieur</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="2526" />
+            <source>Obscure Botton half</source>
+            <translation>Masquer la moitié inférieure</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_terrain.ui" line="2533" />
+            <source>Semi-Transparent</source>
+            <translation>Semi-transparent</translation>
+        </message>
+    </context>
+    <context>
+        <name>Database_Tilesets</name>
+        <message>
+            <location filename="../../src/editor/database_tilesets.ui" line="26" />
+            <source>Tilesets Tab</source>
+            <translation>Onglet Jeux de tuiles</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_tilesets.ui" line="151" />
+            <location filename="../../src/editor/database_tilesets.ui" line="218" />
+            <source>Tilesets</source>
+            <translation>Jeux de tuiles</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_tilesets.ui" line="226" />
+            <source>Array Size</source>
+            <translation>Taille du tableau</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_tilesets.ui" line="302" />
+            <source>Name</source>
+            <translation>Nom</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_tilesets.ui" line="372" />
+            <source>Tileset File</source>
+            <translation>Fichier de jeu de tuiles</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_tilesets.ui" line="457" />
+            <source>Number of Tiles</source>
+            <translation>Nombre de tuiles</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_tilesets.ui" line="551" />
+            <source>Editing Mode</source>
+            <translation>Mode d'édition</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_tilesets.ui" line="589" />
+            <location filename="../../src/editor/database_tilesets.ui" line="1427" />
+            <location filename="../../src/editor/database_tilesets.ui" line="1494" />
+            <source>Terrain</source>
+            <translation>Terrain</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_tilesets.ui" line="627" />
+            <source>Phase Passability</source>
+            <translation>Passabilité des phases</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_tilesets.ui" line="696" />
+            <source>Adjust Tile Layout</source>
+            <translation>Ajuster la disposition des tuiles</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_tilesets.ui" line="734" />
+            <source>Tiling Groups</source>
+            <translation>Groupes de tuilage</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_tilesets.ui" line="778" />
+            <source>Tile Group:</source>
+            <translation>Groupe de tuiles :</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_tilesets.ui" line="796" />
+            <source>N/A</source>
+            <translation>N/D</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_tilesets.ui" line="824" />
+            <location filename="../../src/editor/database_tilesets.ui" line="965" />
+            <source>...</source>
+            <translation>...</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_tilesets.ui" line="872" />
+            <source>Set FPS</source>
+            <translation>Définir les FPS</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_tilesets.ui" line="919" />
+            <source>FPS:</source>
+            <translation>FPS :</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_tilesets.ui" line="1013" />
+            <source>Toggle Ping Pong</source>
+            <translation>Activer/désactiver le ping-pong</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_tilesets.ui" line="1051" />
+            <source>Set Uniform Terrain</source>
+            <translation>Définir le terrain uniforme</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_tilesets.ui" line="1086" />
+            <source>Add Tiles</source>
+            <translation>Ajouter des tuiles</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_tilesets.ui" line="1121" />
+            <source>Delete Tiles</source>
+            <translation>Supprimer des tuiles</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_tilesets.ui" line="1164" />
+            <source>Tile Preview</source>
+            <translation>Aperçu des tuiles</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_tilesets.ui" line="1306" />
+            <source>Tiles</source>
+            <translation>Tuiles</translation>
+        </message>
+    </context>
+    <context>
         <name>Engine</name>
         <message>
             <location filename="../../src/engine/engine.cpp" line="40" />

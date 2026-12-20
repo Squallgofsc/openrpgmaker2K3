@@ -4,15 +4,23 @@ Les sources Qt sont dans `openrpgmaker2k3_fr.ts` et le catalog compilé utilisé
 à l'exécution est `openrpgmaker2k3_fr.qm`. Le dossier est copié avec `data/`
 dans les jeux exportés.
 
-Premier lot livré : contexte `Engine` et fenêtre `MainWindow`, soit 123
-messages. Les autres contextes restent à ajouter par lots.
+Premiers lots livrés : contexts `Engine`, `MainWindow` et un sous-ensemble de
+la Database, soit 317 messages. Les autres contexts restent à ajouter par lots.
 
-Pour extraire les chaînes après une modification du moteur ou de la fenêtre
-principale, puis recompiler le catalog :
+Pour extraire les chaînes des contexts déjà couverts, puis recompiler le catalog :
 
 ```sh
 lupdate src/editor/mainwindow.ui src/editor/mainwindow.cpp \
   src/engine/engine.cpp src/engine/main.cpp \
+  src/editor/database.ui src/editor/database.cpp \
+  src/editor/database_tilesets.ui src/editor/database_tilesets.cpp \
+  src/editor/database_terrain.ui src/editor/database_terrain.cpp \
+  src/editor/database_classes.ui src/editor/database_classes.cpp \
+  src/editor/database_monsters.ui src/editor/database_monsters.cpp \
+  src/editor/database_attributes.ui src/editor/database_attributes.cpp \
+  src/editor/database_commonevents.ui src/editor/database_commonevents.cpp \
+  src/editor/database_monstergroups.ui src/editor/database_monstergroups.cpp \
+  src/editor/database_screenlayouts.ui src/editor/database_screenlayouts.cpp \
   -ts data/translations/openrpgmaker2k3_fr.ts
 lrelease data/translations/openrpgmaker2k3_fr.ts \
   -qm data/translations/openrpgmaker2k3_fr.qm
@@ -22,15 +30,23 @@ The Qt sources are in `openrpgmaker2k3_fr.ts`; the compiled catalog loaded at
 runtime is `openrpgmaker2k3_fr.qm`. This directory is copied with `data/` into
 exported games.
 
-First delivered batch: `Engine` and `MainWindow` contexts, 123 messages total.
-Other contexts remain to be added in batches.
+First batches delivered: `Engine`, `MainWindow` and a subset of the Database
+contexts, 317 messages total. Other contexts remain to be added in batches.
 
-To extract strings after changing the engine or main window, then rebuild the
-catalog:
+To extract strings from the contexts already covered, then rebuild the catalog:
 
 ```sh
 lupdate src/editor/mainwindow.ui src/editor/mainwindow.cpp \
   src/engine/engine.cpp src/engine/main.cpp \
+  src/editor/database.ui src/editor/database.cpp \
+  src/editor/database_tilesets.ui src/editor/database_tilesets.cpp \
+  src/editor/database_terrain.ui src/editor/database_terrain.cpp \
+  src/editor/database_classes.ui src/editor/database_classes.cpp \
+  src/editor/database_monsters.ui src/editor/database_monsters.cpp \
+  src/editor/database_attributes.ui src/editor/database_attributes.cpp \
+  src/editor/database_commonevents.ui src/editor/database_commonevents.cpp \
+  src/editor/database_monstergroups.ui src/editor/database_monstergroups.cpp \
+  src/editor/database_screenlayouts.ui src/editor/database_screenlayouts.cpp \
   -ts data/translations/openrpgmaker2k3_fr.ts
 lrelease data/translations/openrpgmaker2k3_fr.ts \
   -qm data/translations/openrpgmaker2k3_fr.qm
