@@ -5071,6 +5071,122 @@ Images ping-pong : 0 1 2 1 0 ...</translation>
         </message>
     </context>
     <context>
+        <name>GameDisk</name>
+        <message>
+            <location filename="../../src/editor/gamedisk.cpp" line="16" />
+            <source>Destination file already exists: "%1".</source>
+            <translation>Le fichier de destination existe déjà : "%1".</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/gamedisk.cpp" line="21" />
+            <source>Failed to copy "%1" to "%2".</source>
+            <translation>Échec de la copie de "%1" vers "%2".</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/gamedisk.cpp" line="32" />
+            <source>Source directory does not exist: "%1".</source>
+            <translation>Le dossier source n'existe pas : "%1".</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/gamedisk.cpp" line="37" />
+            <location filename="../../src/editor/gamedisk.cpp" line="50" />
+            <source>Failed to create directory: "%1".</source>
+            <translation>Échec de la création du dossier : "%1".</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/gamedisk.cpp" line="65" />
+            <source>Failed to write "%1".</source>
+            <translation>Échec de l'écriture de "%1".</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/gamedisk.cpp" line="80" />
+            <source>The destination must be outside the project directory.</source>
+            <translation>La destination doit être en dehors du dossier du projet.</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/gamedisk.cpp" line="86" />
+            <source>The destination directory is not empty: "%1".</source>
+            <translation>Le dossier de destination n'est pas vide : "%1".</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/gamedisk.cpp" line="91" />
+            <source>The project has no maps directory: "%1".</source>
+            <translation>Le projet n'a pas de dossier maps : "%1".</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/gamedisk.cpp" line="102" />
+            <source>The game engine was not found: "%1". Build the project first.</source>
+            <translation>Le moteur de jeu est introuvable : "%1". Compilez d'abord le projet.</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/gamedisk.cpp" line="110" />
+            <source>The global data directory was not found: "%1".</source>
+            <translation>Le dossier de données global est introuvable : "%1".</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/gamedisk.cpp" line="142" />
+            <source>windeployqt6 was not found. Install the Qt6 tools or run windeployqt manually in the destination directory.</source>
+            <translation>windeployqt6 est introuvable. Installez les outils Qt6 ou exécutez windeployqt manuellement dans le dossier de destination.</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/gamedisk.cpp" line="149" />
+            <source>windeployqt failed with exit code %1.</source>
+            <translation>Échec de windeployqt avec le code de sortie %1.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Loading</name>
+        <message>
+            <location filename="../../src/editor/loading.ui" line="23" />
+            <location filename="../../src/editor/loading.ui" line="128" />
+            <location filename="../../src/editor/loading.cpp" line="50" />
+            <location filename="../../src/editor/loading.cpp" line="63" />
+            <location filename="../../src/editor/loading.cpp" line="80" />
+            <source>Loading</source>
+            <translation>Chargement</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/loading.ui" line="161" />
+            <source>Loading....</source>
+            <translation>Chargement....</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/loading.cpp" line="29" />
+            <source>Loading Project</source>
+            <translation>Chargement du projet</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/loading.cpp" line="31" />
+            <source>Creating Project</source>
+            <translation>Création du projet</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/loading.cpp" line="33" />
+            <source>Generating Maze</source>
+            <translation>Génération du labyrinthe</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/loading.cpp" line="35" />
+            <source>Generating Dungeon-Like Structure</source>
+            <translation>Génération de la structure de donjon</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/loading.cpp" line="37" />
+            <source>Importing Resources</source>
+            <translation>Importation des ressources</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/loading.cpp" line="39" />
+            <source>Generating Cavern-Like Structure</source>
+            <translation>Génération de la structure de caverne</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/loading.cpp" line="41" />
+            <source>Locating tiles</source>
+            <translation>Localisation des tuiles</translation>
+        </message>
+    </context>
+    <context>
         <name>MainWindow</name>
         <message>
             <location filename="../../src/editor/mainwindow.ui" line="24" />

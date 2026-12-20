@@ -25,7 +25,7 @@ class Loading : public QDialog, public Ui::Loading
 {
 	Q_OBJECT
 	public:
-		Loading(QString title="Loading", QWidget *parent=0);
+		Loading(QString title=QString(), QWidget *parent=0);
 		~Loading();
 		void doneLoading();
 	protected slots:

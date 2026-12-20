@@ -254,7 +254,7 @@ venir :
   Les nouvelles pages sont rédigées en anglais et en français.
 - **Traduction française de l'interface** + sélecteur de langue : l'infrastructure
   Qt est en place et les premiers lots sont livrés (moteur, fenêtre principale
-  et les 18 onglets de la Database, Create Project et Open Project, 1038 messages). Le menu **Language** permet
+  et les 18 onglets de la Database, Create/Open Project, Loading et Game Disk, 1059 messages). Le menu **Language** permet
   de choisir FR/EN ; les autres fenêtres, dialogues et littéraux codés en dur
   restent à traduire par lots.
 
@@ -497,7 +497,7 @@ updates are made:
   English and French.
 - **French UI translation** + language selector: the Qt infrastructure and
   first batches are delivered (engine, main window, all 18 Database tabs,
-  Create Project and Open Project, 1038 messages). The **Language** menu selects FR/EN; other windows, dialogs
+  Create/Open Project, Loading and Game Disk, 1059 messages). The **Language** menu selects FR/EN; other windows, dialogs
   and hard-coded literals remain to be translated in batches.
 
 ---

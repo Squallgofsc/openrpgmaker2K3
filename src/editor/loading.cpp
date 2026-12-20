@@ -21,8 +21,33 @@
 #include <QTimer>
 #include "loading.h"
 
+namespace
+{
+	QString translateLoadingTitle(const QString &title)
+	{
+		if (title == "Loading Project")
+			return QCoreApplication::translate("Loading", "Loading Project");
+		if (title == "Creating Project")
+			return QCoreApplication::translate("Loading", "Creating Project");
+		if (title == "Generating Maze")
+			return QCoreApplication::translate("Loading", "Generating Maze");
+		if (title == "Generating Dungeon-Like Structure")
+			return QCoreApplication::translate("Loading", "Generating Dungeon-Like Structure");
+		if (title == "Importing Resources")
+			return QCoreApplication::translate("Loading", "Importing Resources");
+		if (title == "Generating Cavern-Like Structure")
+			return QCoreApplication::translate("Loading", "Generating Cavern-Like Structure");
+		if (title == "Locating tiles")
+			return QCoreApplication::translate("Loading", "Locating tiles");
+		return title;
+	}
+}
+
 Loading::Loading(QString title, QWidget *parent) : QDialog(parent)
 {
+	title = translateLoadingTitle(title);
+	if (title.isEmpty())
+		title = tr("Loading");
 	setupUi(this);
 	setWindowTitle(title);
 	lblTitle->setText(title);
@@ -35,7 +60,7 @@ Loading::Loading(QString title, QWidget *parent) : QDialog(parent)
 	setMaximumWidth(width());
 	setMinimumHeight(height());
 	setMaximumHeight(height());
-	lblLoading->setText("Loading");
+	lblLoading->setText(tr("Loading"));
 	allowClose = false;
 	numberOfDots = 0;
 }
@@ -52,7 +77,7 @@ void Loading::doneLoading()
 
 void Loading::updateLoadingText()
 {
-	QString loadingText = "Loading";
+	QString loadingText = tr("Loading");
 	numberOfDots = (numberOfDots + 1) % 5;
 	for (int i = 0; i < numberOfDots; ++i)
 		loadingText += ".";

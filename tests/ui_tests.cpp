@@ -6,6 +6,7 @@
 #include <QTemporaryDir>
 #include "createproject.h"
 #include "database.h"
+#include "loading.h"
 #include "localization.h"
 #include "mainwindow.h"
 #include "openproject.h"
@@ -112,6 +113,17 @@ int main(int argc, char **argv)
 			return 1;
 		if (!smokeWidget(dialog))
 			return 1;
+	}
+	qInfo() << "Testing loading dialog";
+	{
+		Loading dialog(QStringLiteral("Loading Project"));
+		const bool french = Localization::language() == "fr";
+		const QString expectedTitle = french ? QStringLiteral("Chargement du projet") : QStringLiteral("Loading Project");
+		const QString expectedLoading = french ? QStringLiteral("Chargement") : QStringLiteral("Loading");
+		if (dialog.windowTitle() != expectedTitle || dialog.lblTitle->text() != expectedTitle
+			|| dialog.lblLoading->text() != expectedLoading)
+			return 1;
+		dialog.doneLoading();
 	}
 	qInfo() << "Testing create project";
 	{

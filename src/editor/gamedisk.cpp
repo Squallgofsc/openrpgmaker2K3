@@ -13,12 +13,12 @@ namespace
 	{
 		if (QFile::exists(destination))
 		{
-			error = QString("Destination file already exists: \"%1\".").arg(destination);
+			error = QCoreApplication::translate("GameDisk", "Destination file already exists: \"%1\".").arg(destination);
 			return false;
 		}
 		if (!QFile::copy(source, destination))
 		{
-			error = QString("Failed to copy \"%1\" to \"%2\".").arg(source, destination);
+			error = QCoreApplication::translate("GameDisk", "Failed to copy \"%1\" to \"%2\".").arg(source, destination);
 			return false;
 		}
 		return true;
@@ -29,12 +29,12 @@ namespace
 		QDir sourceDirectory(source);
 		if (!sourceDirectory.exists())
 		{
-			error = QString("Source directory does not exist: \"%1\".").arg(source);
+			error = QCoreApplication::translate("GameDisk", "Source directory does not exist: \"%1\".").arg(source);
 			return false;
 		}
 		if (!QDir().mkpath(destination))
 		{
-			error = QString("Failed to create directory: \"%1\".").arg(destination);
+			error = QCoreApplication::translate("GameDisk", "Failed to create directory: \"%1\".").arg(destination);
 			return false;
 		}
 		QDirIterator iterator(source, QDir::Files|QDir::Dirs|QDir::Hidden|QDir::NoDotAndDotDot|QDir::NoSymLinks, QDirIterator::Subdirectories);
@@ -47,7 +47,7 @@ namespace
 			{
 				if (!QDir().mkpath(targetPath))
 				{
-					error = QString("Failed to create directory: \"%1\".").arg(targetPath);
+					error = QCoreApplication::translate("GameDisk", "Failed to create directory: \"%1\".").arg(targetPath);
 					return false;
 				}
 			}
@@ -62,7 +62,7 @@ namespace
 		QFile file(fileName);
 		if (!file.open(QIODevice::WriteOnly | QIODevice::Text))
 		{
-			error = QString("Failed to write \"%1\".").arg(fileName);
+			error = QCoreApplication::translate("GameDisk", "Failed to write \"%1\".").arg(fileName);
 			return false;
 		}
 		file.write(text.toUtf8());
@@ -77,18 +77,18 @@ bool GameDisk::create(const QString &projectPath, const QString &destination, QS
 	const QString target = QDir(destination).absolutePath();
 	if (sourceProject == target || target.startsWith(sourceProject + "/"))
 	{
-		error = "The destination must be outside the project directory.";
+		error = QCoreApplication::translate("GameDisk", "The destination must be outside the project directory.");
 		return false;
 	}
 	QDir targetDirectory(target);
 	if (targetDirectory.exists() && !targetDirectory.entryList(QDir::Files|QDir::Dirs|QDir::Hidden|QDir::NoDotAndDotDot|QDir::NoSymLinks).isEmpty())
 	{
-		error = QString("The destination directory is not empty: \"%1\".").arg(target);
+		error = QCoreApplication::translate("GameDisk", "The destination directory is not empty: \"%1\".").arg(target);
 		return false;
 	}
 	if (!QDir(sourceProject + "/maps").exists())
 	{
-		error = QString("The project has no maps directory: \"%1\".").arg(sourceProject);
+		error = QCoreApplication::translate("GameDisk", "The project has no maps directory: \"%1\".").arg(sourceProject);
 		return false;
 	}
 #ifdef Q_OS_WIN
@@ -99,7 +99,7 @@ bool GameDisk::create(const QString &projectPath, const QString &destination, QS
 	const QString engineSource = QCoreApplication::applicationDirPath() + "/" + engineName;
 	if (!QFileInfo::exists(engineSource))
 	{
-		error = QString("The game engine was not found: \"%1\". Build the project first.").arg(engineSource);
+		error = QCoreApplication::translate("GameDisk", "The game engine was not found: \"%1\". Build the project first.").arg(engineSource);
 		return false;
 	}
 	QString dataSource = QCoreApplication::applicationDirPath() + "/data";
@@ -107,7 +107,7 @@ bool GameDisk::create(const QString &projectPath, const QString &destination, QS
 		dataSource = QDir::current().absolutePath() + "/data";
 	if (!QDir(dataSource).exists())
 	{
-		error = QString("The global data directory was not found: \"%1\".").arg(dataSource);
+		error = QCoreApplication::translate("GameDisk", "The global data directory was not found: \"%1\".").arg(dataSource);
 		return false;
 	}
 	if (!QDir().mkpath(target) || !copyDirectory(sourceProject, target + "/project", error)
@@ -139,14 +139,14 @@ bool GameDisk::create(const QString &projectPath, const QString &destination, QS
 		deployTool = QStandardPaths::findExecutable("windeployqt");
 	if (deployTool.isEmpty())
 	{
-		error = "windeployqt6 was not found. Install the Qt6 tools or run windeployqt manually in the destination directory.";
+		error = QCoreApplication::translate("GameDisk", "windeployqt6 was not found. Install the Qt6 tools or run windeployqt manually in the destination directory.");
 		return false;
 	}
 	QProcess process;
 	const int result = process.execute(deployTool, QStringList() << "--dir" << target << target + "/" + engineName);
 	if (result != 0)
 	{
-		error = QString("windeployqt failed with exit code %1.").arg(result);
+		error = QCoreApplication::translate("GameDisk", "windeployqt failed with exit code %1.").arg(result);
 		return false;
 	}
 #endif
