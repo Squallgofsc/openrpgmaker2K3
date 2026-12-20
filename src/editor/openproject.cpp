@@ -82,14 +82,14 @@ void OpenProject::on_bRename_clicked()
 void OpenProject::on_bDelete_clicked()
 {
 	QString directoryName = twProjectList->item(twProjectList->currentRow(), 1)->text();
-	int confirm = QMessageBox::question(NULL, "Confirm Delete", "Are you sure you want to delete the selected project.\n", QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
+	int confirm = QMessageBox::question(NULL, tr("Confirm Delete"), tr("Are you sure you want to delete the selected project.\n"), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
 	if (confirm == QMessageBox::Yes)
 	{
 		QDir dir(ProjectData::projectsdir);
 		if (cleanDirectory(QDir(ProjectData::projectsdir + QString("/") + directoryName)))
 		{
 			if (!dir.rmdir(directoryName))
-				QMessageBox::critical(NULL, "Error: Delete Failed", "Failed to delete the project directory.\n");
+				QMessageBox::critical(NULL, tr("Error: Delete Failed"), tr("Failed to delete the project directory.\n"));
 			updateProjectList();
 		}
 	}
@@ -97,7 +97,7 @@ void OpenProject::on_bDelete_clicked()
 
 void OpenProject::on_tbBrowse_clicked()
 {
-	QString folderPath = QFileDialog::getExistingDirectory(0, "Open Directory", ProjectData::projectsdir, QFileDialog::ShowDirsOnly);
+	QString folderPath = QFileDialog::getExistingDirectory(0, tr("Open Directory"), ProjectData::projectsdir, QFileDialog::ShowDirsOnly);
 	if (!folderPath.isEmpty())
 	{
 		ProjectData::projectsdir = UserPaths::projectsDir(folderPath);
@@ -134,7 +134,7 @@ void OpenProject::updateProjectList()
 				}
 			}
 			else
-				QMessageBox::critical(0, "XML Error", XMLNode::parseError);
+				QMessageBox::critical(0, tr("XML Error"), XMLNode::parseError);
 		}
 	}
 	twProjectList->clearContents();
@@ -171,7 +171,7 @@ bool OpenProject::cleanDirectory(QDir dir)
 		QFileInfo info = infoList[i];
 		if (!info.isWritable())
 		{
-			QMessageBox::critical(NULL, "Error: Delete Failed", QString("Failed to delete the project directory, as you don't have write permision to the file \"%1\"").arg(info.absoluteFilePath()));
+			QMessageBox::critical(NULL, tr("Error: Delete Failed"), tr("Failed to delete the project directory, as you don't have write permision to the file \"%1\"").arg(info.absoluteFilePath()));
 			return false;
 		}
 		if (info.isDir())
@@ -180,13 +180,13 @@ bool OpenProject::cleanDirectory(QDir dir)
 				return false;
 			if (!dir.rmdir(info.fileName()))
 			{
-				QMessageBox::critical(NULL, "Error: Delete Failed", QString("Failed to delete the directory \"%1\".\n").arg(info.absoluteFilePath()));
+				QMessageBox::critical(NULL, tr("Error: Delete Failed"), tr("Failed to delete the directory \"%1\".\n").arg(info.absoluteFilePath()));
 				return false;
 			}
 		}
 		else if (!dir.remove(info.fileName()))
 		{
-			QMessageBox::critical(NULL, "Error: Delete Failed", QString("Failed to delete the file \"%1\".\n").arg(info.absoluteFilePath()));
+			QMessageBox::critical(NULL, tr("Error: Delete Failed"), tr("Failed to delete the file \"%1\".\n").arg(info.absoluteFilePath()));
 			return false;
 		}
 	}

@@ -25,7 +25,7 @@ Suites individuelles :
 - `tests/run_randommap_tests.sh build` : générateurs de cartes, tailles maximales, graines, répétitions et tuiles invalides ;
 - `tests/run_importer_tests.sh build` : validateurs d’images, allers-retours XML des tuiles de carte et intégrité des 137 fichiers XML ;
 - `tests/run_engine_tests.sh` : chargement, rendu, clavier, collisions directionnelles, événements de message et projets invalides du moteur ;
-- `tests/run_ui_tests.sh build` : construction et affichage offscreen des fenêtres principales et des 18 onglets de la Database en anglais et en français, avec changement de langue à chaud pour la fenêtre principale ;
+- `tests/run_ui_tests.sh build` : construction et affichage offscreen des fenêtres principales, des 18 onglets de la Database, Create Project et Open Project en anglais et en français, avec changement de langue à chaud pour la fenêtre principale ;
 
 Build et tests avec AddressSanitizer/UndefinedBehaviorSanitizer :
 
@@ -60,7 +60,7 @@ Individual suites:
 - `tests/run_randommap_tests.sh build`: map generators, maximum sizes, seeds, repeated generation and invalid tiles;
 - `tests/run_importer_tests.sh build`: image validators, map tile XML round-trips and integrity of all 137 XML files;
 - `tests/run_engine_tests.sh`: engine loading, rendering, keyboard input, directional collisions, event messages and invalid projects;
-- `tests/run_ui_tests.sh build`: offscreen construction and display of the main windows and all 18 Database tabs in English and French, including live language switching for the main window;
+- `tests/run_ui_tests.sh build`: offscreen construction and display of the main windows, all 18 Database tabs, Create Project and Open Project in English and French, including live language switching for the main window;
 
 Build and test with AddressSanitizer/UndefinedBehaviorSanitizer:
 

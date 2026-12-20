@@ -335,8 +335,9 @@ qu'aucune modification n'ait été nécessaire pour ce fork.
    `OPENRPGMAKER_LANGUAGE=fr|en` pour les tests et les exports.
 3. Menu **Language** dans la barre de menus de la fenêtre principale, avec
    rétranslation à chaud.
-4. Catalogues `.ts`/`.qm` couvrant le moteur, la fenêtre principale et les
-   18 onglets de la Database (1013 messages au total).
+4. Catalogues `.ts`/`.qm` couvrant le moteur, la fenêtre principale, les
+   18 onglets de la Database, Create Project et Open Project (1038 messages
+   au total).
 
 **Reste à faire :**
 1. Traduire les autres fichiers `.ui`, les dialogues et les littéraux codés
@@ -775,8 +776,8 @@ done, with no change needed for this fork.
 2. Persistent FR/EN preference (`QSettings`) and
    `OPENRPGMAKER_LANGUAGE=fr|en` override for tests and exports.
 3. **Language** menu in the main window menu bar, with live retranslation.
-4. `.ts`/`.qm` catalogs covering the engine, main window and all 18 Database
-   tabs (1013 messages in total).
+4. `.ts`/`.qm` catalogs covering the engine, main window, all 18 Database
+   tabs, Create Project and Open Project (1038 messages in total).
 
 **Remaining work:**
 1. Translate the other `.ui` files, dialogs and hard-coded C++ literals.

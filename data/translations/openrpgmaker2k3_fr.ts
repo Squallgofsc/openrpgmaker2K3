@@ -2,6 +2,39 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fr_FR">
     <context>
+        <name>CreateProject</name>
+        <message>
+            <location filename="../../src/editor/createproject.ui" line="23" />
+            <source>Create Project</source>
+            <translation>Créer un projet</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/createproject.ui" line="116" />
+            <source>Game Name</source>
+            <translation>Nom du jeu</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/createproject.ui" line="157" />
+            <source>Directory Name</source>
+            <translation>Nom du dossier</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/createproject.ui" line="198" />
+            <source>Project Path</source>
+            <translation>Chemin du projet</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/createproject.ui" line="232" />
+            <source>...</source>
+            <translation>...</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/createproject.cpp" line="78" />
+            <source>Open Directory</source>
+            <translation>Ouvrir un dossier</translation>
+        </message>
+    </context>
+    <context>
         <name>Database</name>
         <message>
             <location filename="../../src/editor/database.ui" line="26" />
@@ -5647,6 +5680,115 @@ Images ping-pong : 0 1 2 1 0 ...</translation>
             <location filename="../../src/editor/mainwindow.cpp" line="125" />
             <source>&amp;Language</source>
             <translation>&amp;Langue</translation>
+        </message>
+    </context>
+    <context>
+        <name>OpenProject</name>
+        <message>
+            <location filename="../../src/editor/openproject.ui" line="17" />
+            <source>Open Project</source>
+            <translation>Ouvrir un projet</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/openproject.ui" line="121" />
+            <source>Project List</source>
+            <translation>Liste des projets</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/openproject.ui" line="156" />
+            <source>Game</source>
+            <translation>Jeu</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/openproject.ui" line="165" />
+            <source>Directory</source>
+            <translation>Dossier</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/openproject.ui" line="188" />
+            <source>Open</source>
+            <translation>Ouvrir</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/openproject.ui" line="195" />
+            <source>Cancel</source>
+            <translation>Annuler</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/openproject.ui" line="218" />
+            <source>Rename</source>
+            <translation>Renommer</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/openproject.ui" line="228" />
+            <source>Delete</source>
+            <translation>Supprimer</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/openproject.ui" line="266" />
+            <source>Project Path</source>
+            <translation>Chemin du projet</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/openproject.ui" line="300" />
+            <source>...</source>
+            <translation>...</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/openproject.cpp" line="85" />
+            <source>Confirm Delete</source>
+            <translation>Confirmer la suppression</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/openproject.cpp" line="85" />
+            <source>Are you sure you want to delete the selected project.
+</source>
+            <translation>Êtes-vous sûr de vouloir supprimer le projet sélectionné.
+</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/openproject.cpp" line="92" />
+            <location filename="../../src/editor/openproject.cpp" line="174" />
+            <location filename="../../src/editor/openproject.cpp" line="183" />
+            <location filename="../../src/editor/openproject.cpp" line="189" />
+            <source>Error: Delete Failed</source>
+            <translation>Erreur : échec de la suppression</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/openproject.cpp" line="92" />
+            <source>Failed to delete the project directory.
+</source>
+            <translation>Échec de la suppression du dossier du projet.
+</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/openproject.cpp" line="100" />
+            <source>Open Directory</source>
+            <translation>Ouvrir un dossier</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/openproject.cpp" line="137" />
+            <source>XML Error</source>
+            <translation>Erreur XML</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/openproject.cpp" line="174" />
+            <source>Failed to delete the project directory, as you don't have write permision to the file "%1"</source>
+            <translation>Échec de la suppression du dossier du projet, car vous n'avez pas la permission d'écriture sur le fichier "%1"</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/openproject.cpp" line="183" />
+            <source>Failed to delete the directory "%1".
+</source>
+            <translation>Échec de la suppression du dossier "%1".
+</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/openproject.cpp" line="189" />
+            <source>Failed to delete the file "%1".
+</source>
+            <translation>Échec de la suppression du fichier "%1".
+</translation>
         </message>
     </context>
 </TS>

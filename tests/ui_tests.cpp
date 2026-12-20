@@ -116,12 +116,20 @@ int main(int argc, char **argv)
 	qInfo() << "Testing create project";
 	{
 		CreateProject dialog;
+		const bool french = Localization::language() == "fr";
+		const QString expectedTitle = french ? QStringLiteral("Créer un projet") : QStringLiteral("Create Project");
+		if (dialog.windowTitle() != expectedTitle)
+			return 1;
 		if (!smokeWidget(dialog))
 			return 1;
 	}
 	qInfo() << "Testing open project";
 	{
 		OpenProject dialog;
+		const bool french = Localization::language() == "fr";
+		const QString expectedTitle = french ? QStringLiteral("Ouvrir un projet") : QStringLiteral("Open Project");
+		if (dialog.windowTitle() != expectedTitle)
+			return 1;
 		if (!smokeWidget(dialog))
 			return 1;
 	}

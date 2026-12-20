@@ -75,7 +75,7 @@ void CreateProject::on_leDirName_textChanged(QString text)
 
 void CreateProject::on_tbBrowse_clicked()
 {
-	QString folderPath = QFileDialog::getExistingDirectory(0, "Open Directory", ProjectData::projectsdir, QFileDialog::ShowDirsOnly);
+	QString folderPath = QFileDialog::getExistingDirectory(0, tr("Open Directory"), ProjectData::projectsdir, QFileDialog::ShowDirsOnly);
 	if (!folderPath.isEmpty())
 	{
 		ProjectData::projectsdir = UserPaths::projectsDir(folderPath);
