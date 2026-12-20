@@ -254,10 +254,10 @@ Map::Map(XMLNode MapNode)
 			phasePassability += (unsigned long)tileDataBytes[2];
 			for (int k = 0; k < NUM_PHASES; ++k)
 				tileData.phasePassability[k] = ((phasePassability >> k) % 2 == 1) ? true:false;
-			for (int k = 0; k < NUM_PHASES; k += 2)
+			for (int k = 0; k < NUM_PHASES; ++k)
 			{
-				tileData.phaseDirections[k / 2] = (tileDataBytes[k + 3] >> 4) % 16;
-				tileData.phaseDirections[k / 2 + 1] = tileDataBytes[k + 4] % 16;
+				const unsigned char packed = tileDataBytes[3 + k / 2];
+				tileData.phaseDirections[k] = (k % 2 == 0) ? (packed >> 4) : (packed & 0x0F);
 			}
 			tileData.tilesetID = tileDataBytes[15];
 			tileData.tileID = tileDataBytes[16];

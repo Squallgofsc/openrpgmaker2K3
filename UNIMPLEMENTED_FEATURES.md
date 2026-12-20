@@ -34,8 +34,13 @@ et **Échap** quitte le moteur.
 La validation automatique est disponible avec :
 `OpenRPGMaker2K3Engine --check /chemin/du/projet`.
 
-**Reste à implémenter :** événements et conditions, collisions et phases de
-passabilité, combats et groupes de monstres, audio, menus, sauvegarde/chargement,
+**Increment actuel :** les cartes à une couche appliquent la passabilité et les
+quatre directions de la phase joueur à la couche principale. Les cartes
+multi-couches conservent temporairement l'ancien déplacement ; leur priorité de
+couches et le cas « Star » restent à définir et à tester.
+
+**Reste à implémenter :** événements et conditions, priorité des couches
+multiples, combats et groupes de monstres, audio, menus, sauvegarde/chargement,
 et packages binaires autonomes pour les jeux exportés. Le rendu des tuiles
 automatiques et animées doit aussi être aligné sur le rendu complet de
 l'éditeur.
@@ -486,10 +491,15 @@ quits the engine.
 Automatic project validation is also available with:
 `OpenRPGMaker2K3Engine --check /path/to/project`.
 
-**Still to implement:** events and conditions, collision and passability
-phases, battles and monster groups, audio, menus, save/load, and standalone
-binary packages for exported games. Automatic and animated tile rendering
-must also be aligned with the editor's complete renderer.
+**Current increment:** single-layer maps apply player-phase passability and
+all four directions on the main layer. Multi-layer maps temporarily retain
+the previous movement behavior; their layer priority and the “Star” case
+remain to be defined and tested.
+
+**Still to implement:** events and conditions, multi-layer priority, battles
+and monster groups, audio, menus, save/load, and standalone binary packages
+for exported games. Automatic and animated tile rendering must also be
+aligned with the editor's complete renderer.
 
 ---
 

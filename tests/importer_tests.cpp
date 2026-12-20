@@ -7,6 +7,7 @@
 #include <QXmlStreamReader>
 #include "importerplugin.h"
 #include "projectdata_baseevent.h"
+#include "projectdata_map.h"
 
 class TestImporter : public ImporterPlugin
 {
@@ -92,6 +93,37 @@ static bool checkEventCopy()
 	return passed;
 }
 
+static bool checkMapTileRoundTrip()
+{
+	Map map;
+	Map::TileData tile = map.getTileData(0, 0, 0);
+	tile.tilesetID = 0x12;
+	tile.tileID = 0x34;
+	tile.tileFlags = 0x56;
+	for (int phase = 0; phase < NUM_PHASES; ++phase)
+	{
+		tile.phaseDirections[phase] = phase % 16;
+		tile.phasePassability[phase] = phase % 2 == 0;
+	}
+	map.setTileData(0, 0, 0, tile);
+	XMLNode node = map.getMapNode();
+	Map loaded(node);
+	const Map::TileData loadedTile = loaded.getTileData(0, 0, 0);
+	if (loadedTile.tilesetID != tile.tilesetID || loadedTile.tileID != tile.tileID
+		|| loadedTile.tileFlags != tile.tileFlags)
+		return false;
+	for (int phase = 0; phase < NUM_PHASES; ++phase)
+	{
+		if (loadedTile.phaseDirections[phase] != tile.phaseDirections[phase]
+			|| loadedTile.phasePassability[phase] != tile.phasePassability[phase])
+		{
+			qCritical() << "Map tile round-trip failed for phase" << phase;
+			return false;
+		}
+	}
+	return true;
+}
+
 static bool checkXmlData(const QString &dataPath)
 {
 	QDirIterator iterator(dataPath, QStringList() << QStringLiteral("*.xml"), QDir::Files, QDirIterator::Subdirectories);
@@ -143,6 +175,11 @@ int main(int argc, char **argv)
 	if (!checkEventCopy())
 	{
 		qCritical() << "Event copy test failed";
+		return 1;
+	}
+	if (!checkMapTileRoundTrip())
+	{
+		qCritical() << "Map tile round-trip test failed";
 		return 1;
 	}
 	if (!checkXmlData(dataPath))

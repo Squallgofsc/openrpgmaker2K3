@@ -107,10 +107,12 @@ le même esprit de partage que le projet initial.
 - **Database > Monster Groups** (jamais implémenté par l'auteur d'origine) :
   gestion des groupes, alignement, habitat par terrain et disposition des
   monstres, avec sauvegarde dans le projet.
-- **Moteur de jeu — base Qt6** : chargement des cartes XML, rendu des tuiles,
-  déplacement au clavier et changement de carte. **Game > Test Play** lance
-  le moteur avec le projet courant ; les événements, combats, collisions,
-  l'audio et la sauvegarde restent à implémenter.
+- **Moteur de jeu — base Qt6 et collisions mono-couche** : chargement des
+  cartes XML, rendu des tuiles, déplacement au clavier avec passabilité
+  directionnelle sur la couche principale des cartes à une couche, et
+  changement de carte. **Game > Test Play** lance le moteur avec le projet
+  courant ; les événements, combats, priorité des couches multiples, l'audio
+  et la sauvegarde restent à implémenter.
 - **Project > Create Game Disk** : export du projet avec le moteur, les
   ressources et les lanceurs, dans un dossier de destination vide.
 
@@ -225,9 +227,10 @@ Ce qui suit recense tout ce qui reste non implémenté ou incomplet,
 découvert au fil des tests et qui sera rajouté au fil des mises à jour à
 venir :
 
-- **Moteur de jeu** (`src/engine`) : la base de rendu et de déplacement est
-  disponible. Restent à implémenter les événements, collisions, combats,
-  menus, audio, sauvegarde/chargement et les packages binaires autonomes.
+- **Moteur de jeu** (`src/engine`) : la base de rendu, de déplacement et de
+  collision mono-couche est disponible. Restent à implémenter les événements,
+  la priorité des couches multiples, les combats, les menus, l'audio, la
+  sauvegarde/chargement et les packages binaires autonomes.
 - **Menu Project > Create Game Disk** : l'export est disponible ; la
   validation Windows et les packages binaires autonomes Linux/macOS restent
   à tester/produire.
@@ -343,10 +346,11 @@ license)**
 - **Database > Monster Groups** (never implemented by the original author):
   group management, alignment, per-terrain habitat, and monster layout,
   saved with the project.
-- **Game engine — initial Qt6 base**: XML map loading, tile rendering,
-  keyboard movement, and map switching. **Game > Test Play** launches the
-  engine with the current project; events, battles, collision, audio, and
-  save/load remain to be implemented.
+- **Game engine — initial Qt6 base and single-layer collisions**: XML map
+  loading, tile rendering, keyboard movement with directional passability on
+  the main layer of single-layer maps, and map switching. **Game > Test Play**
+  launches the engine with the current project; events, battles, multi-layer
+  priority, audio, and save/load remain to be implemented.
 - **Project > Create Game Disk**: exports the project with the engine,
   resources, and launchers into an empty destination folder.
 
@@ -460,9 +464,10 @@ The following tracks everything still unimplemented or incomplete,
 discovered through testing, and will keep being added to as future
 updates are made:
 
-- **Game engine** (`src/engine`): the initial rendering and movement base
-  is available. Events, collision, battles, menus, audio, save/load, and
-  standalone binary packages remain to be implemented.
+- **Game engine** (`src/engine`): the initial rendering, movement and
+  single-layer collision base is available. Events, multi-layer priority,
+  battles, menus, audio, save/load, and standalone binary packages remain
+  to be implemented.
 - **Project menu > Create Game Disk**: export is available; Windows
   validation and standalone Linux/macOS binary packages remain to be
   tested/produced.

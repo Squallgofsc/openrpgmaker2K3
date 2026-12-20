@@ -14,6 +14,8 @@ class Engine : public QWidget
 		Engine(QWidget *parent=nullptr);
 		bool loadProject(const QString &projectPath);
 		QString errorString() const;
+		int getPlayerX() const {return playerX;}
+		int getPlayerY() const {return playerY;}
 	protected:
 		void paintEvent(QPaintEvent *event) override;
 		void keyPressEvent(QKeyEvent *event) override;
@@ -24,6 +26,7 @@ class Engine : public QWidget
 			int tileID = 0;
 			int flags = 0;
 			unsigned int passability = 0;
+			unsigned char phaseDirections[24] = {};
 		};
 		struct Layer
 		{
@@ -54,6 +57,7 @@ class Engine : public QWidget
 		QImage tileImage(int tilesetID, int tileID);
 		MapData *currentMap();
 		const MapData *currentMap() const;
+		bool canMove(int dx, int dy) const;
 		void movePlayer(int dx, int dy);
 		void changeMap(int delta);
 		void updateWindowTitle();

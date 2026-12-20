@@ -202,6 +202,11 @@ bool Engine::decodeLayer(const QString &text, int width, int height, Layer &laye
 		tile.passability = (static_cast<unsigned int>(static_cast<quint8>(decoded[0])) << 16)
 			| (static_cast<unsigned int>(static_cast<quint8>(decoded[1])) << 8)
 			| static_cast<quint8>(decoded[2]);
+		for (int phase = 0; phase < 24; ++phase)
+		{
+			const quint8 packed = static_cast<quint8>(decoded[3 + phase / 2]);
+			tile.phaseDirections[phase] = (phase % 2 == 0) ? (packed >> 4) : (packed & 0x0F);
+		}
 		tile.tilesetID = static_cast<quint8>(decoded[15]);
 		tile.tileID = static_cast<quint8>(decoded[16]);
 		tile.flags = static_cast<quint8>(decoded[17]);
@@ -262,10 +267,48 @@ void Engine::updateWindowTitle()
 		setWindowTitle(QString("%1 — Open RPG Maker 2K3 Engine [arrows: move, Tab: map, Esc: quit]").arg(map->name));
 }
 
+bool Engine::canMove(int dx, int dy) const
+{
+	const MapData *map = currentMap();
+	if (map == nullptr || map->layers.size() != 1)
+		return true;
+	int direction = 0;
+	if (dx == -1 && dy == 0)
+		direction = 0x8;
+	else if (dx == 1 && dy == 0)
+		direction = 0x2;
+	else if (dx == 0 && dy == -1)
+		direction = 0x1;
+	else if (dx == 0 && dy == 1)
+		direction = 0x4;
+	else
+		return false;
+	const int targetX = playerX + dx;
+	const int targetY = playerY + dy;
+	if (targetX < 0 || targetX >= map->width || targetY < 0 || targetY >= map->height)
+		return false;
+	const Layer &layer = map->layers[0];
+	const TileRef &source = layer.tiles[playerY * map->width + playerX];
+	const TileRef &target = layer.tiles[targetY * map->width + targetX];
+	if ((source.passability & 1) == 0 || (target.passability & 1) == 0)
+		return false;
+	int oppositeDirection = 0;
+	if (direction == 0x1)
+		oppositeDirection = 0x4;
+	else if (direction == 0x2)
+		oppositeDirection = 0x8;
+	else if (direction == 0x4)
+		oppositeDirection = 0x1;
+	else
+		oppositeDirection = 0x2;
+	return (source.phaseDirections[0] & direction) != 0
+		&& (target.phaseDirections[0] & oppositeDirection) != 0;
+}
+
 void Engine::movePlayer(int dx, int dy)
 {
 	MapData *map = currentMap();
-	if (map == nullptr)
+	if (map == nullptr || !canMove(dx, dy))
 		return;
 	playerX = qBound(0, playerX + dx, map->width - 1);
 	playerY = qBound(0, playerY + dy, map->height - 1);
