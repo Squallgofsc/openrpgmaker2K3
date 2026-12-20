@@ -336,8 +336,8 @@ qu'aucune modification n'ait été nécessaire pour ce fork.
 3. Menu **Language** dans la barre de menus de la fenêtre principale, avec
    rétranslation à chaud.
 4. Catalogues `.ts`/`.qm` couvrant le moteur, la fenêtre principale, les
-   18 onglets de la Database, Create/Open Project, Loading et Game Disk
-   (1059 messages au total).
+   18 onglets de la Database, Create/Open Project, Loading, Game Disk et About
+   (1062 messages au total).
 
 **Reste à faire :**
 1. Traduire les autres fichiers `.ui`, les dialogues et les littéraux codés
@@ -777,7 +777,7 @@ done, with no change needed for this fork.
    `OPENRPGMAKER_LANGUAGE=fr|en` override for tests and exports.
 3. **Language** menu in the main window menu bar, with live retranslation.
 4. `.ts`/`.qm` catalogs covering the engine, main window, all 18 Database
-   tabs, Create/Open Project, Loading and Game Disk (1059 messages in total).
+   tabs, Create/Open Project, Loading, Game Disk and About (1062 messages in total).
 
 **Remaining work:**
 1. Translate the other `.ui` files, dialogs and hard-coded C++ literals.

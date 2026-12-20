@@ -5,8 +5,8 @@ Les sources Qt sont dans `openrpgmaker2k3_fr.ts` et le catalog compilé utilisé
 dans les jeux exportés.
 
 Premiers lots livrés : contexts `Engine`, `MainWindow`, les 18 contexts de la
-Database, `CreateProject`, `OpenProject`, `Loading` et `GameDisk`, soit 1059 messages. Les autres
-contexts restent à ajouter par lots. About HTML reste à traiter séparément.
+Database, `CreateProject`, `OpenProject`, `Loading`, `GameDisk` et `About`, soit 1062 messages. Les autres
+contexts restent à ajouter par lots.
 
 Pour extraire les chaînes des contexts déjà couverts, puis recompiler le catalog :
 
@@ -18,6 +18,7 @@ lupdate src/editor/mainwindow.ui src/editor/mainwindow.cpp \
   src/editor/openproject.ui src/editor/openproject.cpp \
   src/editor/loading.ui src/editor/loading.cpp \
   src/editor/gamedisk.cpp \
+  src/editor/about.ui \
   -ts data/translations/openrpgmaker2k3_fr.ts
 lrelease data/translations/openrpgmaker2k3_fr.ts \
   -qm data/translations/openrpgmaker2k3_fr.qm
@@ -28,8 +29,8 @@ runtime is `openrpgmaker2k3_fr.qm`. This directory is copied with `data/` into
 exported games.
 
 First batches delivered: `Engine`, `MainWindow`, all 18 Database contexts,
-`CreateProject`, `OpenProject`, `Loading` and `GameDisk`, 1059 messages total. Other contexts remain
-to be added in batches. About HTML remains a separate batch.
+`CreateProject`, `OpenProject`, `Loading`, `GameDisk` and `About`, 1062 messages total. Other contexts remain
+to be added in batches.
 
 To extract strings from the contexts already covered, then rebuild the catalog:
 
@@ -41,6 +42,7 @@ lupdate src/editor/mainwindow.ui src/editor/mainwindow.cpp \
   src/editor/openproject.ui src/editor/openproject.cpp \
   src/editor/loading.ui src/editor/loading.cpp \
   src/editor/gamedisk.cpp \
+  src/editor/about.ui \
   -ts data/translations/openrpgmaker2k3_fr.ts
 lrelease data/translations/openrpgmaker2k3_fr.ts \
   -qm data/translations/openrpgmaker2k3_fr.qm

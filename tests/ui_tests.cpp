@@ -5,6 +5,7 @@
 #include <QMenuBar>
 #include <QTemporaryDir>
 #include "createproject.h"
+#include "about.h"
 #include "database.h"
 #include "loading.h"
 #include "localization.h"
@@ -86,6 +87,25 @@ int main(int argc, char **argv)
 	ProjectData::resizeNumberVariables(100);
 	ProjectData::resizeStringVariables(100);
 	ProjectData::resizeSwitchVariables(100);
+	qInfo() << "Testing about dialog";
+	{
+		About dialog;
+		const bool french = Localization::language() == "fr";
+		const QString expectedTitle = french ? QStringLiteral("À propos") : QStringLiteral("About");
+		if (dialog.windowTitle() != expectedTitle)
+			return 1;
+		if (french)
+		{
+			if (!dialog.label_2->text().contains(QStringLiteral("est un outil utilisé pour"))
+				|| !dialog.label_5->text().contains(QStringLiteral("Visitez le"))
+				|| !dialog.label_5->text().contains(QStringLiteral("http://openrpgmaker.sourceforge.net")))
+				return 1;
+		}
+		else if (!dialog.label_2->text().contains(QStringLiteral("is a tool used to")))
+			return 1;
+		if (!smokeWidget(dialog))
+			return 1;
+	}
 	qInfo() << "Testing database";
 	{
 		Database dialog;
