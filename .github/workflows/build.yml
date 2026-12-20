@@ -126,4 +126,4 @@ jobs:
           cd build
           qmake6 ../OpenRPGMaker2K3.pro
           make -j2
-          QT_QPA_PLATFORM=offscreen ../OpenRPGMaker2K3Engine --check ../data/xmlfiles
+          QT_QPA_PLATFORM=offscreen ../OpenRPGMaker2K3Engine.app/Contents/MacOS/OpenRPGMaker2K3Engine --check ../data/xmlfiles
