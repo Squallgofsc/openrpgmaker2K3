@@ -3,8 +3,9 @@ TARGET = $$qtLibraryTarget(importrm2k3tileset)
 DEPENDPATH += .
 INCLUDEPATH += ../importerplugin \
                ../../
-CONFIG += plugin debug
+CONFIG += plugin debug link_pkgconfig
 QT += widgets
+PKGCONFIG += sdl2 SDL2_mixer
 contains(QT_ARCH, x86_64) {
 	DESTDIR = $$PWD/../../../../data/importers64
 	DEFINES += ARCH_TYPE=\\\"64\\\"

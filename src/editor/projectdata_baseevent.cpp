@@ -21550,7 +21550,7 @@ BaseEvent::VariableMultiValueConditionalBranch::VariableMultiValueConditionalBra
 	executeCustomHandlerIfNoValueMet = other->executeCustomHandlerIfNoValueMet;
 	for (int i = 0; i < other->values.size(); ++i)
 	{
-		VariableValue *value;
+		VariableValue *value = new VariableValue;
 		value->value = other->values[i]->value;
 		value->valueStoredInVariable = other->values[i]->valueStoredInVariable;
 		for (int j = 0; j < other->values[i]->events.size(); ++j)

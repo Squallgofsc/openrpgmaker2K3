@@ -6,6 +6,7 @@
 #include <QTimer>
 #include <QXmlStreamReader>
 #include "importerplugin.h"
+#include "projectdata_baseevent.h"
 
 class TestImporter : public ImporterPlugin
 {
@@ -61,6 +62,36 @@ static bool checkImageValidation()
 	return true;
 }
 
+static bool checkEventCopy()
+{
+	BaseEvent base(BaseEvent::MAPEVENT, BaseEvent::TYPE_TOPLEVELEVENT);
+	BaseEvent::Event *event = BaseEvent::Event::newEvent(&base, BaseEvent::TYPE_VARIABLEMULTIVALUECONDITIONALBRANCH);
+	if (event == nullptr)
+		return false;
+	auto *branch = dynamic_cast<BaseEvent::VariableMultiValueConditionalBranch *>(event);
+	if (branch == nullptr)
+	{
+		delete event;
+		return false;
+	}
+	auto *value = new BaseEvent::VariableMultiValueConditionalBranch::VariableValue;
+	value->value = 42;
+	value->valueStoredInVariable = true;
+	branch->addValue(value);
+	BaseEvent::Event *copyEvent = BaseEvent::Event::newEvent(event, &base);
+	if (copyEvent == nullptr)
+	{
+		delete event;
+		return false;
+	}
+	auto *copy = dynamic_cast<BaseEvent::VariableMultiValueConditionalBranch *>(copyEvent);
+	const bool passed = copy != nullptr && copy->getNumValues() == 1
+		&& copy->getValue(0)->value == 42 && copy->getValue(0)->valueStoredInVariable;
+	delete copyEvent;
+	delete event;
+	return passed;
+}
+
 static bool checkXmlData(const QString &dataPath)
 {
 	QDirIterator iterator(dataPath, QStringList() << QStringLiteral("*.xml"), QDir::Files, QDirIterator::Subdirectories);
@@ -107,6 +138,11 @@ int main(int argc, char **argv)
 	if (!checkImageValidation())
 	{
 		qCritical() << "Image validation test failed";
+		return 1;
+	}
+	if (!checkEventCopy())
+	{
+		qCritical() << "Event copy test failed";
 		return 1;
 	}
 	if (!checkXmlData(dataPath))
