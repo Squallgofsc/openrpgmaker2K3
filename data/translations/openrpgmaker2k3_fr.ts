@@ -186,6 +186,732 @@
         </message>
     </context>
     <context>
+        <name>Database_CharacterSprites</name>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="26" />
+            <source>Battle Characters Tab</source>
+            <translation>Onglet Personnages de combat</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="131" />
+            <source>Character Sprites</source>
+            <translation>Sprites de personnages</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="181" />
+            <source>Array Size</source>
+            <translation>Taille du tableau</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="251" />
+            <source>Name</source>
+            <translation>Nom</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="315" />
+            <source>Map Sprite</source>
+            <translation>Sprite de carte</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="369" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="1725" />
+            <source>Pose Information</source>
+            <translation>Informations de pose</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="430" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="1786" />
+            <source>Pose Name</source>
+            <translation>Nom de la pose</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="538" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="1894" />
+            <source>Pose</source>
+            <translation>Pose</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="588" />
+            <source>01: Idle</source>
+            <translation>01 : Au repos</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="593" />
+            <source>02: Walking</source>
+            <translation>02 : Marche</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="598" />
+            <source>03: Jumping</source>
+            <translation>03 : Saut</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="603" />
+            <source>04: Grappling</source>
+            <translation>04 : Agrippement</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="608" />
+            <source>05: </source>
+            <translation>05: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="613" />
+            <source>06: </source>
+            <translation>06: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="618" />
+            <source>07: </source>
+            <translation>07: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="623" />
+            <source>08: </source>
+            <translation>08: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="628" />
+            <source>09: </source>
+            <translation>09: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="633" />
+            <source>10: </source>
+            <translation>10: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="638" />
+            <source>11: </source>
+            <translation>11: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="643" />
+            <source>12: </source>
+            <translation>12: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="648" />
+            <source>13: </source>
+            <translation>13: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="653" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2009" />
+            <source>14: </source>
+            <translation>14: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="658" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2014" />
+            <source>15: </source>
+            <translation>15: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="663" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2019" />
+            <source>16: </source>
+            <translation>16: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="668" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2024" />
+            <source>17: </source>
+            <translation>17: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="673" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2029" />
+            <source>18: </source>
+            <translation>18: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="678" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2034" />
+            <source>19: </source>
+            <translation>19: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="683" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2039" />
+            <source>20: </source>
+            <translation>20: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="688" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2044" />
+            <source>21: </source>
+            <translation>21: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="693" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2049" />
+            <source>22: </source>
+            <translation>22: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="698" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2054" />
+            <source>23: </source>
+            <translation>23: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="703" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2059" />
+            <source>24: </source>
+            <translation>24: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="708" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2064" />
+            <source>25: </source>
+            <translation>25: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="713" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2069" />
+            <source>26: </source>
+            <translation>26: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="718" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2074" />
+            <source>27: </source>
+            <translation>27: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="723" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2079" />
+            <source>28: </source>
+            <translation>28: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="728" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2084" />
+            <source>29: </source>
+            <translation>29: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="733" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2089" />
+            <source>30: </source>
+            <translation>30: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="738" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2094" />
+            <source>31: </source>
+            <translation>31: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="743" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2099" />
+            <source>32: </source>
+            <translation>32: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="793" />
+            <source>Num Loops</source>
+            <translation>Nombre de boucles</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="840" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="1244" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="1258" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2202" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2604" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2618" />
+            <source>...</source>
+            <translation>...</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="890" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2246" />
+            <source>Option</source>
+            <translation>Option</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="918" />
+            <source>Not Ping Pong Frames: 0 1 2 0 ...
+Ping Pong Frames: 0 1 2 1 0 ...</source>
+            <translation>Images non ping-pong : 0 1 2 0 ...
+Images ping-pong : 0 1 2 1 0 ...</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="922" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2274" />
+            <source>Ping Pong</source>
+            <translation>Ping-pong</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="989" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="1381" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2341" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2741" />
+            <source>Sprite</source>
+            <translation>Sprite</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1066" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2419" />
+            <source>Set</source>
+            <translation>Définir</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1128" />
+            <source>Queued Sprite Preview</source>
+            <translation>Aperçu des sprites en file d'attente</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1174" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2534" />
+            <source>Queue</source>
+            <translation>File d'attente</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1241" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2601" />
+            <source>Remove Selected Pose From Queue</source>
+            <translation>Retirer la pose sélectionnée de la file</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1255" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2615" />
+            <source>Add Selected Pose To Queue</source>
+            <translation>Ajouter la pose sélectionnée à la file</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1319" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2679" />
+            <source>Clear</source>
+            <translation>Effacer</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1326" />
+            <location filename="../../src/editor/database_charactersprites.ui" line="2686" />
+            <source>Play</source>
+            <translation>Lecture</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1501" />
+            <source>Preview Movement Speed</source>
+            <translation>Vitesse de déplacement de l'aperçu</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1524" />
+            <source>1/8 Tiles/Sec</source>
+            <translation>1/8 tuiles/s</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1529" />
+            <source>1/4 Tiles/Sec</source>
+            <translation>1/4 tuiles/s</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1534" />
+            <source>1/2 Tiles/Sec</source>
+            <translation>1/2 tuiles/s</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1539" />
+            <source>1 Tile/Sec</source>
+            <translation>1 tuile/s</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1544" />
+            <source>2 Tiles/Sec</source>
+            <translation>2 tuiles/s</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1549" />
+            <source>4 Tiles/Sec</source>
+            <translation>4 tuiles/s</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1554" />
+            <source>8 Tiles/Sec</source>
+            <translation>8 tuiles/s</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1589" />
+            <source>Preview Direction</source>
+            <translation>Direction de l'aperçu</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1606" />
+            <source>Up</source>
+            <translation>Haut</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1611" />
+            <source>Right</source>
+            <translation>Droite</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1616" />
+            <source>Down</source>
+            <translation>Bas</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1621" />
+            <source>Left</source>
+            <translation>Gauche</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1677" />
+            <source>Battle Sprite</source>
+            <translation>Sprite de combat</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1944" />
+            <source>01: Idle Stance</source>
+            <translation>01 : Position au repos</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1949" />
+            <source>02: Attack</source>
+            <translation>02 : Attaque</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1954" />
+            <source>03: Skill Used</source>
+            <translation>03 : Compétence utilisée</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1959" />
+            <source>04: Dieing</source>
+            <translation>04 : Mort</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1964" />
+            <source>05: Dead</source>
+            <translation>05 : Mort</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1969" />
+            <source>06: Damaged</source>
+            <translation>06 : Blessé</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1974" />
+            <source>07: Bad Status</source>
+            <translation>07 : Mauvais état</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1979" />
+            <source>08: Defending</source>
+            <translation>08 : Défense</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1984" />
+            <source>09: Running Left</source>
+            <translation>09 : Course vers la gauche</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1989" />
+            <source>10: Running Right</source>
+            <translation>10 : Course vers la droite</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1994" />
+            <source>11: Item Used</source>
+            <translation>11 : Objet utilisé</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="1999" />
+            <source>12: Wounded</source>
+            <translation>12 : Blessé</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="2004" />
+            <source>13: Victory</source>
+            <translation>13 : Victoire</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="2155" />
+            <source>Frame Rate</source>
+            <translation>Fréquence d'images</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="2177" />
+            <source>fps</source>
+            <translation>i/s</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_charactersprites.ui" line="2488" />
+            <source>Queued Animation Preview</source>
+            <translation>Aperçu de l'animation en file d'attente</translation>
+        </message>
+    </context>
+    <context>
+        <name>Database_Characters</name>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="26" />
+            <source>Character Tab</source>
+            <translation>Onglet Personnage</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="125" />
+            <source>Characters</source>
+            <translation>Personnages</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="175" />
+            <source>Array Size</source>
+            <translation>Taille du tableau</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="239" />
+            <source>Name</source>
+            <translation>Nom</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="310" />
+            <source>Min. Level</source>
+            <translation>Niv. min.</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="354" />
+            <location filename="../../src/editor/database_characters.ui" line="457" />
+            <location filename="../../src/editor/database_characters.ui" line="939" />
+            <location filename="../../src/editor/database_characters.ui" line="1060" />
+            <location filename="../../src/editor/database_characters.ui" line="1500" />
+            <location filename="../../src/editor/database_characters.ui" line="2224" />
+            <location filename="../../src/editor/database_characters.ui" line="3019" />
+            <location filename="../../src/editor/database_characters.ui" line="3030" />
+            <source>...</source>
+            <translation>...</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="410" />
+            <source>Max. Level</source>
+            <translation>Niv. max.</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="513" />
+            <source>Class</source>
+            <translation>Classe</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="557" />
+            <location filename="../../src/editor/database_characters.ui" line="2436" />
+            <location filename="../../src/editor/database_characters.ui" line="2491" />
+            <location filename="../../src/editor/database_characters.ui" line="2546" />
+            <location filename="../../src/editor/database_characters.ui" line="2601" />
+            <location filename="../../src/editor/database_characters.ui" line="2656" />
+            <source>(None)</source>
+            <translation>(Aucun)</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="583" />
+            <source>Apply</source>
+            <translation>Appliquer</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="635" />
+            <source>Options</source>
+            <translation>Options</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="672" />
+            <source>Duel Wielding</source>
+            <translation>Combat à deux armes</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="679" />
+            <source>Equipment Locked</source>
+            <translation>Équipement verrouillé</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="698" />
+            <source>A.I. Controlled</source>
+            <translation>Contrôlé par l'IA</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="705" />
+            <source>Mighty Guard</source>
+            <translation>Garde puissante</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="806" />
+            <source>Critical Hits</source>
+            <translation>Coups critiques</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="874" />
+            <source>Rate:</source>
+            <translation>Taux :</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="914" />
+            <location filename="../../src/editor/database_characters.ui" line="1472" />
+            <source>%</source>
+            <translation>%</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="989" />
+            <source>Multiplier:</source>
+            <translation>Multiplicateur :</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="1029" />
+            <source>x</source>
+            <translation>x</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="1149" />
+            <source>Graphics</source>
+            <translation>Graphismes</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="1207" />
+            <source>Face</source>
+            <translation>Visage</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="1288" />
+            <location filename="../../src/editor/database_characters.ui" line="2807" />
+            <source>Set</source>
+            <translation>Définir</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="1337" />
+            <source>Sprite</source>
+            <translation>Sprite</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="1447" />
+            <source>Opacity</source>
+            <translation>Opacité</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="1605" />
+            <source>Base Stats</source>
+            <translation>Statistiques de base</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="1672" />
+            <source>Max HP</source>
+            <translation>PV max</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="1749" />
+            <source>Attack</source>
+            <translation>Attaque</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="1826" />
+            <source>Wisdom</source>
+            <translation>Sagesse</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="1915" />
+            <source>Max MP</source>
+            <translation>PM max</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="1992" />
+            <source>Defense</source>
+            <translation>Défense</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="2069" />
+            <source>Agility</source>
+            <translation>Agilité</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="2183" />
+            <source>Experience Curve</source>
+            <translation>Courbe d'expérience</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="2217" />
+            <source>Primary = 1; Secondary = 0</source>
+            <translation>Principal = 1 ; Secondaire = 0</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="2274" />
+            <source>Battle Event</source>
+            <translation>Événement de combat</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="2299" />
+            <location filename="../../src/editor/database_characters.ui" line="2870" />
+            <source>Configure</source>
+            <translation>Configurer</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="2364" />
+            <source>Starting Equipment</source>
+            <translation>Équipement de départ</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="2419" />
+            <source>Weapon:</source>
+            <translation>Arme :</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="2474" />
+            <source>Shield:</source>
+            <translation>Bouclier :</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="2529" />
+            <source>Armor:</source>
+            <translation>Armure :</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="2584" />
+            <source>Helmet:</source>
+            <translation>Casque :</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="2639" />
+            <source>Accessory:</source>
+            <translation>Accessoire :</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="2706" />
+            <source>Unarmed Battle Animation</source>
+            <translation>Animation de combat sans arme</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="2782" />
+            <source>Battle Commands</source>
+            <translation>Commandes de combat</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="2851" />
+            <source>A.I.</source>
+            <translation>IA</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="2923" />
+            <source>Skill Progression</source>
+            <translation>Progression des compétences</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="2984" />
+            <source>Lvl</source>
+            <translation>Niv.</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="2989" />
+            <source>Skill Learned</source>
+            <translation>Compétence apprise</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="3092" />
+            <source>Condition Resist</source>
+            <translation>Résistance aux conditions</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_characters.ui" line="3175" />
+            <source>Attribute Resist</source>
+            <translation>Résistance aux attributs</translation>
+        </message>
+    </context>
+    <context>
         <name>Database_Classes</name>
         <message>
             <location filename="../../src/editor/database_classes.ui" line="26" />
@@ -731,6 +1457,314 @@
             <location filename="../../src/editor/database_screenlayouts.ui" line="273" />
             <source>New Popup Menu</source>
             <translation>Nouveau menu contextuel</translation>
+        </message>
+    </context>
+    <context>
+        <name>Database_Skills</name>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="26" />
+            <source>Skills Tab</source>
+            <translation>Onglet Compétences</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="125" />
+            <source>Skills</source>
+            <translation>Compétences</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="175" />
+            <source>Array Size</source>
+            <translation>Taille du tableau</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="241" />
+            <source>Name</source>
+            <translation>Nom</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="327" />
+            <source>Type</source>
+            <translation>Type</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="347" />
+            <source>Normal</source>
+            <translation>Normal</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="352" />
+            <source>Teleport</source>
+            <translation>Téléportation</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="357" />
+            <source>Escape</source>
+            <translation>Fuite</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="362" />
+            <source>Switch</source>
+            <translation>Interrupteur</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="382" />
+            <source>Configure Skill Subsets</source>
+            <translation>Configurer les sous-ensembles de compétences</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="385" />
+            <location filename="../../src/editor/database_skills.ui" line="504" />
+            <location filename="../../src/editor/database_skills.ui" line="574" />
+            <location filename="../../src/editor/database_skills.ui" line="791" />
+            <location filename="../../src/editor/database_skills.ui" line="1125" />
+            <location filename="../../src/editor/database_skills.ui" line="1225" />
+            <location filename="../../src/editor/database_skills.ui" line="1719" />
+            <location filename="../../src/editor/database_skills.ui" line="2188" />
+            <location filename="../../src/editor/database_skills.ui" line="3009" />
+            <location filename="../../src/editor/database_skills.ui" line="3162" />
+            <source>...</source>
+            <translation>...</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="429" />
+            <source>MP Consumed</source>
+            <translation>PM consommés</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="463" />
+            <source>#</source>
+            <translation>#</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="530" />
+            <location filename="../../src/editor/database_skills.ui" line="552" />
+            <location filename="../../src/editor/database_skills.ui" line="1200" />
+            <location filename="../../src/editor/database_skills.ui" line="2163" />
+            <source>%</source>
+            <translation>%</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="670" />
+            <location filename="../../src/editor/database_skills.ui" line="896" />
+            <location filename="../../src/editor/database_skills.ui" line="2888" />
+            <source>Description</source>
+            <translation>Description</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="735" />
+            <location filename="../../src/editor/database_skills.ui" line="2953" />
+            <source>Play Sound Effect</source>
+            <translation>Jouer un effet sonore</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="760" />
+            <location filename="../../src/editor/database_skills.ui" line="2978" />
+            <source>(OFF)</source>
+            <translation>(DÉSACTIVÉ)</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="955" />
+            <source>Target</source>
+            <translation>Cible</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="975" />
+            <source>Single Enemy</source>
+            <translation>Un ennemi</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="980" />
+            <source>All Enemies</source>
+            <translation>Tous les ennemis</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="985" />
+            <source>Self</source>
+            <translation>Soi-même</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="990" />
+            <source>Single Ally</source>
+            <translation>Un allié</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="995" />
+            <source>All Allies</source>
+            <translation>Tous les alliés</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="1081" />
+            <source>Effect Rating</source>
+            <translation>Évaluation de l'effet</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="1175" />
+            <source>Success Rate</source>
+            <translation>Taux de réussite</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="1272" />
+            <source>Decrease</source>
+            <translation>Réduction</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="1330" />
+            <source>HP</source>
+            <translation>PV</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="1349" />
+            <source>MP</source>
+            <translation>PM</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="1368" />
+            <source>Attack</source>
+            <translation>Attaque</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="1399" />
+            <source>Defense</source>
+            <translation>Défense</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="1418" />
+            <source>Wisdom</source>
+            <translation>Sagesse</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="1437" />
+            <source>Agility</source>
+            <translation>Agilité</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="1495" />
+            <source>Absorb</source>
+            <translation>Absorber</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="1514" />
+            <source>Ignore Defense</source>
+            <translation>Ignorer la défense</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="1551" />
+            <source>Battle Animation</source>
+            <translation>Animation de combat</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="1571" />
+            <location filename="../../src/editor/database_skills.ui" line="1626" />
+            <source>(NONE)</source>
+            <translation>(AUCUN)</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="1606" />
+            <source>Global Animation</source>
+            <translation>Animation globale</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="1686" />
+            <source>Battle Animation Preview</source>
+            <translation>Aperçu de l'animation de combat</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="1705" />
+            <source>Play Preview</source>
+            <translation>Lire l'aperçu</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="1716" />
+            <source>Configure Battle Animation Preview</source>
+            <translation>Configurer l'aperçu de l'animation de combat</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="1816" />
+            <source>Animation</source>
+            <translation>Animation</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="1887" />
+            <source>Set</source>
+            <translation>Définir</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="1988" />
+            <source>Conditions</source>
+            <translation>Conditions</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="2013" />
+            <source>Inflict</source>
+            <translation>Infliger</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="2026" />
+            <source>Remove</source>
+            <translation>Retirer</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="2085" />
+            <location filename="../../src/editor/database_skills.ui" line="2330" />
+            <source>New Column</source>
+            <translation>Nouvelle colonne</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="2132" />
+            <source>Effectiveness</source>
+            <translation>Efficacité</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="2256" />
+            <source>Attribute</source>
+            <translation>Attribut</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="2380" />
+            <source>Reduce Resis.</source>
+            <translation>Réduire la rés.</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="2481" />
+            <source>Attack Influence</source>
+            <translation>Influence de l'attaque</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="2555" />
+            <location filename="../../src/editor/database_skills.ui" line="2669" />
+            <location filename="../../src/editor/database_skills.ui" line="2783" />
+            <source> 5</source>
+            <translation> 5</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="2595" />
+            <source>Wisdom Influence</source>
+            <translation>Influence de la sagesse</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="2709" />
+            <source>Variance</source>
+            <translation>Variance</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="3121" />
+            <source>Turn Switch ON</source>
+            <translation>Activer l'interrupteur</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="3218" />
+            <source>Activation Allowed</source>
+            <translation>Activation autorisée</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="3258" />
+            <source>Field</source>
+            <translation>Carte</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_skills.ui" line="3274" />
+            <source>Battle</source>
+            <translation>Combat</translation>
         </message>
     </context>
     <context>

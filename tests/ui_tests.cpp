@@ -92,8 +92,12 @@ int main(int argc, char **argv)
 		const QString databaseTitle = french ? QStringLiteral("Base de données") : QStringLiteral("Database");
 		const QString tilesetsButton = french ? QStringLiteral("Jeux de tuiles") : QStringLiteral("Tilesets");
 		const QString tilesetsTab = french ? QStringLiteral("Jeux de tuiles") : QStringLiteral("Tilesets");
+		const QString charactersTab = french ? QStringLiteral("Onglet Personnage") : QStringLiteral("Character Tab");
+		const QString characterSpritesTab = french ? QStringLiteral("Onglet Personnages de combat") : QStringLiteral("Battle Characters Tab");
+		const QString skillsTab = french ? QStringLiteral("Onglet Compétences") : QStringLiteral("Skills Tab");
 		if (dialog.windowTitle() != databaseTitle || dialog.bTilesets->text() != tilesetsButton
-			|| dialog.wTilesets->label_4->text() != tilesetsTab)
+			|| dialog.wTilesets->label_4->text() != tilesetsTab || dialog.wCharacters->windowTitle() != charactersTab
+			|| dialog.wCharacterSprites->windowTitle() != characterSpritesTab || dialog.wSkills->windowTitle() != skillsTab)
 			return 1;
 		if (!smokeWidget(dialog))
 			return 1;

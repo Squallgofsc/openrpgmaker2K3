@@ -254,7 +254,7 @@ venir :
   Les nouvelles pages sont rédigées en anglais et en français.
 - **Traduction française de l'interface** + sélecteur de langue : l'infrastructure
   Qt est en place et les premiers lots sont livrés (moteur, fenêtre principale
-  et sous-ensemble de la Database, 317 messages). Le menu **Language** permet
+  et sous-ensemble de la Database, 507 messages). Le menu **Language** permet
   de choisir FR/EN ; les autres fenêtres, dialogues et littéraux codés en dur
   restent à traduire par lots.
 
@@ -497,7 +497,7 @@ updates are made:
   English and French.
 - **French UI translation** + language selector: the Qt infrastructure and
   first batches are delivered (engine, main window and a subset of the
-  Database, 317 messages). The **Language** menu selects FR/EN; other windows,
+  Database, 507 messages). The **Language** menu selects FR/EN; other windows,
   dialogs and hard-coded literals remain to be translated in batches.
 
 ---
