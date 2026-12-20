@@ -101,18 +101,22 @@ le même esprit de partage que le projet initial.
   onglet complet et navigateur de commandes dédié. Les 10 commandes qui
   exigent une carte utilisent la carte sélectionnée dans l'éditeur comme
   carte de référence, et sont grisées si aucune carte valide n'existe.
-  Le moteur initial ne lit pas encore les événements : le déclencheur et
-  l'interrupteur n'ont pas d'effet à l'exécution. Détails et limites :
-  `UNIMPLEMENTED_FEATURES.md`.
+  Le moteur initial ne lit pas encore les Common Events : leur déclencheur
+  et leur interrupteur n'ont pas d'effet à l'exécution. Les messages des
+  événements de carte de base sont en revanche pris en charge. Détails et
+  limites : `UNIMPLEMENTED_FEATURES.md`.
 - **Database > Monster Groups** (jamais implémenté par l'auteur d'origine) :
   gestion des groupes, alignement, habitat par terrain et disposition des
   monstres, avec sauvegarde dans le projet.
-- **Moteur de jeu — base Qt6 et collisions mono-couche** : chargement des
-  cartes XML, rendu des tuiles, déplacement au clavier avec passabilité
-  directionnelle sur la couche principale des cartes à une couche, et
-  changement de carte. **Game > Test Play** lance le moteur avec le projet
-  courant ; les événements, combats, priorité des couches multiples, l'audio
-  et la sauvegarde restent à implémenter.
+- **Moteur de jeu — base Qt6, collisions mono-couche et messages d'événements** :
+  chargement des cartes XML et de leurs événements, rendu des tuiles,
+  déplacement au clavier avec passabilité directionnelle sur la couche
+  principale des cartes à une couche, et changement de carte. Les événements
+  `onLoadEvent`, `autoStart` et `actionKey` affichent le texte des commandes
+  `displayMessage`. **Game > Test Play** lance le moteur avec le projet
+  courant ; les préconditions, les sprites et déplacements des événements,
+  les autres commandes, les combats, la priorité des couches multiples,
+  l'audio et la sauvegarde restent à implémenter.
 - **Project > Create Game Disk** : export du projet avec le moteur, les
   ressources et les lanceurs, dans un dossier de destination vide.
 
@@ -193,8 +197,9 @@ Lancer le moteur avec un projet :
 ```sh
 ./OpenRPGMaker2K3Engine /chemin/du/projet
 ```
-Les flèches déplacent le marqueur, **Tab** change de carte et **Échap**
-quitte. Pour valider un projet sans ouvrir de fenêtre :
+Les flèches déplacent le marqueur, **Tab** change de carte, **Espace** ou
+**Entrée** fait avancer les messages et active les événements `actionKey`,
+et **Échap** quitte. Pour valider un projet sans ouvrir de fenêtre :
 ```sh
 QT_QPA_PLATFORM=offscreen ./OpenRPGMaker2K3Engine --check /chemin/du/projet
 ```
@@ -227,9 +232,11 @@ Ce qui suit recense tout ce qui reste non implémenté ou incomplet,
 découvert au fil des tests et qui sera rajouté au fil des mises à jour à
 venir :
 
-- **Moteur de jeu** (`src/engine`) : la base de rendu, de déplacement et de
-  collision mono-couche est disponible. Restent à implémenter les événements,
-  la priorité des couches multiples, les combats, les menus, l'audio, la
+- **Moteur de jeu** (`src/engine`) : la base de rendu, de déplacement, de
+  collision mono-couche et de messages d'événements de base est disponible.
+  Restent à implémenter les préconditions et commandes avancées, les
+  déclencheurs de contact, les sprites/déplacements des événements, la
+  priorité des couches multiples, les combats, les menus, l'audio, la
   sauvegarde/chargement et les packages binaires autonomes.
 - **Menu Project > Create Game Disk** : l'export est disponible ; la
   validation Windows et les packages binaires autonomes Linux/macOS restent
@@ -340,17 +347,20 @@ license)**
   author): data model (name, trigger, switch, commands), a complete tab
   and a dedicated command browser. The 10 commands that need a map use the
   map selected in the editor as a reference map, and are greyed out when
-  no valid map exists. The initial engine does not yet execute events, so
-  the trigger and the switch have no runtime effect. Details and limits:
-  `UNIMPLEMENTED_FEATURES.md`.
+  no valid map exists. The initial engine does not yet execute Common Events,
+  so their trigger and switch have no runtime effect. Basic map event messages
+  are supported. Details and limits: `UNIMPLEMENTED_FEATURES.md`.
 - **Database > Monster Groups** (never implemented by the original author):
   group management, alignment, per-terrain habitat, and monster layout,
   saved with the project.
-- **Game engine — initial Qt6 base and single-layer collisions**: XML map
-  loading, tile rendering, keyboard movement with directional passability on
-  the main layer of single-layer maps, and map switching. **Game > Test Play**
-  launches the engine with the current project; events, battles, multi-layer
-  priority, audio, and save/load remain to be implemented.
+- **Game engine — Qt6 base, single-layer collisions and event messages**: XML
+  map and event loading, tile rendering, keyboard movement with directional
+  passability on the main layer of single-layer maps, and map switching.
+  `onLoadEvent`, `autoStart` and `actionKey` events display the text of
+  `displayMessage` commands. **Game > Test Play** launches the engine with
+  the current project; event preconditions, sprites and movement, other
+  commands, battles, multi-layer priority, audio, and save/load remain to be
+  implemented.
 - **Project > Create Game Disk**: exports the project with the engine,
   resources, and launchers into an empty destination folder.
 
@@ -429,7 +439,8 @@ Run the engine with a project:
 ```sh
 ./OpenRPGMaker2K3Engine /path/to/project
 ```
-Arrow keys move the marker, **Tab** switches maps, and **Escape** quits.
+Arrow keys move the marker, **Tab** switches maps, **Space** or **Enter**
+advances messages and activates `actionKey` events, and **Escape** quits.
 To validate a project without opening a window:
 ```sh
 QT_QPA_PLATFORM=offscreen ./OpenRPGMaker2K3Engine --check /path/to/project
@@ -464,10 +475,11 @@ The following tracks everything still unimplemented or incomplete,
 discovered through testing, and will keep being added to as future
 updates are made:
 
-- **Game engine** (`src/engine`): the initial rendering, movement and
-  single-layer collision base is available. Events, multi-layer priority,
-  battles, menus, audio, save/load, and standalone binary packages remain
-  to be implemented.
+- **Game engine** (`src/engine`): the rendering, movement, single-layer
+  collision and basic event-message base is available. Event preconditions
+  and advanced commands, contact triggers, event sprites/movement,
+  multi-layer priority, battles, menus, audio, save/load, and standalone
+  binary packages remain to be implemented.
 - **Project menu > Create Game Disk**: export is available; Windows
   validation and standalone Linux/macOS binary packages remain to be
   tested/produced.

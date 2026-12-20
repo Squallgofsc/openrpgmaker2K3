@@ -29,6 +29,9 @@ bool Engine::loadProject(const QString &path)
 	tilesets.clear();
 	imageCache.clear();
 	error.clear();
+	messageQueue.clear();
+	currentMessage.clear();
+	messageVisible = false;
 	if (!loadSystem() || !loadTilesets() || !loadMaps())
 		return false;
 	if (maps.isEmpty())
@@ -49,6 +52,7 @@ bool Engine::loadProject(const QString &path)
 	playerX = qBound(0, startX, map->width - 1);
 	playerY = qBound(0, startY, map->height - 1);
 	updateWindowTitle();
+	runMapLoadEvents();
 	return true;
 }
 
@@ -178,6 +182,109 @@ bool Engine::readMap(const QString &fileName, MapData &map)
 		error = QString("Invalid map dimensions in \"%1\".").arg(fileName);
 		return false;
 	}
+	return readEvents(fileName, map);
+}
+
+bool Engine::readEvents(const QString &fileName, MapData &map)
+{
+	QFile file(fileName);
+	if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
+	{
+		error = QString("Failed to open \"%1\".").arg(fileName);
+		return false;
+	}
+	QXmlStreamReader reader(&file);
+	while (!reader.atEnd())
+	{
+		reader.readNext();
+		if (!reader.isStartElement())
+			continue;
+		if (reader.name() == "onLoadEvent")
+		{
+			if (!readCommandList(reader, map.onLoadCommands))
+				return false;
+		}
+		else if (reader.name() == "mapEvent")
+		{
+			MapEventData event;
+			event.name = reader.attributes().value("name").toString();
+			event.x = reader.attributes().value("x").toString().toInt();
+			event.y = reader.attributes().value("y").toString().toInt();
+			if (!readMapEvent(reader, event))
+				return false;
+			map.events.append(event);
+		}
+	}
+	if (reader.hasError())
+	{
+		error = QString("%1:%2: %3").arg(fileName).arg(reader.lineNumber()).arg(reader.errorString());
+		return false;
+	}
+	return true;
+}
+
+bool Engine::readMapEvent(QXmlStreamReader &reader, MapEventData &event)
+{
+	while (reader.readNextStartElement())
+	{
+		if (reader.name() == "page")
+		{
+			EventPage page;
+			if (!readEventPage(reader, page))
+				return false;
+			event.pages.append(page);
+		}
+		else
+			reader.skipCurrentElement();
+	}
+	return true;
+}
+
+bool Engine::readEventPage(QXmlStreamReader &reader, EventPage &page)
+{
+	page.triggerCondition = reader.attributes().value("triggerCondition").toString();
+	if (page.triggerCondition.isEmpty())
+		page.triggerCondition = QStringLiteral("actionKey");
+	while (reader.readNextStartElement())
+	{
+		if (reader.name() == "events")
+		{
+			if (!readCommandList(reader, page.commands))
+				return false;
+		}
+		else
+			reader.skipCurrentElement();
+	}
+	return true;
+}
+
+bool Engine::readCommandList(QXmlStreamReader &reader, QVector<EventCommand> &commands)
+{
+	while (reader.readNextStartElement())
+	{
+		if (reader.name() != "event")
+		{
+			reader.skipCurrentElement();
+			continue;
+		}
+		EventCommand command;
+		command.type = reader.attributes().value("type").toString();
+		if (command.type == "displayMessage")
+		{
+			QStringList lines;
+			while (reader.readNextStartElement())
+			{
+				if (reader.name() == "line")
+					lines.append(reader.readElementText());
+				else
+					reader.skipCurrentElement();
+			}
+			command.message = lines.join(QChar('\n'));
+		}
+		else
+			reader.skipCurrentElement();
+		commands.append(command);
+	}
 	return true;
 }
 
@@ -264,7 +371,79 @@ void Engine::updateWindowTitle()
 {
 	const MapData *map = currentMap();
 	if (map != nullptr)
-		setWindowTitle(QString("%1 — Open RPG Maker 2K3 Engine [arrows: move, Tab: map, Esc: quit]").arg(map->name));
+		setWindowTitle(QString("%1 — Open RPG Maker 2K3 Engine [arrows: move, Space/Enter: message/action, Tab: map, Esc: quit]").arg(map->name));
+}
+
+void Engine::runCommands(const QVector<EventCommand> &commands)
+{
+	for (const EventCommand &command : commands)
+	{
+		if (command.type == "displayMessage")
+			queueMessage(command.message);
+		else if (command.type == "endEventProcessing")
+			break;
+	}
+}
+
+void Engine::queueMessage(const QString &message)
+{
+	messageQueue.append(message);
+	if (!messageVisible)
+		showNextMessage();
+}
+
+void Engine::showNextMessage()
+{
+	if (messageQueue.isEmpty())
+	{
+		currentMessage.clear();
+		messageVisible = false;
+	}
+	else
+	{
+		currentMessage = messageQueue.takeFirst();
+		messageVisible = true;
+	}
+	update();
+}
+
+void Engine::runMapLoadEvents()
+{
+	const MapData *map = currentMap();
+	if (map == nullptr)
+		return;
+	runCommands(map->onLoadCommands);
+	for (const MapEventData &event : map->events)
+	{
+		if (!event.pages.isEmpty() && event.pages[0].triggerCondition == "autoStart")
+			runCommands(event.pages[0].commands);
+	}
+}
+
+void Engine::activateEvent()
+{
+	const MapData *map = currentMap();
+	if (map == nullptr || messageVisible)
+		return;
+	int dx = 0;
+	int dy = -1;
+	if (playerDirection == 1)
+		dx = 1;
+	else if (playerDirection == 2)
+		dy = 1;
+	else if (playerDirection == 3)
+		dx = -1;
+	const int eventX = playerX + dx;
+	const int eventY = playerY + dy;
+	for (const MapEventData &event : map->events)
+	{
+		if (event.x == eventX && event.y == eventY && !event.pages.isEmpty()
+			&& event.pages[0].triggerCondition == "actionKey")
+		{
+			runCommands(event.pages[0].commands);
+			return;
+		}
+	}
 }
 
 bool Engine::canMove(int dx, int dy) const
@@ -307,6 +486,14 @@ bool Engine::canMove(int dx, int dy) const
 
 void Engine::movePlayer(int dx, int dy)
 {
+	if (dx < 0)
+		playerDirection = 3;
+	else if (dx > 0)
+		playerDirection = 1;
+	else if (dy < 0)
+		playerDirection = 0;
+	else if (dy > 0)
+		playerDirection = 2;
 	MapData *map = currentMap();
 	if (map == nullptr || !canMove(dx, dy))
 		return;
@@ -322,14 +509,28 @@ void Engine::changeMap(int delta)
 	currentMapIndex = (currentMapIndex + delta + maps.size()) % maps.size();
 	playerX = 0;
 	playerY = 0;
+	playerDirection = 2;
 	updateWindowTitle();
+	runMapLoadEvents();
 	update();
 }
 
 void Engine::keyPressEvent(QKeyEvent *event)
 {
+	if (messageVisible)
+	{
+		if (event->key() == Qt::Key_Space || event->key() == Qt::Key_Return
+			|| event->key() == Qt::Key_Enter || event->key() == Qt::Key_Escape)
+			showNextMessage();
+		return;
+	}
 	switch (event->key())
 	{
+		case Qt::Key_Space:
+		case Qt::Key_Return:
+		case Qt::Key_Enter:
+			activateEvent();
+			return;
 		case Qt::Key_Left:
 			movePlayer(-1, 0);
 			return;
@@ -386,8 +587,29 @@ void Engine::paintEvent(QPaintEvent *event)
 			}
 		}
 	}
+	for (const MapEventData &event : map->events)
+	{
+		if (event.x < 0 || event.x >= map->width || event.y < 0 || event.y >= map->height)
+			continue;
+		const QRect eventRect(offsetX + event.x * tileSize + 7, offsetY + event.y * tileSize + 7,
+			tileSize - 14, tileSize - 14);
+		painter.fillRect(eventRect, QColor(50, 100, 220, 180));
+		painter.setPen(QPen(Qt::white, 2));
+		painter.drawRect(eventRect);
+	}
 	const QRect playerRect(offsetX + playerX * tileSize + 4, offsetY + playerY * tileSize + 4, tileSize - 8, tileSize - 8);
 	painter.fillRect(playerRect, QColor(220, 50, 50, 150));
 	painter.setPen(QPen(Qt::white, 2));
 	painter.drawRect(playerRect);
+	if (messageVisible)
+	{
+		const int messageHeight = qMax(72, height() / 4);
+		const QRect messageRect(16, height() - messageHeight - 16, qMax(0, width() - 32), messageHeight);
+		painter.fillRect(messageRect, QColor(0, 0, 0, 210));
+		painter.setPen(QPen(Qt::white, 2));
+		painter.drawRect(messageRect);
+		painter.setPen(Qt::white);
+		painter.drawText(messageRect.adjusted(12, 12, -12, -12),
+			Qt::AlignLeft | Qt::AlignTop | Qt::TextWordWrap, currentMessage);
+	}
 }

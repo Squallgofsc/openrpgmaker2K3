@@ -28,22 +28,28 @@ Groups, validation des imports RM2K3 et documentation de l'aide correspondante.
 Le nouvel exécutable `OpenRPGMaker2K3Engine` charge les fichiers XML d'un
 projet, décode les couches de cartes, charge les tuiles et affiche la carte.
 Le bouton **Game > Test Play** de l'éditeur lance ce moteur avec le projet
-courant. Les flèches déplacent le marqueur du joueur, **Tab** change de carte
-et **Échap** quitte le moteur.
+courant. Les flèches déplacent le marqueur du joueur, **Tab** change de carte,
+**Espace** ou **Entrée** fait avancer les messages et active les événements
+`actionKey`, et **Échap** quitte le moteur.
 
 La validation automatique est disponible avec :
 `OpenRPGMaker2K3Engine --check /chemin/du/projet`.
 
 **Increment actuel :** les cartes à une couche appliquent la passabilité et les
-quatre directions de la phase joueur à la couche principale. Les cartes
-multi-couches conservent temporairement l'ancien déplacement ; leur priorité de
-couches et le cas « Star » restent à définir et à tester.
+quatre directions de la phase joueur à la couche principale. Le moteur lit
+aussi les événements de carte `onLoadEvent`, `autoStart` et `actionKey` et
+affiche séquentiellement le texte des commandes `displayMessage`. Seule la
+première page de chaque événement est utilisée ; les marqueurs bleus
+remplacent temporairement les sprites. Les cartes multi-couches conservent
+temporairement l'ancien déplacement ; leur priorité de couches et le cas
+« Star » restent à définir et à tester.
 
-**Reste à implémenter :** événements et conditions, priorité des couches
-multiples, combats et groupes de monstres, audio, menus, sauvegarde/chargement,
-et packages binaires autonomes pour les jeux exportés. Le rendu des tuiles
-automatiques et animées doit aussi être aligné sur le rendu complet de
-l'éditeur.
+**Reste à implémenter :** préconditions et pages suivantes, déclencheurs de
+contact, sprites/déplacements et commandes avancées des événements, priorité
+des couches multiples, combats et groupes de monstres, audio, menus,
+sauvegarde/chargement, et packages binaires autonomes pour les jeux exportés.
+Le rendu des tuiles automatiques et animées doit aussi être aligné sur le
+rendu complet de l'éditeur.
 
 ---
 
@@ -81,9 +87,10 @@ l'éditeur.
 
 **Limites connues :**
 
-1. **Moteur initial sans exécution des événements** (point 1) : le
-   déclencheur et l'interrupteur sont enregistrés mais n'ont aucun effet
-   à l'exécution.
+1. **Common Events pas encore exécutés par le moteur** : le déclencheur et
+   l'interrupteur des événements communs sont enregistrés mais n'ont aucun
+   effet à l'exécution. Cette limite ne concerne pas les messages des
+   événements de carte de base.
 2. **Les ID d'événement sont résolus à l'exécution** sur la carte active,
    alors que les listes affichées dans l'éditeur proviennent de la carte
    de référence. Privilégier « le héros » ou « cet événement ».
@@ -485,18 +492,23 @@ import validation, and corresponding help documentation.
 The new `OpenRPGMaker2K3Engine` executable loads a project's XML files,
 decodes map layers, loads tiles, and displays the map. The editor's
 **Game > Test Play** button launches this engine with the current project.
-Arrow keys move the player marker, **Tab** switches maps, and **Escape**
+Arrow keys move the player marker, **Tab** switches maps, **Space** or
+**Enter** advances messages and activates `actionKey` events, and **Escape**
 quits the engine.
 
 Automatic project validation is also available with:
 `OpenRPGMaker2K3Engine --check /path/to/project`.
 
 **Current increment:** single-layer maps apply player-phase passability and
-all four directions on the main layer. Multi-layer maps temporarily retain
-the previous movement behavior; their layer priority and the “Star” case
-remain to be defined and tested.
+all four directions on the main layer. The engine also reads `onLoadEvent`,
+`autoStart` and `actionKey` map events and sequentially displays the text of
+`displayMessage` commands. Only the first page of each event is used; blue
+markers temporarily replace event sprites. Multi-layer maps temporarily
+retain the previous movement behavior; their layer priority and the “Star”
+case remain to be defined and tested.
 
-**Still to implement:** events and conditions, multi-layer priority, battles
+**Still to implement:** subsequent pages and preconditions, contact triggers,
+event sprites/movement and advanced commands, multi-layer priority, battles
 and monster groups, audio, menus, save/load, and standalone binary packages
 for exported games. Automatic and animated tile rendering must also be
 aligned with the editor's complete renderer.
@@ -533,8 +545,9 @@ aligned with the editor's complete renderer.
 
 **Known limitations:**
 
-1. **Initial engine without event execution** (point 1): the trigger and
-   the switch are saved but have no runtime effect.
+1. **Common Events are not executed by the engine yet**: their trigger and
+   switch are saved but have no runtime effect. This limitation does not
+   apply to basic map event messages.
 2. **Event IDs are resolved at runtime** on the active map, while the
    lists shown in the editor come from the reference map. Prefer "the
    hero" or "this event".

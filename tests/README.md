@@ -24,7 +24,7 @@ Suites individuelles :
 
 - `tests/run_randommap_tests.sh build` : générateurs de cartes, tailles maximales, graines, répétitions et tuiles invalides ;
 - `tests/run_importer_tests.sh build` : validateurs d’images, allers-retours XML des tuiles de carte et intégrité des 137 fichiers XML ;
-- `tests/run_engine_tests.sh` : chargement, rendu, clavier, collisions directionnelles et projets invalides du moteur ;
+- `tests/run_engine_tests.sh` : chargement, rendu, clavier, collisions directionnelles, événements de message et projets invalides du moteur ;
 - `tests/run_ui_tests.sh build` : construction et affichage offscreen des fenêtres principales.
 
 Build et tests avec AddressSanitizer/UndefinedBehaviorSanitizer :
@@ -59,7 +59,7 @@ Individual suites:
 
 - `tests/run_randommap_tests.sh build`: map generators, maximum sizes, seeds, repeated generation and invalid tiles;
 - `tests/run_importer_tests.sh build`: image validators, map tile XML round-trips and integrity of all 137 XML files;
-- `tests/run_engine_tests.sh`: engine loading, rendering, keyboard input, directional collisions and invalid projects;
+- `tests/run_engine_tests.sh`: engine loading, rendering, keyboard input, directional collisions, event messages and invalid projects;
 - `tests/run_ui_tests.sh build`: offscreen construction and display of the main windows.
 
 Build and test with AddressSanitizer/UndefinedBehaviorSanitizer:

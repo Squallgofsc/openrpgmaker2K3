@@ -48,6 +48,66 @@ static bool writeCollisionProject(const QString &path, const QVector<QByteArray>
 	return writeFile(path + QStringLiteral("/system.xml"), systemXml);
 }
 
+static QByteArray displayMessageCommand(const QString &message)
+{
+	QByteArray command("<event type=\"displayMessage\" fontID=\"0\" topColor=\"#ffffff\" bottomColor=\"#000000\">"
+		"<displayOptions x=\"0\" y=\"0\" coordinatesStoredInVariables=\"false\" width=\"640\" height=\"4\""
+		" sizeStoredInVariables=\"false\" xPadding=\"8\" yPadding=\"8\" opacity=\"100\""
+		" opacityStoredInVariable=\"false\" blockEvents=\"true\"/>"
+		"<faceGraphic location=\"\" displaySide=\"left\" flipHorizontaly=\"false\"/>");
+	const QStringList lines = message.split(QChar('\n'));
+	for (const QString &line : lines)
+	{
+		command += "<line>";
+		command += line.toHtmlEscaped().toUtf8();
+		command += "</line>";
+	}
+	command += "</event>";
+	return command;
+}
+
+static bool writeEventProject(const QString &path, const QString &trigger, int eventX, int eventY,
+	const QString &message, bool blockAbove = false, const QString &secondMessage = QString())
+{
+	QVector<QByteArray> tiles;
+	for (int i = 0; i < 9; ++i)
+		tiles.append(encodedTile(true, 0xF));
+	if (blockAbove)
+		tiles[1] = encodedTile(false, 0xF);
+	QByteArray mapXml("<openrpgmaker-map name=\"Events\" width=\"3\" height=\"3\"><layer name=\"Main\">");
+	for (const QByteArray &tile : tiles)
+		mapXml += tile;
+	mapXml += "</layer>";
+	QByteArray commands = displayMessageCommand(message);
+	if (!secondMessage.isEmpty())
+		commands += displayMessageCommand(secondMessage);
+	if (trigger == "onLoad")
+	{
+		mapXml += "<onLoadEvent type=\"topLevelEvent\">";
+		mapXml += commands;
+		mapXml += "</onLoadEvent><mapEvents/>";
+	}
+	else
+	{
+		mapXml += "<onLoadEvent type=\"topLevelEvent\"/><mapEvents><mapEvent name=\"Guide\" x=\"";
+		mapXml += QByteArray::number(eventX);
+		mapXml += "\" y=\"";
+		mapXml += QByteArray::number(eventY);
+		mapXml += "\"><page triggerCondition=\"";
+		mapXml += trigger.toUtf8();
+		mapXml += "\" spriteLocation=\"sprite:\" opacity=\"100\" layer=\"0\" relationToHero=\"besideHero\""
+			" animationType=\"nonContinuous\" movementFrequency=\"normal\" movementType=\"stationary\""
+			" movementSpeed=\"3\" forbidEventOverlap=\"true\"><preconditions meet=\"all\"/><events type=\"topLevelEvent\">";
+		mapXml += commands;
+		mapXml += "</events></page></mapEvent></mapEvents>";
+	}
+	mapXml += "</openrpgmaker-map>";
+	if (!QDir().mkpath(path + QStringLiteral("/maps")) || !writeFile(path + QStringLiteral("/maps/map0000.xml"), mapXml))
+		return false;
+	const QByteArray systemXml("<openrpgmaker-system><startLocations><party mapID=\"0\" x=\"1\" y=\"1\"/></startLocations></openrpgmaker-system>");
+	return writeFile(path + QStringLiteral("/system.xml"), systemXml);
+}
+
 static bool sendKey(Engine &engine, int key)
 {
 	QKeyEvent event(QEvent::KeyPress, key, Qt::NoModifier);
@@ -223,6 +283,59 @@ static bool checkCollisions()
 	return true;
 }
 
+static bool checkEvents()
+{
+	{
+		QTemporaryDir temporary;
+		if (!temporary.isValid() || !writeEventProject(temporary.path(), QStringLiteral("onLoad"), 0, 0,
+			QStringLiteral("On load message"), false, QStringLiteral("Second line 1\nSecond line 2")))
+			return false;
+		Engine engine;
+		if (!engine.loadProject(temporary.path()) || !engine.isMessageVisible()
+			|| engine.getCurrentMessage() != QStringLiteral("On load message"))
+			return false;
+		sendKey(engine, Qt::Key_Space);
+		if (!engine.isMessageVisible()
+			|| engine.getCurrentMessage() != QStringLiteral("Second line 1\nSecond line 2"))
+			return false;
+		sendKey(engine, Qt::Key_Space);
+		if (engine.isMessageVisible())
+			return false;
+	}
+	{
+		QTemporaryDir temporary;
+		if (!temporary.isValid() || !writeEventProject(temporary.path(), QStringLiteral("autoStart"), 0, 0,
+			QStringLiteral("Auto start message")))
+			return false;
+		Engine engine;
+		if (!engine.loadProject(temporary.path()) || !engine.isMessageVisible()
+			|| engine.getCurrentMessage() != QStringLiteral("Auto start message"))
+			return false;
+		sendKey(engine, Qt::Key_Space);
+		if (engine.isMessageVisible())
+			return false;
+	}
+	{
+		QTemporaryDir temporary;
+		if (!temporary.isValid() || !writeEventProject(temporary.path(), QStringLiteral("actionKey"), 1, 0,
+			QStringLiteral("Action message"), true))
+			return false;
+		Engine engine;
+		if (!engine.loadProject(temporary.path()) || engine.isMessageVisible())
+			return false;
+		sendKey(engine, Qt::Key_Up);
+		if (!checkPosition(engine, 1, 1))
+			return false;
+		sendKey(engine, Qt::Key_Space);
+		if (!engine.isMessageVisible() || engine.getCurrentMessage() != QStringLiteral("Action message"))
+			return false;
+		sendKey(engine, Qt::Key_Space);
+		if (engine.isMessageVisible())
+			return false;
+	}
+	return true;
+}
+
 static bool checkInvalidProjects(const QString &dataPath)
 {
 	Engine missing;
@@ -252,7 +365,7 @@ int main(int argc, char **argv)
 	const QString dataPath = qEnvironmentVariable("OPENRPGMAKER_TEST_DATA");
 	if (dataPath.isEmpty())
 		return 2;
-	if (!checkValidProject(dataPath) || !checkInvalidProjects(dataPath) || !checkCollisions())
+	if (!checkValidProject(dataPath) || !checkInvalidProjects(dataPath) || !checkCollisions() || !checkEvents())
 		return 1;
 	qInfo() << "Engine tests passed";
 	return 0;
