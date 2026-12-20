@@ -5,7 +5,7 @@ Les sources Qt sont dans `openrpgmaker2k3_fr.ts` et le catalog compilé utilisé
 dans les jeux exportés.
 
 Premiers lots livrés : contexts `Engine`, `MainWindow` et un sous-ensemble de
-la Database, soit 507 messages. Les autres contexts restent à ajouter par lots.
+la Database, soit 743 messages. Les autres contexts restent à ajouter par lots.
 
 Pour extraire les chaînes des contexts déjà couverts, puis recompiler le catalog :
 
@@ -24,6 +24,9 @@ lupdate src/editor/mainwindow.ui src/editor/mainwindow.cpp \
   src/editor/database_characters.ui src/editor/database_characters.cpp \
   src/editor/database_charactersprites.ui src/editor/database_charactersprites.cpp \
   src/editor/database_skills.ui src/editor/database_skills.cpp \
+  src/editor/database_items.ui src/editor/database_items.cpp \
+  src/editor/database_conditions.ui src/editor/database_conditions.cpp \
+  src/editor/database_system.ui src/editor/database_system.cpp \
   -ts data/translations/openrpgmaker2k3_fr.ts
 lrelease data/translations/openrpgmaker2k3_fr.ts \
   -qm data/translations/openrpgmaker2k3_fr.qm
@@ -34,7 +37,7 @@ runtime is `openrpgmaker2k3_fr.qm`. This directory is copied with `data/` into
 exported games.
 
 First batches delivered: `Engine`, `MainWindow` and a subset of the Database
-contexts, 507 messages total. Other contexts remain to be added in batches.
+contexts, 743 messages total. Other contexts remain to be added in batches.
 
 To extract strings from the contexts already covered, then rebuild the catalog:
 
@@ -53,6 +56,9 @@ lupdate src/editor/mainwindow.ui src/editor/mainwindow.cpp \
   src/editor/database_characters.ui src/editor/database_characters.cpp \
   src/editor/database_charactersprites.ui src/editor/database_charactersprites.cpp \
   src/editor/database_skills.ui src/editor/database_skills.cpp \
+  src/editor/database_items.ui src/editor/database_items.cpp \
+  src/editor/database_conditions.ui src/editor/database_conditions.cpp \
+  src/editor/database_system.ui src/editor/database_system.cpp \
   -ts data/translations/openrpgmaker2k3_fr.ts
 lrelease data/translations/openrpgmaker2k3_fr.ts \
   -qm data/translations/openrpgmaker2k3_fr.qm

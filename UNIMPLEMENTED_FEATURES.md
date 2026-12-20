@@ -336,7 +336,7 @@ qu'aucune modification n'ait été nécessaire pour ce fork.
 3. Menu **Language** dans la barre de menus de la fenêtre principale, avec
    rétranslation à chaud.
 4. Catalogues `.ts`/`.qm` couvrant le moteur, la fenêtre principale et un
-   sous-ensemble de la Database (507 messages au total).
+   sous-ensemble de la Database (743 messages au total).
 
 **Reste à faire :**
 1. Traduire les autres onglets de la Database, les autres fichiers `.ui`, les
@@ -776,7 +776,7 @@ done, with no change needed for this fork.
    `OPENRPGMAKER_LANGUAGE=fr|en` override for tests and exports.
 3. **Language** menu in the main window menu bar, with live retranslation.
 4. `.ts`/`.qm` catalogs covering the engine, main window and a subset of the
-   Database (507 messages in total).
+   Database (743 messages in total).
 
 **Remaining work:**
 1. Translate the other Database tabs, other `.ui` files, dialogs and
