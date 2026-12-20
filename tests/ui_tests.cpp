@@ -98,11 +98,17 @@ int main(int argc, char **argv)
 		const QString itemsTab = french ? QStringLiteral("Onglet Objets") : QStringLiteral("Items Tab");
 		const QString conditionsTab = french ? QStringLiteral("Onglet Conditions") : QStringLiteral("Conditions Tab");
 		const QString systemTab = french ? QStringLiteral("Onglet Système") : QStringLiteral("System Tab");
+		const QString battleAnimationsTab = french ? QStringLiteral("Onglet Animations de combat") : QStringLiteral("Battle Animations Tab");
+		const QString globalAnimationsTab = french ? QStringLiteral("Onglet Animations globales") : QStringLiteral("Global Animations Tab");
+		const QString monsterAnimationsTab = french ? QStringLiteral("Animations de monstres") : QStringLiteral("Monster Animations");
+		const QString stringsTab = french ? QStringLiteral("Onglet Chaînes") : QStringLiteral("Strings Tab");
 		if (dialog.windowTitle() != databaseTitle || dialog.bTilesets->text() != tilesetsButton
 			|| dialog.wTilesets->label_4->text() != tilesetsTab || dialog.wCharacters->windowTitle() != charactersTab
 			|| dialog.wCharacterSprites->windowTitle() != characterSpritesTab || dialog.wSkills->windowTitle() != skillsTab
 			|| dialog.wItems->windowTitle() != itemsTab || dialog.wConditions->windowTitle() != conditionsTab
-			|| dialog.wSystem->windowTitle() != systemTab)
+			|| dialog.wSystem->windowTitle() != systemTab || dialog.wBattleAnimations->windowTitle() != battleAnimationsTab
+			|| dialog.wGlobalAnimations->windowTitle() != globalAnimationsTab
+			|| dialog.wMonsterAnimations->windowTitle() != monsterAnimationsTab || dialog.wStrings->windowTitle() != stringsTab)
 			return 1;
 		if (!smokeWidget(dialog))
 			return 1;

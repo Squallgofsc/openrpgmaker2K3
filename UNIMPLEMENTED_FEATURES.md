@@ -335,12 +335,12 @@ qu'aucune modification n'ait été nécessaire pour ce fork.
    `OPENRPGMAKER_LANGUAGE=fr|en` pour les tests et les exports.
 3. Menu **Language** dans la barre de menus de la fenêtre principale, avec
    rétranslation à chaud.
-4. Catalogues `.ts`/`.qm` couvrant le moteur, la fenêtre principale et un
-   sous-ensemble de la Database (743 messages au total).
+4. Catalogues `.ts`/`.qm` couvrant le moteur, la fenêtre principale et les
+   18 onglets de la Database (1013 messages au total).
 
 **Reste à faire :**
-1. Traduire les autres onglets de la Database, les autres fichiers `.ui`, les
-   dialogues et les littéraux codés en dur dans le code C++.
+1. Traduire les autres fichiers `.ui`, les dialogues et les littéraux codés
+   en dur dans le code C++.
 2. Étendre les tests de non-régression à chaque nouveau lot.
 3. Valider la présentation française sur Windows et macOS.
 
@@ -775,12 +775,11 @@ done, with no change needed for this fork.
 2. Persistent FR/EN preference (`QSettings`) and
    `OPENRPGMAKER_LANGUAGE=fr|en` override for tests and exports.
 3. **Language** menu in the main window menu bar, with live retranslation.
-4. `.ts`/`.qm` catalogs covering the engine, main window and a subset of the
-   Database (743 messages in total).
+4. `.ts`/`.qm` catalogs covering the engine, main window and all 18 Database
+   tabs (1013 messages in total).
 
 **Remaining work:**
-1. Translate the other Database tabs, other `.ui` files, dialogs and
-   hard-coded C++ literals.
+1. Translate the other `.ui` files, dialogs and hard-coded C++ literals.
 2. Extend regression tests with each new batch.
 3. Validate the French layout on Windows and macOS.
 

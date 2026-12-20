@@ -186,6 +186,376 @@
         </message>
     </context>
     <context>
+        <name>Database_BattleAnimations</name>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="26" />
+            <source>Battle Animations Tab</source>
+            <translation>Onglet Animations de combat</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="125" />
+            <source>Animations</source>
+            <translation>Animations</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="175" />
+            <source>Array Size</source>
+            <translation>Taille du tableau</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="242" />
+            <source>Num Frames</source>
+            <translation>Nombre d'images</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="279" />
+            <source>12</source>
+            <translation>12</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="307" />
+            <location filename="../../src/editor/database_battleanimations.ui" line="550" />
+            <location filename="../../src/editor/database_battleanimations.ui" line="1266" />
+            <location filename="../../src/editor/database_battleanimations.ui" line="1280" />
+            <location filename="../../src/editor/database_battleanimations.ui" line="1291" />
+            <location filename="../../src/editor/database_battleanimations.ui" line="1597" />
+            <location filename="../../src/editor/database_battleanimations.ui" line="1611" />
+            <source>...</source>
+            <translation>...</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="347" />
+            <source>Frame No.</source>
+            <translation>N° image</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="366" />
+            <source>↑Back</source>
+            <translation>↑Retour</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="406" />
+            <source>&lt;   1 &gt;</source>
+            <translation>&lt;   1 &gt;</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="411" />
+            <source>&lt;   2 &gt;</source>
+            <translation>&lt;   2 &gt;</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="416" />
+            <source>&lt;   3 &gt;</source>
+            <translation>&lt;   3 &gt;</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="421" />
+            <source>&lt;   4 &gt;</source>
+            <translation>&lt;   4 &gt;</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="426" />
+            <source>&lt;   5 &gt;</source>
+            <translation>&lt;   5 &gt;</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="431" />
+            <source>&lt;   6 &gt;</source>
+            <translation>&lt;   6 &gt;</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="436" />
+            <source>&lt;   7 &gt;</source>
+            <translation>&lt;   7 &gt;</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="441" />
+            <source>&lt;   8 &gt;</source>
+            <translation>&lt;   8 &gt;</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="446" />
+            <source>&lt;   9 &gt;</source>
+            <translation>&lt;   9 &gt;</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="451" />
+            <source>&lt;  10 &gt;</source>
+            <translation>&lt;  10 &gt;</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="456" />
+            <source>&lt;  11 &gt;</source>
+            <translation>&lt;  11 &gt;</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="461" />
+            <source>&lt;  12 &gt;</source>
+            <translation>&lt;  12 &gt;</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="472" />
+            <source>↓Next</source>
+            <translation>↓Suivant</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="503" />
+            <source>Frame Rate</source>
+            <translation>Fréquence d'images</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="603" />
+            <source>Animation</source>
+            <translation>Animation</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="662" />
+            <source>Zoom:</source>
+            <translation>Zoom :</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="673" />
+            <source>25%</source>
+            <translation>25%</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="678" />
+            <source>50%</source>
+            <translation>50%</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="683" />
+            <source>75%</source>
+            <translation>75%</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="688" />
+            <source>100%</source>
+            <translation>100%</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="693" />
+            <source>Fit To Window</source>
+            <translation>Ajuster à la fenêtre</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="770" />
+            <source>Animation Name</source>
+            <translation>Nom de l'animation</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="835" />
+            <source>Target</source>
+            <translation>Cible</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="893" />
+            <source>X-Axis Line</source>
+            <translation>Ligne axe X</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="916" />
+            <source>Left</source>
+            <translation>Gauche</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="921" />
+            <source>Center</source>
+            <translation>Centre</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="926" />
+            <source>Right</source>
+            <translation>Droite</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="961" />
+            <source>Y-Axis Line</source>
+            <translation>Ligne axe Y</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="984" />
+            <source>Top</source>
+            <translation>Haut</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="989" />
+            <source>Middle</source>
+            <translation>Milieu</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="994" />
+            <source>Bottom</source>
+            <translation>Bas</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1051" />
+            <source>Options</source>
+            <translation>Options</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1070" />
+            <source>Clone Previous</source>
+            <translation>Cloner le précédent</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1077" />
+            <source>Mass Copy/Clear</source>
+            <translation>Copie/effacement global</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1084" />
+            <source>Autocomplete</source>
+            <translation>Autocomplétion</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1091" />
+            <source>Mass Modify</source>
+            <translation>Modification globale</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1098" />
+            <source>Play</source>
+            <translation>Lecture</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1154" />
+            <source>Additional Effects</source>
+            <translation>Effets supplémentaires</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1228" />
+            <source>Frame</source>
+            <translation>Image</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1233" />
+            <source>Effect Description</source>
+            <translation>Description de l'effet</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1263" />
+            <location filename="../../src/editor/database_battleanimations.ui" line="1594" />
+            <source>Remove Image</source>
+            <translation>Supprimer l'image</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1277" />
+            <source>Add Image</source>
+            <translation>Ajouter une image</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1341" />
+            <source>Grid</source>
+            <translation>Grille</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1369" />
+            <source>Show Grid</source>
+            <translation>Afficher la grille</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1379" />
+            <source>Snap to Grid</source>
+            <translation>Aligner sur la grille</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1401" />
+            <source>Grid Size:</source>
+            <translation>Taille de la grille :</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1409" />
+            <source>2x2</source>
+            <translation>2x2</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1414" />
+            <source>4x4</source>
+            <translation>4x4</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1419" />
+            <source>8x8</source>
+            <translation>8x8</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1424" />
+            <source>16x16</source>
+            <translation>16x16</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1429" />
+            <source>32x32</source>
+            <translation>32x32</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1434" />
+            <source>64x64</source>
+            <translation>64x64</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1506" />
+            <source>Animation Images</source>
+            <translation>Images de l'animation</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1608" />
+            <source>Add Images</source>
+            <translation>Ajouter des images</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1622" />
+            <source>0/256</source>
+            <translation>0/256</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1645" />
+            <source>Copy</source>
+            <translation>Copier</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1654" />
+            <source>Paste</source>
+            <translation>Coller</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1663" />
+            <source>Cut</source>
+            <translation>Couper</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1672" />
+            <source>Delete</source>
+            <translation>Supprimer</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1681" />
+            <source>Cell Properties</source>
+            <translation>Propriétés de la cellule</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1690" />
+            <source>Move Forward</source>
+            <translation>Avancer</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1699" />
+            <source>Move Back</source>
+            <translation>Reculer</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1708" />
+            <source>Move To Back</source>
+            <translation>Envoyer à l'arrière</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_battleanimations.ui" line="1717" />
+            <source>Move To Front</source>
+            <translation>Mettre au premier plan</translation>
+        </message>
+    </context>
+    <context>
         <name>Database_CharacterSprites</name>
         <message>
             <location filename="../../src/editor/database_charactersprites.ui" line="26" />
@@ -1490,6 +1860,342 @@ Images ping-pong : 0 1 2 1 0 ...</translation>
         </message>
     </context>
     <context>
+        <name>Database_GlobalAnimations</name>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="26" />
+            <source>Global Animations Tab</source>
+            <translation>Onglet Animations globales</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="125" />
+            <source>Animations</source>
+            <translation>Animations</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="175" />
+            <source>Array Size</source>
+            <translation>Taille du tableau</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="248" />
+            <source>Num Frames</source>
+            <translation>Nombre d'images</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="285" />
+            <source>12</source>
+            <translation>12</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="313" />
+            <location filename="../../src/editor/database_globalanimations.ui" line="556" />
+            <location filename="../../src/editor/database_globalanimations.ui" line="900" />
+            <location filename="../../src/editor/database_globalanimations.ui" line="1239" />
+            <location filename="../../src/editor/database_globalanimations.ui" line="1253" />
+            <location filename="../../src/editor/database_globalanimations.ui" line="1264" />
+            <location filename="../../src/editor/database_globalanimations.ui" line="1570" />
+            <location filename="../../src/editor/database_globalanimations.ui" line="1584" />
+            <source>...</source>
+            <translation>...</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="353" />
+            <source>Frame No.</source>
+            <translation>N° image</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="372" />
+            <source>↑Back</source>
+            <translation>↑Retour</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="412" />
+            <source>&lt;   1 &gt;</source>
+            <translation>&lt;   1 &gt;</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="417" />
+            <source>&lt;   2 &gt;</source>
+            <translation>&lt;   2 &gt;</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="422" />
+            <source>&lt;   3 &gt;</source>
+            <translation>&lt;   3 &gt;</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="427" />
+            <source>&lt;   4 &gt;</source>
+            <translation>&lt;   4 &gt;</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="432" />
+            <source>&lt;   5 &gt;</source>
+            <translation>&lt;   5 &gt;</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="437" />
+            <source>&lt;   6 &gt;</source>
+            <translation>&lt;   6 &gt;</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="442" />
+            <source>&lt;   7 &gt;</source>
+            <translation>&lt;   7 &gt;</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="447" />
+            <source>&lt;   8 &gt;</source>
+            <translation>&lt;   8 &gt;</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="452" />
+            <source>&lt;   9 &gt;</source>
+            <translation>&lt;   9 &gt;</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="457" />
+            <source>&lt;  10 &gt;</source>
+            <translation>&lt;  10 &gt;</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="462" />
+            <source>&lt;  11 &gt;</source>
+            <translation>&lt;  11 &gt;</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="467" />
+            <source>&lt;  12 &gt;</source>
+            <translation>&lt;  12 &gt;</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="478" />
+            <source>↓Next</source>
+            <translation>↓Suivant</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="509" />
+            <source>Frame Rate</source>
+            <translation>Fréquence d'images</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="609" />
+            <source>Animation</source>
+            <translation>Animation</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="668" />
+            <source>Zoom:</source>
+            <translation>Zoom :</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="679" />
+            <source>25%</source>
+            <translation>25%</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="684" />
+            <source>50%</source>
+            <translation>50%</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="689" />
+            <source>75%</source>
+            <translation>75%</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="694" />
+            <source>100%</source>
+            <translation>100%</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="699" />
+            <source>Fit To Window</source>
+            <translation>Ajuster à la fenêtre</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="782" />
+            <source>Animation Name</source>
+            <translation>Nom de l'animation</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="853" />
+            <source>Preview BG Image</source>
+            <translation>Image d'arrière-plan de l'aperçu</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="932" />
+            <source>Show BG Image</source>
+            <translation>Afficher l'image d'arrière-plan</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="988" />
+            <source>Options</source>
+            <translation>Options</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1007" />
+            <source>Clone Previous</source>
+            <translation>Cloner le précédent</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1014" />
+            <source>Mass Copy/Clear</source>
+            <translation>Copie/effacement global</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1021" />
+            <source>Autocomplete</source>
+            <translation>Autocomplétion</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1028" />
+            <source>Mass Modify</source>
+            <translation>Modification globale</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1035" />
+            <source>Play</source>
+            <translation>Lecture</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1127" />
+            <source>Additional Effects</source>
+            <translation>Effets supplémentaires</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1201" />
+            <source>Frame</source>
+            <translation>Image</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1206" />
+            <source>Effect Description</source>
+            <translation>Description de l'effet</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1236" />
+            <location filename="../../src/editor/database_globalanimations.ui" line="1567" />
+            <source>Remove Image</source>
+            <translation>Supprimer l'image</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1250" />
+            <source>Add Image</source>
+            <translation>Ajouter une image</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1314" />
+            <source>Grid</source>
+            <translation>Grille</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1342" />
+            <source>Show Grid</source>
+            <translation>Afficher la grille</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1352" />
+            <source>Snap to Grid</source>
+            <translation>Aligner sur la grille</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1374" />
+            <source>Grid Size:</source>
+            <translation>Taille de la grille :</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1382" />
+            <source>2x2</source>
+            <translation>2x2</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1387" />
+            <source>4x4</source>
+            <translation>4x4</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1392" />
+            <source>8x8</source>
+            <translation>8x8</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1397" />
+            <source>16x16</source>
+            <translation>16x16</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1402" />
+            <source>32x32</source>
+            <translation>32x32</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1407" />
+            <source>64x64</source>
+            <translation>64x64</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1479" />
+            <source>Animation Images</source>
+            <translation>Images de l'animation</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1581" />
+            <source>Add Images</source>
+            <translation>Ajouter des images</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1595" />
+            <source>0/256</source>
+            <translation>0/256</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1618" />
+            <source>Copy</source>
+            <translation>Copier</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1627" />
+            <source>Paste</source>
+            <translation>Coller</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1636" />
+            <source>Cut</source>
+            <translation>Couper</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1645" />
+            <source>Delete</source>
+            <translation>Supprimer</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1654" />
+            <source>Cell Properties</source>
+            <translation>Propriétés de la cellule</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1663" />
+            <source>Move Forward</source>
+            <translation>Avancer</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1672" />
+            <source>Move Back</source>
+            <translation>Reculer</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1681" />
+            <source>Move To Back</source>
+            <translation>Envoyer à l'arrière</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_globalanimations.ui" line="1690" />
+            <source>Move To Front</source>
+            <translation>Mettre au premier plan</translation>
+        </message>
+    </context>
+    <context>
         <name>Database_Items</name>
         <message>
             <location filename="../../src/editor/database_items.ui" line="26" />
@@ -2025,6 +2731,272 @@ Images ping-pong : 0 1 2 1 0 ...</translation>
             <location filename="../../src/editor/database_items.ui" line="8506" />
             <source>Only Usable On Dead Characters</source>
             <translation>Utilisable uniquement sur les personnages morts</translation>
+        </message>
+    </context>
+    <context>
+        <name>Database_MonsterAnimations</name>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="26" />
+            <source>Monster Animations</source>
+            <translation>Animations de monstres</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="131" />
+            <source>Monsters</source>
+            <translation>Monstres</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="181" />
+            <source>Array Size</source>
+            <translation>Taille du tableau</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="251" />
+            <source>Name</source>
+            <translation>Nom</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="347" />
+            <source>Pose Information</source>
+            <translation>Informations de pose</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="408" />
+            <source>Pose</source>
+            <translation>Pose</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="458" />
+            <source>01: Idle Stance</source>
+            <translation>01 : Position au repos</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="463" />
+            <source>02: Attack</source>
+            <translation>02 : Attaque</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="468" />
+            <source>03: Skill Used</source>
+            <translation>03 : Compétence utilisée</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="473" />
+            <source>04: Dieing</source>
+            <translation>04 : Mort</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="478" />
+            <source>05: Dead</source>
+            <translation>05 : Mort</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="483" />
+            <source>06: Damaged</source>
+            <translation>06 : Blessé</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="488" />
+            <source>07: Bad Status</source>
+            <translation>07 : Mauvais état</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="493" />
+            <source>08: Defending</source>
+            <translation>08 : Défense</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="498" />
+            <source>09: Running Left</source>
+            <translation>09 : Course vers la gauche</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="503" />
+            <source>10: Running Right</source>
+            <translation>10 : Course vers la droite</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="508" />
+            <source>11: Item Used</source>
+            <translation>11 : Objet utilisé</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="513" />
+            <source>12: Wounded</source>
+            <translation>12 : Blessé</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="518" />
+            <source>13: Victory</source>
+            <translation>13 : Victoire</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="523" />
+            <source>14: </source>
+            <translation>14: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="528" />
+            <source>15: </source>
+            <translation>15: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="533" />
+            <source>16: </source>
+            <translation>16: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="538" />
+            <source>17: </source>
+            <translation>17: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="543" />
+            <source>18: </source>
+            <translation>18: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="548" />
+            <source>19: </source>
+            <translation>19: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="553" />
+            <source>20: </source>
+            <translation>20: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="558" />
+            <source>21: </source>
+            <translation>21: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="563" />
+            <source>22: </source>
+            <translation>22: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="568" />
+            <source>23: </source>
+            <translation>23: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="573" />
+            <source>24: </source>
+            <translation>24: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="578" />
+            <source>25: </source>
+            <translation>25: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="583" />
+            <source>26: </source>
+            <translation>26: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="588" />
+            <source>27: </source>
+            <translation>27: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="593" />
+            <source>28: </source>
+            <translation>28: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="598" />
+            <source>29: </source>
+            <translation>29: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="603" />
+            <source>30: </source>
+            <translation>30: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="608" />
+            <source>31: </source>
+            <translation>31: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="613" />
+            <source>32: </source>
+            <translation>32: </translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="669" />
+            <source>Frame Rate</source>
+            <translation>Fréquence d'images</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="691" />
+            <source>fps</source>
+            <translation>i/s</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="716" />
+            <location filename="../../src/editor/database_monsteranimations.ui" line="1244" />
+            <location filename="../../src/editor/database_monsteranimations.ui" line="1258" />
+            <source>...</source>
+            <translation>...</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="760" />
+            <source>Option</source>
+            <translation>Option</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="788" />
+            <source>Ping Pong</source>
+            <translation>Ping-pong</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="864" />
+            <source>Pose Name</source>
+            <translation>Nom de la pose</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="975" />
+            <location filename="../../src/editor/database_monsteranimations.ui" line="1366" />
+            <source>Pose Animation</source>
+            <translation>Animation de la pose</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="1053" />
+            <source>Set</source>
+            <translation>Définir</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="1128" />
+            <source>Queued Animation Preview</source>
+            <translation>Aperçu de l'animation en file d'attente</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="1174" />
+            <source>Queue</source>
+            <translation>File d'attente</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="1241" />
+            <source>Remove Selected Pose From Queue</source>
+            <translation>Retirer la pose sélectionnée de la file</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="1255" />
+            <source>Add Selected Pose To Queue</source>
+            <translation>Ajouter la pose sélectionnée à la file</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="1319" />
+            <source>Clear</source>
+            <translation>Effacer</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_monsteranimations.ui" line="1326" />
+            <source>Play</source>
+            <translation>Lecture</translation>
         </message>
     </context>
     <context>
@@ -2661,6 +3633,414 @@ Images ping-pong : 0 1 2 1 0 ...</translation>
             <location filename="../../src/editor/database_skills.ui" line="3274" />
             <source>Battle</source>
             <translation>Combat</translation>
+        </message>
+    </context>
+    <context>
+        <name>Database_Strings</name>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="26" />
+            <source>Strings Tab</source>
+            <translation>Onglet Chaînes</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="102" />
+            <source>Page 1</source>
+            <translation>Page 1</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="144" />
+            <source>Battle Messages</source>
+            <translation>Messages de combat</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="193" />
+            <source>Message at the Beggining of Each Battle</source>
+            <translation>Message au début de chaque combat</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="243" />
+            <source>Initiative Message</source>
+            <translation>Message d'initiative</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="323" />
+            <source>Miss Message</source>
+            <translation>Message d'échec</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="401" />
+            <source>Escape Failure Message</source>
+            <translation>Message d'échec de fuite</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="454" />
+            <source>Victory Message</source>
+            <translation>Message de victoire</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="498" />
+            <source>Defeat Message</source>
+            <translation>Message de défaite</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="542" />
+            <source>Experience Gain Message</source>
+            <translation>Message de gain d'expérience</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="586" />
+            <source>Money Aquisition Message</source>
+            <translation>Message d'acquisition d'argent</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="630" />
+            <source>Item Discovery Message</source>
+            <translation>Message de découverte d'objet</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="702" />
+            <source>Level-up Messages</source>
+            <translation>Messages de montage de niveau</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="745" />
+            <source>Level Up</source>
+            <translation>Montée de niveau</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="789" />
+            <source>Skill Learned</source>
+            <translation>Compétence apprise</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="832" />
+            <source>Page 2</source>
+            <translation>Page 2</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="868" />
+            <source>Default Shop Messages</source>
+            <translation>Messages de boutique par défaut</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="929" />
+            <source>Greeting</source>
+            <translation>Accueil</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="991" />
+            <source>After First Transaction</source>
+            <translation>Après la première transaction</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="1068" />
+            <source>Buy</source>
+            <translation>Acheter</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="1130" />
+            <source>Sell</source>
+            <translation>Vendre</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="1192" />
+            <source>Done</source>
+            <translation>Terminé</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="1257" />
+            <source>Choosing an Item to Buy</source>
+            <translation>Choisir un objet à acheter</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="1319" />
+            <source>Choosing How Many to Buy</source>
+            <translation>Choisir la quantité à acheter</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="1381" />
+            <source>Buy Transaction Completed</source>
+            <translation>Achat terminé</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="1443" />
+            <source>Choosing an Item to Sell</source>
+            <translation>Choisir un objet à vendre</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="1505" />
+            <source>Choosing How Many to Sell</source>
+            <translation>Choisir la quantité à vendre</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="1567" />
+            <source>Sell Transaction Completed</source>
+            <translation>Vente terminée</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="1648" />
+            <source>Default Inn Messages</source>
+            <translation>Messages d'auberge par défaut</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="1703" />
+            <source>Price Introduction</source>
+            <translation>Présentation des prix</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="1759" />
+            <source>Accept Inquiry</source>
+            <translation>Accepter la demande</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="1824" />
+            <source>Accept</source>
+            <translation>Accepter</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="1880" />
+            <source>Decline</source>
+            <translation>Refuser</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="1964" />
+            <source>Other Strings</source>
+            <translation>Autres chaînes</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="2019" />
+            <source>Items Possessed</source>
+            <translation>Objets possédés</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="2075" />
+            <source>Items Equipped</source>
+            <translation>Objets équipés</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="2131" />
+            <source>Currency</source>
+            <translation>Monnaie</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="2177" />
+            <source>Page 3</source>
+            <translation>Page 3</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="2228" />
+            <source>Statistics</source>
+            <translation>Statistiques</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="2316" />
+            <source>Level</source>
+            <translation>Niveau</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="2378" />
+            <source>HP</source>
+            <translation>PV</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="2440" />
+            <source>MP</source>
+            <translation>PM</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="2502" />
+            <source>MP Consumed</source>
+            <translation>PM consommés</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="2564" />
+            <source>Attack</source>
+            <translation>Attaque</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="2626" />
+            <source>Wisdom</source>
+            <translation>Sagesse</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="2688" />
+            <source>Experience</source>
+            <translation>Expérience</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="2762" />
+            <source>Level (Short Form)</source>
+            <translation>Niv. (abrégé)</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="2824" />
+            <source>HP (Short Form)</source>
+            <translation>PV (abrégé)</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="2886" />
+            <source>MP (Short Form)</source>
+            <translation>PM (abrégé)</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="2948" />
+            <source>Normal Status</source>
+            <translation>État normal</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="3010" />
+            <source>Defense</source>
+            <translation>Défense</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="3072" />
+            <source>Agility</source>
+            <translation>Agilité</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="3147" />
+            <source>Equipment</source>
+            <translation>Équipement</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="3220" />
+            <source>Weapon</source>
+            <translation>Arme</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="3282" />
+            <source>Armor</source>
+            <translation>Armure</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="3344" />
+            <source>Accessory</source>
+            <translation>Accessoire</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="3418" />
+            <source>Shield</source>
+            <translation>Bouclier</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="3480" />
+            <source>Helmet</source>
+            <translation>Casque</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="3586" />
+            <source>Commands</source>
+            <translation>Commandes</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="3656" />
+            <source>Fight</source>
+            <translation>Combat</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="3718" />
+            <source>Skill</source>
+            <translation>Compétence</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="3780" />
+            <source>Status</source>
+            <translation>État</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="3842" />
+            <source>New Game</source>
+            <translation>Nouvelle partie</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="3925" />
+            <source>Auto-Fight</source>
+            <translation>Combat auto</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="3987" />
+            <source>Equip</source>
+            <translation>Équiper</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="4049" />
+            <source>Row</source>
+            <translation>Rangée</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="4111" />
+            <source>Load Game</source>
+            <translation>Charger une partie</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="4194" />
+            <source>Escape</source>
+            <translation>Fuite</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="4252" />
+            <source>Save</source>
+            <translation>Sauvegarder</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="4310" />
+            <source>Order</source>
+            <translation>Ordre</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="4368" />
+            <source>End Game</source>
+            <translation>Terminer la partie</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="4447" />
+            <source>Item</source>
+            <translation>Objet</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="4505" />
+            <source>Quit</source>
+            <translation>Quitter</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="4563" />
+            <source>Wait ON</source>
+            <translation>Attente ACTIVÉE</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="4621" />
+            <source>Wait OFF</source>
+            <translation>Attente DÉSACTIVÉE</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="4704" />
+            <source>Save and Quit Screen Messages</source>
+            <translation>Messages de l'écran Sauvegarder et quitter</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="4765" />
+            <source>Choosing a Save Slot</source>
+            <translation>Choisir un emplacement de sauvegarde</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="4823" />
+            <source>Choosing Which Slot to Load</source>
+            <translation>Choisir l'emplacement à charger</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="4881" />
+            <source>Confirm Quit</source>
+            <translation>Confirmer la sortie</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="4954" />
+            <source>Yes</source>
+            <translation>Oui</translation>
+        </message>
+        <message>
+            <location filename="../../src/editor/database_strings.ui" line="5012" />
+            <source>No</source>
+            <translation>Non</translation>
         </message>
     </context>
     <context>

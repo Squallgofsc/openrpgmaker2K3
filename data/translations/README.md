@@ -4,8 +4,8 @@ Les sources Qt sont dans `openrpgmaker2k3_fr.ts` et le catalog compilé utilisé
 à l'exécution est `openrpgmaker2k3_fr.qm`. Le dossier est copié avec `data/`
 dans les jeux exportés.
 
-Premiers lots livrés : contexts `Engine`, `MainWindow` et un sous-ensemble de
-la Database, soit 743 messages. Les autres contexts restent à ajouter par lots.
+Premiers lots livrés : contexts `Engine`, `MainWindow` et les 18 contexts de
+la Database, soit 1013 messages. Les autres contexts restent à ajouter par lots.
 
 Pour extraire les chaînes des contexts déjà couverts, puis recompiler le catalog :
 
@@ -27,6 +27,10 @@ lupdate src/editor/mainwindow.ui src/editor/mainwindow.cpp \
   src/editor/database_items.ui src/editor/database_items.cpp \
   src/editor/database_conditions.ui src/editor/database_conditions.cpp \
   src/editor/database_system.ui src/editor/database_system.cpp \
+  src/editor/database_battleanimations.ui src/editor/database_battleanimations.cpp \
+  src/editor/database_globalanimations.ui src/editor/database_globalanimations.cpp \
+  src/editor/database_monsteranimations.ui src/editor/database_monsteranimations.cpp \
+  src/editor/database_strings.ui src/editor/database_strings.cpp \
   -ts data/translations/openrpgmaker2k3_fr.ts
 lrelease data/translations/openrpgmaker2k3_fr.ts \
   -qm data/translations/openrpgmaker2k3_fr.qm
@@ -36,8 +40,8 @@ The Qt sources are in `openrpgmaker2k3_fr.ts`; the compiled catalog loaded at
 runtime is `openrpgmaker2k3_fr.qm`. This directory is copied with `data/` into
 exported games.
 
-First batches delivered: `Engine`, `MainWindow` and a subset of the Database
-contexts, 743 messages total. Other contexts remain to be added in batches.
+First batches delivered: `Engine`, `MainWindow` and all 18 Database contexts,
+1013 messages total. Other contexts remain to be added in batches.
 
 To extract strings from the contexts already covered, then rebuild the catalog:
 
@@ -59,6 +63,10 @@ lupdate src/editor/mainwindow.ui src/editor/mainwindow.cpp \
   src/editor/database_items.ui src/editor/database_items.cpp \
   src/editor/database_conditions.ui src/editor/database_conditions.cpp \
   src/editor/database_system.ui src/editor/database_system.cpp \
+  src/editor/database_battleanimations.ui src/editor/database_battleanimations.cpp \
+  src/editor/database_globalanimations.ui src/editor/database_globalanimations.cpp \
+  src/editor/database_monsteranimations.ui src/editor/database_monsteranimations.cpp \
+  src/editor/database_strings.ui src/editor/database_strings.cpp \
   -ts data/translations/openrpgmaker2k3_fr.ts
 lrelease data/translations/openrpgmaker2k3_fr.ts \
   -qm data/translations/openrpgmaker2k3_fr.qm
