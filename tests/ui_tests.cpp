@@ -1,9 +1,12 @@
 #include <QApplication>
+#include <QAction>
 #include <QDir>
+#include <QMenu>
 #include <QMenuBar>
 #include <QTemporaryDir>
 #include "createproject.h"
 #include "database.h"
+#include "localization.h"
 #include "mainwindow.h"
 #include "openproject.h"
 #include "projectdata.h"
@@ -28,6 +31,7 @@ static bool smokeWidget(QWidget &widget)
 int main(int argc, char **argv)
 {
 	QApplication application(argc, argv);
+	Localization::install(application);
 	const QString root = qEnvironmentVariable("OPENRPGMAKER_TEST_ROOT");
 	if (root.isEmpty())
 		return 2;
@@ -43,8 +47,38 @@ int main(int argc, char **argv)
 	{
 		MainWindow window;
 		ProjectData::mainwindow = &window;
-		if (!smokeWidget(window) || window.menuBar()->actions().isEmpty()
-			|| window.aNewProject == nullptr || window.aDatabase == nullptr)
+		if (window.menuBar()->actions().isEmpty() || window.aNewProject == nullptr || window.aDatabase == nullptr)
+			return 1;
+		const bool french = Localization::language() == "fr";
+		const QString projectMenu = french ? QStringLiteral("&Projet") : QStringLiteral("&Project");
+		const QString newProjectAction = french ? QStringLiteral("&Nouveau projet") : QStringLiteral("&New Project");
+		const QString languageMenu = french ? QStringLiteral("&Langue") : QStringLiteral("&Language");
+		if (window.menu_File->title() != projectMenu || window.aNewProject->text() != newProjectAction)
+			return 1;
+		bool languageMenuFound = false;
+		for (QAction *action : window.menuBar()->actions())
+		{
+			if (action->menu() != nullptr && action->menu()->title() == languageMenu)
+				languageMenuFound = true;
+		}
+		if (!languageMenuFound)
+			return 1;
+		if (french)
+		{
+			window.show();
+			QApplication::processEvents();
+			if (!Localization::setLanguage(application, QStringLiteral("en")))
+				return 1;
+			QApplication::processEvents();
+			if (window.menu_File->title() != QStringLiteral("&Project"))
+				return 1;
+			if (!Localization::setLanguage(application, QStringLiteral("fr")))
+				return 1;
+			QApplication::processEvents();
+			if (window.menu_File->title() != QStringLiteral("&Projet"))
+				return 1;
+		}
+		if (!smokeWidget(window))
 			return 1;
 	}
 	ProjectData::mainwindow = nullptr;

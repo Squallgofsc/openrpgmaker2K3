@@ -252,9 +252,10 @@ venir :
   y compris Monster Groups, sont documentés. Reste à rédiger ou compléter :
   les tutoriels (la page « General Tutorials » n'est qu'un espace réservé).
   Les nouvelles pages sont rédigées en anglais et en français.
-- **Traduction française de l'interface** + sélecteur de langue : faisable
-  et bien cadré (l'interface est déjà structurée pour l'internationalisation
-  Qt), non encore réalisé.
+- **Traduction française de l'interface** + sélecteur de langue : l'infrastructure
+  Qt est en place et le premier lot est livré (moteur et fenêtre principale,
+  123 chaînes). Le menu **Language** permet de choisir FR/EN ; les autres
+  fenêtres, dialogues et littéraux codés en dur restent à traduire par lots.
 
 ---
 
@@ -493,9 +494,10 @@ updates are made:
   are documented. Still to be written or completed: the tutorials (the
   "General Tutorials" page is only a placeholder). New pages are written in
   English and French.
-- **French UI translation** + language selector: feasible and
-  well-scoped (the UI is already structured for Qt internationalization),
-  not yet implemented.
+- **French UI translation** + language selector: the Qt infrastructure and
+  first batch are delivered (engine and main window, 123 strings). The
+  **Language** menu selects FR/EN; other windows, dialogs and hard-coded
+  literals remain to be translated in batches.
 
 ---
 

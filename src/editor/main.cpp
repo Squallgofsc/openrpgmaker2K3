@@ -26,6 +26,7 @@
 #include "audiomanager.h"
 #include "clipboard.h"
 #include "helpmanual.h"
+#include "localization.h"
 #include "mainwindow.h"
 #include "projectdata.h"
 #include "xmlParser.h"
@@ -33,6 +34,7 @@
 int main(int argc, char *argv[])
 {
 	QApplication app(argc, argv);
+	Localization::install(app);
 	QPixmap pixmap = QPixmap(":/images/splashScreen.png");
 	QSplashScreen splashScreen(pixmap);
 	QDir homeDir = QDir::home();

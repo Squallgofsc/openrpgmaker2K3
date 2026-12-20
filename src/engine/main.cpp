@@ -3,11 +3,13 @@
 #include <QDir>
 #include <QMessageBox>
 #include <QTextStream>
+#include "localization.h"
 #include "engine.h"
 
 int main(int argc, char *argv[])
 {
 	QApplication application(argc, argv);
+	Localization::install(application);
 	const QStringList arguments = application.arguments();
 	const bool checkOnly = arguments.contains("--check");
 	QString projectPath = QDir::currentPath();
@@ -28,7 +30,7 @@ int main(int argc, char *argv[])
 		if (checkOnly)
 			QTextStream(stderr) << engine.errorString() << Qt::endl;
 		else
-			QMessageBox::critical(nullptr, "Open RPG Maker 2K3 Engine", engine.errorString());
+			QMessageBox::critical(nullptr, QCoreApplication::translate("Engine", "Open RPG Maker 2K3 Engine"), engine.errorString());
 		return 1;
 	}
 	if (checkOnly)

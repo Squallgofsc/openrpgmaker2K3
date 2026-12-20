@@ -29,15 +29,21 @@ fi
     -DCOMPILING_EDITOR -DFILE_FORMAT_VERSION=4 -DTODO_LEVEL=0 '-DVERSION="0.2.5"' \
     -I"$build_dir/src/editor" -I"$repo_root/src/editor" \
     -I"$repo_root/src/editor/projectdata" -I"$repo_root/src/editor/ui_files" \
+    -I"$repo_root/src/common" \
     "${cflags[@]}" -c "$repo_root/tests/ui_tests.cpp" -o "$work_dir/ui_tests.o"
 "$cxx" "${sanitizer_flags[@]}" -o "$work_dir/ui_tests" \
     "$work_dir/ui_tests.o" "${objects[@]}" "${libs[@]}"
 export OPENRPGMAKER_TEST_ROOT="$repo_root"
 export QT_QPA_PLATFORM=${QT_QPA_PLATFORM:-offscreen}
-if command -v timeout >/dev/null 2>&1; then
-    timeout 60 "$work_dir/ui_tests"
-else
-    "$work_dir/ui_tests"
-fi
+run_ui_tests() {
+    local language=$1
+    if command -v timeout >/dev/null 2>&1; then
+        OPENRPGMAKER_LANGUAGE="$language" timeout 60 "$work_dir/ui_tests"
+    else
+        OPENRPGMAKER_LANGUAGE="$language" "$work_dir/ui_tests"
+    fi
+}
+run_ui_tests en
+run_ui_tests fr
 
-echo "UI smoke tests passed."
+echo "UI smoke tests passed (English and French)."

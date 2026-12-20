@@ -28,6 +28,9 @@
 #include "projectdata.h"
 
 class Database;
+class QAction;
+class QEvent;
+class QMenu;
 
 class MainWindow : public QMainWindow, public Ui::MainWindow
 {
@@ -111,6 +114,8 @@ class MainWindow : public QMainWindow, public Ui::MainWindow
 		void on_twMapList_customContextMenuRequested(const QPoint &pos);
 		void on_editSelectTileset_currentIndexChanged(int index);
 	private:
+		void changeEvent(QEvent *event) override;
+		void updateLanguageActions();
 		void closeEvent(QCloseEvent *event);
 		void updateTilesetList();
 		void updateLayerList();
@@ -123,6 +128,9 @@ class MainWindow : public QMainWindow, public Ui::MainWindow
 		int currentTileset;
 		int contextMenuMapID;
 		int contextMenuAreaID;
+		QMenu *languageMenu;
+		QAction *languageEnglishAction;
+		QAction *languageFrenchAction;
 		bool enableAudio;
 		bool ignoreEvents;
 };

@@ -17,10 +17,14 @@
  ****************************************************************************/
 
 #include <QMessageBox>
+#include <QAction>
+#include <QApplication>
+#include <QMenu>
 #include <QProcess>
 #include <QFileInfo>
 #include <QFileDialog>
 #include <QCloseEvent>
+#include <QEvent>
 #include <QDir>
 #include <QGuiApplication>
 #include <QScreen>
@@ -37,6 +41,7 @@
 #include "database.h"
 #include "importer.h"
 #include "loading.h"
+#include "localization.h"
 #include "helpmanual.h"
 #include "gamedisk.h"
 #include "mainwindow.h"
@@ -55,6 +60,9 @@
 MainWindow::MainWindow() : QMainWindow()
 {
 	QHeaderView *header;
+	languageMenu = nullptr;
+	languageEnglishAction = nullptr;
+	languageFrenchAction = nullptr;
 	setupUi(this);
 	twMapList->header()->setSectionResizeMode(QHeaderView::Stretch);
 	twMapList->header()->setHidden(true);
@@ -81,8 +89,43 @@ MainWindow::MainWindow() : QMainWindow()
 	QObject::connect(tbRedo, SIGNAL(clicked()), gvMapEditor, SLOT(redo()));
 	QObject::connect(gvMapEditor, SIGNAL(undoEnabled(bool)), tbUndo, SLOT(setEnabled(bool)));
 	QObject::connect(gvMapEditor, SIGNAL(redoEnabled(bool)), tbRedo, SLOT(setEnabled(bool)));
+	languageMenu = menuBar()->addMenu(tr("&Language"));
+	languageEnglishAction = languageMenu->addAction(QStringLiteral("English"));
+	languageFrenchAction = languageMenu->addAction(QStringLiteral("Français"));
+	languageEnglishAction->setCheckable(true);
+	languageFrenchAction->setCheckable(true);
+	connect(languageEnglishAction, &QAction::triggered, this, [this]() {
+		Localization::setLanguage(*qApp, QStringLiteral("en"));
+		updateLanguageActions();
+	});
+	connect(languageFrenchAction, &QAction::triggered, this, [this]() {
+		Localization::setLanguage(*qApp, QStringLiteral("fr"));
+		updateLanguageActions();
+	});
+	updateLanguageActions();
 	ProjectData::helpManual = new HelpManual(ProjectData::datadir + "/helpManual");
 	aSaveChanges->setShortcut(QKeySequence(QKeySequence::Save));
+}
+
+void MainWindow::updateLanguageActions()
+{
+	if (languageEnglishAction == nullptr || languageFrenchAction == nullptr)
+		return;
+	const bool french = Localization::language() == "fr";
+	languageEnglishAction->setChecked(!french);
+	languageFrenchAction->setChecked(french);
+}
+
+void MainWindow::changeEvent(QEvent *event)
+{
+	if (event->type() == QEvent::LanguageChange)
+	{
+		retranslateUi(this);
+		if (languageMenu != nullptr)
+			languageMenu->setTitle(tr("&Language"));
+		updateLanguageActions();
+	}
+	QMainWindow::changeEvent(event);
 }
 
 void MainWindow::setupWindow(int argc, char *argv[])

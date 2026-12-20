@@ -1,4 +1,5 @@
 #include <QCoreApplication>
+#include <QCoreApplication>
 #include <QDir>
 #include <QFile>
 #include <QKeyEvent>
@@ -36,7 +37,7 @@ bool Engine::loadProject(const QString &path)
 		return false;
 	if (maps.isEmpty())
 	{
-		error = QString("No maps found in \"%1/maps\".").arg(projectPath);
+		error = QCoreApplication::translate("Engine", "No maps found in \"%1/maps\".").arg(projectPath);
 		return false;
 	}
 	currentMapIndex = 0;
@@ -63,7 +64,7 @@ bool Engine::loadSystem()
 		return true;
 	if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
 	{
-		error = QString("Failed to open \"%1\".").arg(file.fileName());
+		error = QCoreApplication::translate("Engine", "Failed to open \"%1\".").arg(file.fileName());
 		return false;
 	}
 	QXmlStreamReader reader(&file);
@@ -79,7 +80,7 @@ bool Engine::loadSystem()
 	}
 	if (reader.hasError())
 	{
-		error = QString("%1:%2: %3").arg(file.fileName()).arg(reader.lineNumber()).arg(reader.errorString());
+		error = QCoreApplication::translate("Engine", "%1:%2: %3").arg(file.fileName()).arg(reader.lineNumber()).arg(reader.errorString());
 		return false;
 	}
 	return true;
@@ -104,7 +105,7 @@ bool Engine::readTileset(const QString &fileName, Tileset &tileset)
 	QFile file(fileName);
 	if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
 	{
-		error = QString("Failed to open \"%1\".").arg(fileName);
+		error = QCoreApplication::translate("Engine", "Failed to open \"%1\".").arg(fileName);
 		return false;
 	}
 	QXmlStreamReader reader(&file);
@@ -120,7 +121,7 @@ bool Engine::readTileset(const QString &fileName, Tileset &tileset)
 	}
 	if (reader.hasError())
 	{
-		error = QString("%1:%2: %3").arg(fileName).arg(reader.lineNumber()).arg(reader.errorString());
+		error = QCoreApplication::translate("Engine", "%1:%2: %3").arg(fileName).arg(reader.lineNumber()).arg(reader.errorString());
 		return false;
 	}
 	return true;
@@ -146,7 +147,7 @@ bool Engine::readMap(const QString &fileName, MapData &map)
 	QFile file(fileName);
 	if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
 	{
-		error = QString("Failed to open \"%1\".").arg(fileName);
+		error = QCoreApplication::translate("Engine", "Failed to open \"%1\".").arg(fileName);
 		return false;
 	}
 	QXmlStreamReader reader(&file);
@@ -174,12 +175,12 @@ bool Engine::readMap(const QString &fileName, MapData &map)
 	}
 	if (reader.hasError())
 	{
-		error = QString("%1:%2: %3").arg(fileName).arg(reader.lineNumber()).arg(reader.errorString());
+		error = QCoreApplication::translate("Engine", "%1:%2: %3").arg(fileName).arg(reader.lineNumber()).arg(reader.errorString());
 		return false;
 	}
 	if (map.width <= 0 || map.height <= 0)
 	{
-		error = QString("Invalid map dimensions in \"%1\".").arg(fileName);
+		error = QCoreApplication::translate("Engine", "Invalid map dimensions in \"%1\".").arg(fileName);
 		return false;
 	}
 	return readEvents(fileName, map);
@@ -190,7 +191,7 @@ bool Engine::readEvents(const QString &fileName, MapData &map)
 	QFile file(fileName);
 	if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
 	{
-		error = QString("Failed to open \"%1\".").arg(fileName);
+		error = QCoreApplication::translate("Engine", "Failed to open \"%1\".").arg(fileName);
 		return false;
 	}
 	QXmlStreamReader reader(&file);
@@ -217,7 +218,7 @@ bool Engine::readEvents(const QString &fileName, MapData &map)
 	}
 	if (reader.hasError())
 	{
-		error = QString("%1:%2: %3").arg(fileName).arg(reader.lineNumber()).arg(reader.errorString());
+		error = QCoreApplication::translate("Engine", "%1:%2: %3").arg(fileName).arg(reader.lineNumber()).arg(reader.errorString());
 		return false;
 	}
 	return true;
@@ -294,7 +295,7 @@ bool Engine::decodeLayer(const QString &text, int width, int height, Layer &laye
 	encoded.remove(QRegularExpression("\\s"));
 	if (encoded.size() % 24 != 0)
 	{
-		error = QString("Invalid encoded layer data (length %1 is not a multiple of 24).").arg(encoded.size());
+		error = QCoreApplication::translate("Engine", "Invalid encoded layer data (length %1 is not a multiple of 24).").arg(encoded.size());
 		return false;
 	}
 	for (int offset = 0; offset < encoded.size(); offset += 24)
@@ -302,7 +303,7 @@ bool Engine::decodeLayer(const QString &text, int width, int height, Layer &laye
 		const QByteArray decoded = QByteArray::fromBase64(encoded.mid(offset, 24).toLatin1());
 		if (decoded.size() < 18)
 		{
-			error = QString("Invalid tile data at offset %1.").arg(offset);
+			error = QCoreApplication::translate("Engine", "Invalid tile data at offset %1.").arg(offset);
 			return false;
 		}
 		TileRef tile;
@@ -321,7 +322,7 @@ bool Engine::decodeLayer(const QString &text, int width, int height, Layer &laye
 	}
 	if (layer.tiles.size() != width * height)
 	{
-		error = QString("Layer \"%1\" contains %2 tiles; expected %3.").arg(layer.name).arg(layer.tiles.size()).arg(width * height);
+		error = QCoreApplication::translate("Engine", "Layer \"%1\" contains %2 tiles; expected %3.").arg(layer.name).arg(layer.tiles.size()).arg(width * height);
 		return false;
 	}
 	return true;
@@ -371,7 +372,7 @@ void Engine::updateWindowTitle()
 {
 	const MapData *map = currentMap();
 	if (map != nullptr)
-		setWindowTitle(QString("%1 — Open RPG Maker 2K3 Engine [arrows: move, Space/Enter: message/action, Tab: map, Esc: quit]").arg(map->name));
+		setWindowTitle(QCoreApplication::translate("Engine", "%1 — Open RPG Maker 2K3 Engine [arrows: move, Space/Enter: message/action, Tab: map, Esc: quit]").arg(map->name));
 }
 
 void Engine::runCommands(const QVector<EventCommand> &commands)

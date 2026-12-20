@@ -4,6 +4,9 @@ DEPENDPATH += .
 INCLUDEPATH += ./
 INCLUDEPATH += ./projectdata
 INCLUDEPATH += ./ui_files
+INCLUDEPATH += ../common
+HEADERS += ../common/localization.h
+SOURCES += ../common/localization.cpp
 DEFINES += VERSION=\\\"0.2.5\\\" TODO_LEVEL=0 COMPILING_EDITOR FILE_FORMAT_VERSION=4
 CONFIG += debug link_pkgconfig c++17
 QT += widgets printsupport

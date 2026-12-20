@@ -314,7 +314,7 @@ terminée.
 
 ## 9. Traduction française de l'interface + sélecteur de langue
 
-**Statut : prévu dans la feuille de route du fork, non encore implémenté.**
+**Statut : infrastructure et premier lot implémentés ; traduction complète en cours.**
 
 Question posée par Sébastien : l'interface n'existe qu'en anglais,
 est-il possible d'ajouter une traduction française complète avec un
@@ -328,16 +328,21 @@ mécanisme d'internationalisation standard de Qt. Le gros du travail
 mécanique (rendre chaque chaîne traduisible) est donc déjà fait, sans
 qu'aucune modification n'ait été nécessaire pour ce fork.
 
-**Reste à faire, sans risque architectural identifié :**
-1. Extraire les chaînes traduisibles (`lupdate`)
-2. Traduire vers le français (fichier `.ts`)
-3. Compiler en `.qm` (`lrelease`)
-4. Charger la traduction au démarrage via `QTranslator`, selon la langue
-   choisie
-5. Créer un menu/dialogue "Options" avec sélecteur de langue — n'existe
-   pas encore dans l'éditeur (à ne pas confondre avec l'onglet "System"
-   de la Database, qui concerne les données du jeu en cours de création,
-   pas les préférences de l'éditeur lui-même)
+**Premier lot livré :**
+1. Chargeur Qt partagé par l'éditeur et le moteur, avec catalogs dans
+   `data/translations`.
+2. Préférence FR/EN persistante (`QSettings`) et substitution
+   `OPENRPGMAKER_LANGUAGE=fr|en` pour les tests et les exports.
+3. Menu **Language** dans la barre de menus de la fenêtre principale, avec
+   rétranslation à chaud.
+4. Catalogues `.ts`/`.qm` couvrant le moteur et la fenêtre principale
+   (123 messages au total).
+
+**Reste à faire :**
+1. Traduire les autres fichiers `.ui`, les dialogues et les littéraux codés
+   en dur dans le code C++.
+2. Étendre les tests de non-régression à chaque nouveau lot.
+3. Valider la présentation française sur Windows et macOS.
 
 À la différence du point 8 (générations RPG Maker récentes), ce chantier
 est bien plus prévisible : pas de refonte de modèle de données, travail
@@ -751,7 +756,7 @@ To be resumed once the current phase (fixes + GitHub fork) is complete.
 
 ## 9. French UI translation + language selector
 
-**Status: planned in the fork roadmap, not yet implemented.**
+**Status: infrastructure and first batch implemented; complete translation is in progress.**
 
 Question asked by Sébastien: the interface only exists in English; can a
 complete French translation be added, with a language selector in an
@@ -764,16 +769,19 @@ nullptr)`, Qt's standard internationalization mechanism. The bulk of the
 mechanical work (making each string translatable) is therefore already
 done, with no change needed for this fork.
 
-**Remaining work, with no architectural risk identified:**
-1. Extract the translatable strings (`lupdate`)
-2. Translate to French (`.ts` file)
-3. Compile to `.qm` (`lrelease`)
-4. Load the translation at startup through `QTranslator`, according to the
-   chosen language
-5. Create an "Options" menu/dialog with a language selector, which does
-   not exist yet in the editor (not to be confused with the Database
-   "System" tab, which covers the game being created, not the editor's own
-   preferences)
+**First batch delivered:**
+1. Shared Qt loader for the editor and engine, with catalogs in
+   `data/translations`.
+2. Persistent FR/EN preference (`QSettings`) and
+   `OPENRPGMAKER_LANGUAGE=fr|en` override for tests and exports.
+3. **Language** menu in the main window menu bar, with live retranslation.
+4. `.ts`/`.qm` catalogs covering the engine and main window (123 messages
+   in total).
+
+**Remaining work:**
+1. Translate the other `.ui` files, dialogs and hard-coded C++ literals.
+2. Extend regression tests with each new batch.
+3. Validate the French layout on Windows and macOS.
 
 Unlike point 8 (newer RPG Maker generations), this task is far more
 predictable: no data model rewrite, mechanical and localized work.
