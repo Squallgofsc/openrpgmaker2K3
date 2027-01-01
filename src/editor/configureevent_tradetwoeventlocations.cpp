@@ -25,8 +25,8 @@ ConfigureEvent_TradeTwoEventLocations::ConfigureEvent_TradeTwoEventLocations(int
 {
 	ProjectData::DataReference<Map> *mapRef = new ProjectData::DataReference<Map>(mapID, __FILE__, __LINE__);
 	setupUi(this);
-	cboxEvent1->addItem("Hero");
-	cboxEvent2->addItem("Hero");
+	cboxEvent1->addItem(tr("Hero"));
+	cboxEvent2->addItem(tr("Hero"));
 	typeList.append(HERO);
 	idList.append(-1);
 	for (int i = 0; i < ProjectData::vehicleNames.size(); ++i)
@@ -37,8 +37,8 @@ ConfigureEvent_TradeTwoEventLocations::ConfigureEvent_TradeTwoEventLocations(int
 		typeList.append(VEHICLE);
 		idList.append(i);
 	}
-	cboxEvent1->addItem("This Event");
-	cboxEvent2->addItem("This Event");
+	cboxEvent1->addItem(tr("This Event"));
+	cboxEvent2->addItem(tr("This Event"));
 	typeList.append(THIS_EVENT);
 	idList.append(-1);
 	for (int i = 0; i < (*mapRef)->numEvents(); ++i)

@@ -80,7 +80,7 @@ void MapProperties::setupMapProperties(int mapID)
 	QPixmap pixmap;
 	int tempInt;
 	mapRef = new ProjectData::DataReference<Map>(mapID, __FILE__, __LINE__);
-	setWindowTitle(QString("Map Properties - %1 (ID %2)").arg((*mapRef)->getName()).arg(mapID, 4, 10, QChar('0')));
+	setWindowTitle(QString(tr("Map Properties - %1 (ID %2)")).arg((*mapRef)->getName()).arg(mapID, 4, 10, QChar('0')));
 	leName->setText((*mapRef)->getName());
 	sbWidth->setValue((*mapRef)->getWidth());
 	sbHeight->setValue((*mapRef)->getHeight());
@@ -122,7 +122,7 @@ void MapProperties::setupMapProperties(int mapID)
 	sbVScrollSpeed->setValue((*mapRef)->getBGVScrollSpeed());
 	cbAutoVScroll->setChecked((*mapRef)->getBGAutoVScroll());
 	tempInt = (*mapRef)->getBGMType();
-	leBGMName->setText("(OFF)");
+	leBGMName->setText(tr("(OFF)"));
 	if (tempInt == Map::BGM_PARENT)
 		rbBGM_Parent->setChecked(true);
 	else if (tempInt == Map::BGM_EVENT)

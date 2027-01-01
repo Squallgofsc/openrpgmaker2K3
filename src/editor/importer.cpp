@@ -55,7 +55,7 @@ Importer::Importer(QWidget *parent) : QDialog(parent)
 		lwPluginList->setCurrentRow(0);
 	else
 	{
-		QMessageBox::warning(0, "No Importer Plugins", "There are no importer plugins available.\nYou can add importer plugins by placing them in the \"data/importers\" folder.");
+		QMessageBox::warning(0, tr("No Importer Plugins"), tr("There are no importer plugins available.\nYou can add importer plugins by placing them in the \"data/importers\" folder."));
 		reject();
 	}
 }
@@ -86,6 +86,6 @@ void Importer::on_bRunPlugin_clicked()
 		ProjectData::loadFromStorage();
 	}
 	else
-		QMessageBox::critical(0, "Error", pluginLoader.errorString());
+		QMessageBox::critical(0, tr("Error"), pluginLoader.errorString());
 	pluginLoader.unload();
 }

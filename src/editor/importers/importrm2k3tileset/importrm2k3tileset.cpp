@@ -36,19 +36,19 @@ ImportRM2K3Tileset::~ImportRM2K3Tileset()
 
 void ImportRM2K3Tileset::runImporter()
 {
-	QString fileLocation = QFileDialog::getOpenFileName(0, "Choose an RPG Maker 2000/2003 Tileset", QString(), "PNG Files (*.png *.PNG)");
+	QString fileLocation = QFileDialog::getOpenFileName(0, tr("Choose an RPG Maker 2000/2003 Tileset"), QString(), tr("PNG Files (*.png *.PNG)"));
 	if (!fileLocation.isEmpty())
 		importRM2K3Tileset(fileLocation);
 }
 
 QString ImportRM2K3Tileset::getImporterName()
 {
-	return "RPG Maker 2000/2003 Tileset";
+	return tr("RPG Maker 2000/2003 Tileset");
 }
 
 QString ImportRM2K3Tileset::getImporterDescription()
 {
-	return "Import an RPG Maker 2000/2003 formatted tileset.";
+	return tr("Import an RPG Maker 2000/2003 formatted tileset.");
 }
 
 void ImportRM2K3Tileset::importRM2K3Tileset(QString fileLocation)
@@ -60,7 +60,7 @@ void ImportRM2K3Tileset::importRM2K3Tileset(QString fileLocation)
 	QImage animatedTileImage = QImage(64, 16, QImage::Format_ARGB32);
 	QImage autoTileImage = QImage(16, 80, QImage::Format_ARGB32);
 	QImage animatedAutoTileImage = QImage(48, 80, QImage::Format_ARGB32);
-	if (!validateImage(tilesetImage, fileLocation, "Tileset", 480, 256))
+	if (!validateImage(tilesetImage, fileLocation, tr("Tileset"), 480, 256))
 		return;
 	QDir(ProjectData::projectLocation + "/images/tiles").mkdir(QFileInfo(fileLocation).baseName());
 	tilesetLocation = ProjectData::projectLocation + "/images/tiles/" + QFileInfo(fileLocation).baseName();

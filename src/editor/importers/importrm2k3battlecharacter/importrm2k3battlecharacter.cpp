@@ -34,19 +34,19 @@ ImportRM2K3BattleCharacter::~ImportRM2K3BattleCharacter()
 
 void ImportRM2K3BattleCharacter::runImporter()
 {
-	QString fileLocation = QFileDialog::getOpenFileName(0, "Choose an RPG Maker 2000/2003 Battle Character", QString(), "PNG Files (*.png *.PNG)");
+	QString fileLocation = QFileDialog::getOpenFileName(0, tr("Choose an RPG Maker 2000/2003 Battle Character"), QString(), tr("PNG Files (*.png *.PNG)"));
 	if (!fileLocation.isEmpty())
 		importRM2K3BattleCharacter(fileLocation);
 }
 
 QString ImportRM2K3BattleCharacter::getImporterName()
 {
-	return "RPG Maker 2000/2003 Battle Character";
+	return tr("RPG Maker 2000/2003 Battle Character");
 }
 
 QString ImportRM2K3BattleCharacter::getImporterDescription()
 {
-	return "Import an RPG Maker 2000/2003 formatted battle character.";
+	return tr("Import an RPG Maker 2000/2003 formatted battle character.");
 }
 
 void ImportRM2K3BattleCharacter::importRM2K3BattleCharacter(QString fileLocation)
@@ -54,7 +54,7 @@ void ImportRM2K3BattleCharacter::importRM2K3BattleCharacter(QString fileLocation
 	QString characterLocation;
 	QImage spriteSheet = QImage(fileLocation);
 	QImage battleCharacter = QImage(144, 48, QImage::Format_ARGB32);
-	if (!validateImage(spriteSheet, fileLocation, "Battle Character", 144, 384))
+	if (!validateImage(spriteSheet, fileLocation, tr("Battle Character"), 144, 384))
 		return;
 	QDir(ProjectData::projectLocation + "/images/battlecharacters").mkdir(QFileInfo(fileLocation).baseName());
 	characterLocation = ProjectData::projectLocation + "/images/battlecharacters/" + QFileInfo(fileLocation).baseName();

@@ -72,7 +72,7 @@ ConfigureEvent_ScrollArea::ConfigureEvent_ScrollArea(int menu, int type, QWidget
 	if (cboxScrollArea->count() == 0)
 	{
 		frmScrollArea->setEnabled(false);
-		cboxScrollArea->addItem("No Selectable Areas or Item Lists To Select");
+		cboxScrollArea->addItem(tr("No Selectable Areas or Item Lists To Select"));
 		frmScrollTo->setEnabled(false);
 		buttonBox->button(QDialogButtonBox::Ok)->setEnabled(false);
 	}

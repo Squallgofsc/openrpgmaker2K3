@@ -67,7 +67,7 @@ ConfigureEvent_ChangeMenuImage::ConfigureEvent_ChangeMenuImage(int saveSlotID, i
 	}
 	if (cboxMenuImage->count() == 0)
 	{
-		cboxMenuImage->addItem("No Images To Configure");
+		cboxMenuImage->addItem(tr("No Images To Configure"));
 		frmSaveSlot->setEnabled(false);
 		wConfigureImage->setEnabled(false);
 		buttonBox->button(QDialogButtonBox::Ok)->setEnabled(false);

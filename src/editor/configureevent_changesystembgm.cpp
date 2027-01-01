@@ -32,7 +32,7 @@ ConfigureEvent_ChangeSystemBGM::ConfigureEvent_ChangeSystemBGM(QWidget *parent) 
 	setMaximumHeight(height());
 	ProjectData::getSystemBGMInfo(ProjectData::BGM_TITLESCREEN, &currentBGM);
 	if (currentBGM.location.isEmpty())
-		leBGM->setText("(OFF)");
+		leBGM->setText(tr("(OFF)"));
 	else
 		leBGM->setText(QFileInfo(currentBGM.location).fileName());
 }
@@ -46,7 +46,7 @@ void ConfigureEvent_ChangeSystemBGM::setBGMToChange(int bgm)
 	cboxSystemBGM->setCurrentIndex(bgm);
 	ProjectData::getSystemBGMInfo(bgm, &currentBGM);
 	if (currentBGM.location.isEmpty())
-		leBGM->setText("(OFF)");
+		leBGM->setText(tr("(OFF)"));
 	else
 		leBGM->setText(QFileInfo(currentBGM.location).fileName());
 }
@@ -65,7 +65,7 @@ void ConfigureEvent_ChangeSystemBGM::setBGM(const AudioManager::MusicInfo *bgm)
 	currentBGM.fadeInTime = bgm->fadeInTime;
 	currentBGM.retainPitch = bgm->retainPitch;
 	if (currentBGM.location.isEmpty())
-		leBGM->setText("(OFF)");
+		leBGM->setText(tr("(OFF)"));
 	else
 		leBGM->setText(QFileInfo(currentBGM.location).fileName());
 }

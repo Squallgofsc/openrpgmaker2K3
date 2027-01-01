@@ -61,7 +61,7 @@ void SoundEffectBrowser::setupBrowser()
 	Loading *loading = new Loading;
 	loading->show();
 	item = new QTreeWidgetItem;
-	item->setText(0, "(OFF)");
+	item->setText(0, tr("(OFF)"));
 	item->setText(1, "null");
 	item->setText(2, "");
 	item->setIcon(0, QIcon(":/icons/soundeffect.png"));
@@ -70,7 +70,7 @@ void SoundEffectBrowser::setupBrowser()
 	twSoundEffects->setCurrentItem(item);
 	item->setSelected(true);
 	item = new QTreeWidgetItem;
-	item->setText(0, "Global Data");
+	item->setText(0, tr("Global Data"));
 	item->setText(1, "dir");
 	item->setText(2, ProjectData::datadir + "/sounds");
 	item->setIcon(0, QIcon(":/icons/folder.png"));
@@ -80,7 +80,7 @@ void SoundEffectBrowser::setupBrowser()
 	setupDirectoryTree(item);
 	QCoreApplication::processEvents();
 	item = new QTreeWidgetItem;
-	item->setText(0, "Project Data");
+	item->setText(0, tr("Project Data"));
 	item->setText(1, "dir");
 	item->setText(2, ProjectData::projectLocation + "/sounds");
 	item->setIcon(0, QIcon(":/icons/folder.png"));

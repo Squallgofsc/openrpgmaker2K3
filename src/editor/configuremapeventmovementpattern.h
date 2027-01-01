@@ -88,7 +88,7 @@ class ConfigureMapEventMovementPattern : public QDialog, public Ui::ConfigureMap
 		QString getPatternViewableText(MapEvent::MovementPattern *pattern);
 		void addNewPattern(int type);
 		QList<MapEvent::MovementPattern*> patterns;
-		static QStringList patternNames;
+		static QStringList patternNames();
 };
 
 #endif // CONFIGUREMAPEVENTMOVEMENTPATTERN_H

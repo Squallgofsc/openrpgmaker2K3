@@ -57,7 +57,7 @@ ConfigureEvent_ChangeSelectedArea::ConfigureEvent_ChangeSelectedArea(int menuID,
 	}
 	if (cboxMenuObject->count() == 0)
 	{
-		cboxMenuObject->addItem("No Selectable Areas or Item Lists To Select");
+		cboxMenuObject->addItem(tr("No Selectable Areas or Item Lists To Select"));
 		buttonBox->button(QDialogButtonBox::Ok)->setEnabled(false);
 	}
 	resize(width(), sizeHint().height());

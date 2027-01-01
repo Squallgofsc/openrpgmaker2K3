@@ -26,7 +26,7 @@ ConfigureEvent_ShowBattleAnimation_Map::ConfigureEvent_ShowBattleAnimation_Map(i
 {
 	ProjectData::DataReference<Map> *mapRef = new ProjectData::DataReference<Map>(mapID, __FILE__, __LINE__);
 	setupUi(this);
-	cboxTarget->addItem("Hero");
+	cboxTarget->addItem(tr("Hero"));
 	typeList.append(HERO);
 	idList.append(-1);
 	for (int i = 0; i < ProjectData::vehicleNames.size(); ++i)
@@ -36,7 +36,7 @@ ConfigureEvent_ShowBattleAnimation_Map::ConfigureEvent_ShowBattleAnimation_Map(i
 		typeList.append(VEHICLE);
 		idList.append(i);
 	}
-	cboxTarget->addItem("This Event");
+	cboxTarget->addItem(tr("This Event"));
 	typeList.append(THIS_EVENT);
 	idList.append(-1);
 	for (int i = 0; i < (*mapRef)->numEvents(); ++i)

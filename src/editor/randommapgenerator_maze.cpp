@@ -33,7 +33,7 @@
 RandomMapGenerator_Maze::RandomMapGenerator_Maze(QWidget *parent) : QDialog(parent)
 {
 	setupUi(this);
-	leName->setText("Untitled");
+	leName->setText(tr("Untitled"));
 	configured = false;
 	mapData = NULL;
 	bWidthSpinButton->setSpinBox(sbWidth);
@@ -141,7 +141,7 @@ void RandomMapGenerator_Maze::generateMaze(unsigned long seed)
 {
 	Loading *generatingIndicator;
 	int pathType, startX, startY;
-	generatingIndicator = new Loading("Generating Maze");
+	generatingIndicator = new Loading(tr("Generating Maze"));
 	generatingIndicator->show();
 	numberGenerator.seedGenerator(seed);
 	srand(seed);

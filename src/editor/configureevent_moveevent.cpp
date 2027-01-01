@@ -30,56 +30,59 @@
 #include "soundeffectbrowser.h"
 #include "variableselector.h"
 
-QStringList ConfigureEvent_MoveEvent::patternNames = QStringList() \
-	<< "Move Up-Left" \
-	<< "Move Up" \
-	<< "Move Up-Right" \
-	<< "Move Right" \
-	<< "Move Down-Right" \
-	<< "Move Down" \
-	<< "Move Down-Left" \
-	<< "Move Left" \
-	<< "Move Randomly" \
-	<< "Increase Movement Speed" \
-	<< "Decrease Movement Speed" \
-	<< "Move Forward" \
-	<< "Move Backward" \
-	<< "Move Toward Hero" \
-	<< "Move Away From Hero" \
-	<< "Face Up" \
-	<< "Face Down" \
-	<< "Face Left" \
-	<< "Face Right" \
-	<< "Turn Left" \
-	<< "Turn Right" \
-	<< "U-Turn" \
-	<< "Face Random Direction" \
-	<< "Face Left Right Randomly" \
-	<< "Face Hero" \
-	<< "Face Away From Hero" \
-	<< "Increase Movement Frequency" \
-	<< "Decrease Movement Frequency" \
-	<< "Begin Jump" \
-	<< "End Jump" \
-	<< "Lock Facing" \
-	<< "Unlock Facing" \
-	<< "Wait" \
-	<< "Phasing Mode OFF" \
-	<< "Phasing Mode ON" \
-	<< "Stop Animation" \
-	<< "Resume Animation" \
-	<< "Change Graphic" \
-	<< "Increase Transparency" \
-	<< "Decrease Transparency" \
-	<< "Switch ON" \
-	<< "Switch OFF" \
-	<< "Play Sound Effect";
+QStringList ConfigureEvent_MoveEvent::patternNames()
+{
+	return QStringList() \
+		<< tr("Move Up-Left") \
+		<< tr("Move Up") \
+		<< tr("Move Up-Right") \
+		<< tr("Move Right") \
+		<< tr("Move Down-Right") \
+		<< tr("Move Down") \
+		<< tr("Move Down-Left") \
+		<< tr("Move Left") \
+		<< tr("Move Randomly") \
+		<< tr("Increase Movement Speed") \
+		<< tr("Decrease Movement Speed") \
+		<< tr("Move Forward") \
+		<< tr("Move Backward") \
+		<< tr("Move Toward Hero") \
+		<< tr("Move Away From Hero") \
+		<< tr("Face Up") \
+		<< tr("Face Down") \
+		<< tr("Face Left") \
+		<< tr("Face Right") \
+		<< tr("Turn Left") \
+		<< tr("Turn Right") \
+		<< tr("U-Turn") \
+		<< tr("Face Random Direction") \
+		<< tr("Face Left Right Randomly") \
+		<< tr("Face Hero") \
+		<< tr("Face Away From Hero") \
+		<< tr("Increase Movement Frequency") \
+		<< tr("Decrease Movement Frequency") \
+		<< tr("Begin Jump") \
+		<< tr("End Jump") \
+		<< tr("Lock Facing") \
+		<< tr("Unlock Facing") \
+		<< tr("Wait") \
+		<< tr("Phasing Mode OFF") \
+		<< tr("Phasing Mode ON") \
+		<< tr("Stop Animation") \
+		<< tr("Resume Animation") \
+		<< tr("Change Graphic") \
+		<< tr("Increase Transparency") \
+		<< tr("Decrease Transparency") \
+		<< tr("Switch ON") \
+		<< tr("Switch OFF") \
+		<< tr("Play Sound Effect");
+}
 
 ConfigureEvent_MoveEvent::ConfigureEvent_MoveEvent(int mapID, QWidget *parent) : QDialog(parent)
 {
 	ProjectData::DataReference<Map> *mapRef = new ProjectData::DataReference<Map>(mapID, __FILE__, __LINE__);
 	setupUi(this);
-	cboxEvents->addItem("Hero");
+	cboxEvents->addItem(tr("Hero"));
 	typeList.append(HERO);
 	idList.append(-1);
 	for (int i = 0; i < ProjectData::vehicleNames.size(); ++i)
@@ -89,7 +92,7 @@ ConfigureEvent_MoveEvent::ConfigureEvent_MoveEvent(int mapID, QWidget *parent) :
 		typeList.append(VEHICLE);
 		idList.append(i);
 	}
-	cboxEvents->addItem("This Event");
+	cboxEvents->addItem(tr("This Event"));
 	typeList.append(THIS_EVENT);
 	idList.append(-1);
 	for (int i = 0; i < (*mapRef)->numEvents(); ++i)
@@ -489,9 +492,9 @@ void ConfigureEvent_MoveEvent::on_lwPattern_itemSelectionChanged()
 
 QString ConfigureEvent_MoveEvent::getPatternViewableText(MapEvent::MovementPattern *pattern)
 {
-	QString viewableText = patternNames[pattern->type];
+	QString viewableText = patternNames()[pattern->type];
 	if (pattern->type == MapEvent::PATTERN_WAIT)
-		viewableText += QString(": %1 decisecond(s)").arg(pattern->intValue);
+		viewableText += QString(tr(": %1 decisecond(s)")).arg(pattern->intValue);
 	else if (pattern->type == MapEvent::PATTERN_CHANGEGRAPHIC)
 	{
 		if (pattern->stringValue.startsWith("sprite:"))

@@ -67,7 +67,7 @@ ConfigureEvent_ChangeMenuItemList::ConfigureEvent_ChangeMenuItemList(int tableTy
 	}
 	if (cboxMenuItemList->count() == 0)
 	{
-		cboxMenuItemList->addItem("No Item Lists To Configure");
+		cboxMenuItemList->addItem(tr("No Item Lists To Configure"));
 		wConfigureItemList->setEnabled(false);
 		buttonBox->button(QDialogButtonBox::Ok)->setEnabled(false);
 	}
@@ -367,19 +367,19 @@ void ConfigureEvent_ChangeMenuItemList::on_other_bBrowseVariables_clicked()
 void ConfigureEvent_ChangeMenuItemList::setupSkillTypeList()
 {
 	QListWidgetItem *item;
-	item = new QListWidgetItem("Normal");
+	item = new QListWidgetItem(tr("Normal"));
 	item->setFlags(Qt::ItemIsEnabled|Qt::ItemIsUserCheckable);
 	item->setCheckState(Qt::Checked);
 	lwSkillTypes->addItem(item);
-	item = new QListWidgetItem("Teleport");
+	item = new QListWidgetItem(tr("Teleport"));
 	item->setFlags(Qt::ItemIsEnabled|Qt::ItemIsUserCheckable);
 	item->setCheckState(Qt::Checked);
 	lwSkillTypes->addItem(item);
-	item = new QListWidgetItem("Escape");
+	item = new QListWidgetItem(tr("Escape"));
 	item->setFlags(Qt::ItemIsEnabled|Qt::ItemIsUserCheckable);
 	item->setCheckState(Qt::Checked);
 	lwSkillTypes->addItem(item);
-	item = new QListWidgetItem("Switch");
+	item = new QListWidgetItem(tr("Switch"));
 	item->setFlags(Qt::ItemIsEnabled|Qt::ItemIsUserCheckable);
 	item->setCheckState(Qt::Checked);
 	lwSkillTypes->addItem(item);

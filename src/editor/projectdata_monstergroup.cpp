@@ -16,6 +16,7 @@
  *  Copyright (C) 2010, Justin Davis <tuxdavis@gmail.com>                   *
  ****************************************************************************/
 
+#include <QCoreApplication>
 #include <QString>
 #include <QStringList>
 #include <QMessageBox>
@@ -284,7 +285,7 @@ bool MonsterGroup::tryLoad(XMLNode MonsterGroupNode)
 	for (int i = 0; i < temp_string.size(); ++i)
 	{
 		if (temp_string[i] != QChar('0') && temp_string[i] != QChar('1'))
-			QMessageBox::warning(0, "Warning: Invalid Data", QString("Habitat %1 either a 0 or a 1.\nDefaulting to 1.").arg(i));
+			QMessageBox::warning(0, QCoreApplication::translate("projectdata_monstergroup", "Warning: Invalid Data"), QString(QCoreApplication::translate("projectdata_monstergroup", "Habitat %1 either a 0 or a 1.\nDefaulting to 1.")).arg(i));
 	}
 	if (!XMLTools::nodeExists(MonsterGroupNode, "battleEvent"))
 		return false;

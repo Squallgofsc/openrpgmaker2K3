@@ -33,25 +33,25 @@ ImportRM2K3Background::~ImportRM2K3Background()
 
 void ImportRM2K3Background::runImporter()
 {
-	QString fileLocation = QFileDialog::getOpenFileName(0, "Choose an RPG Maker 2000/2003 Background", QString(), "PNG Files (*.png *.PNG)");
+	QString fileLocation = QFileDialog::getOpenFileName(0, tr("Choose an RPG Maker 2000/2003 Background"), QString(), tr("PNG Files (*.png *.PNG)"));
 	if (!fileLocation.isEmpty())
 		importRM2K3Background(fileLocation);
 }
 
 QString ImportRM2K3Background::getImporterName()
 {
-	return "RPG Maker 2000/2003 Background";
+	return tr("RPG Maker 2000/2003 Background");
 }
 
 QString ImportRM2K3Background::getImporterDescription()
 {
-	return "Import an RPG Maker 2000/2003 formatted background.";
+	return tr("Import an RPG Maker 2000/2003 formatted background.");
 }
 
 void ImportRM2K3Background::importRM2K3Background(QString fileLocation)
 {
 	QImage background = QImage(fileLocation);
-	if (!validateImage(background, fileLocation, "Background"))
+	if (!validateImage(background, fileLocation, tr("Background")))
 		return;
 	QString backgroundLocation = ProjectData::projectLocation + "/images/backgrounds/" + QFileInfo(fileLocation).baseName() + ".png";
 	background.scaled(background.width() * 2, background.height() * 2).save(backgroundLocation);

@@ -205,7 +205,7 @@ void Database_CharacterSprites::on_bArraySize_clicked()
 		int newSize = arraysize->getValue();
 		if (newSize < numCharacterSprites)
 		{
-			int confirmdelete = QMessageBox::warning(0, "Delete Data?", QString("If you decrease the array size then\nany unsaved changes will be perminately lost.\nIs it ok to delete data?"), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
+			int confirmdelete = QMessageBox::warning(0, tr("Delete Data?"), QString(tr("If you decrease the array size then\nany unsaved changes will be perminately lost.\nIs it ok to delete data?")), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
 			if (confirmdelete == QMessageBox::Yes)
 			{
 				if (spriteRef != NULL)
@@ -341,13 +341,13 @@ void Database_CharacterSprites::on_mapSprite_lwPoseList_itemSelectionChanged()
 		mapSprite_lePoseName->setVisible(false);
 		mapSprite_lblPoseName->setVisible(true);
 		if (poseID == CharacterSprite::MAPPOSE_IDLE)
-			mapSprite_lblPoseName->setText("Idle");
+			mapSprite_lblPoseName->setText(tr("Idle"));
 		else if (poseID == CharacterSprite::MAPPOSE_WALKING)
-			mapSprite_lblPoseName->setText("Walking");
+			mapSprite_lblPoseName->setText(tr("Walking"));
 		else if (poseID == CharacterSprite::MAPPOSE_JUMPING)
-			mapSprite_lblPoseName->setText("Jumping");
+			mapSprite_lblPoseName->setText(tr("Jumping"));
 		else if (poseID == CharacterSprite::MAPPOSE_GRAPPLING)
-			mapSprite_lblPoseName->setText("Grappling");
+			mapSprite_lblPoseName->setText(tr("Grappling"));
 		else
 			mapSprite_lblPoseName->setText("");
 	}
@@ -585,31 +585,31 @@ void Database_CharacterSprites::on_battleSprite_lwPoseList_itemSelectionChanged(
 		battleSprite_lePoseName->setVisible(false);
 		battleSprite_lblPoseName->setVisible(true);
 		if (poseID == CharacterSprite::BATTLEPOSE_IDLESTANCE)
-			battleSprite_lblPoseName->setText("Idle Stance");
+			battleSprite_lblPoseName->setText(tr("Idle Stance"));
 		else if (poseID == CharacterSprite::BATTLEPOSE_ATTACK)
-			battleSprite_lblPoseName->setText("Attack");
+			battleSprite_lblPoseName->setText(tr("Attack"));
 		else if (poseID == CharacterSprite::BATTLEPOSE_SKILLUSED)
-			battleSprite_lblPoseName->setText("Skill Used");
+			battleSprite_lblPoseName->setText(tr("Skill Used"));
 		else if (poseID == CharacterSprite::BATTLEPOSE_DIEING)
-			battleSprite_lblPoseName->setText("Dieing");
+			battleSprite_lblPoseName->setText(tr("Dieing"));
 		else if (poseID == CharacterSprite::BATTLEPOSE_DEAD)
-			battleSprite_lblPoseName->setText("Dead");
+			battleSprite_lblPoseName->setText(tr("Dead"));
 		else if (poseID == CharacterSprite::BATTLEPOSE_DAMAGED)
-			battleSprite_lblPoseName->setText("Damaged");
+			battleSprite_lblPoseName->setText(tr("Damaged"));
 		else if (poseID == CharacterSprite::BATTLEPOSE_BADSTATUS)
-			battleSprite_lblPoseName->setText("Bad Status");
+			battleSprite_lblPoseName->setText(tr("Bad Status"));
 		else if (poseID == CharacterSprite::BATTLEPOSE_DEFENDING)
-			battleSprite_lblPoseName->setText("Defending");
+			battleSprite_lblPoseName->setText(tr("Defending"));
 		else if (poseID == CharacterSprite::BATTLEPOSE_RUNNINGLEFT)
-			battleSprite_lblPoseName->setText("Running Left");
+			battleSprite_lblPoseName->setText(tr("Running Left"));
 		else if (poseID == CharacterSprite::BATTLEPOSE_RUNNINGRIGHT)
-			battleSprite_lblPoseName->setText("Running Right");
+			battleSprite_lblPoseName->setText(tr("Running Right"));
 		else if (poseID == CharacterSprite::BATTLEPOSE_ITEMUSED)
-			battleSprite_lblPoseName->setText("Item Used");
+			battleSprite_lblPoseName->setText(tr("Item Used"));
 		else if (poseID == CharacterSprite::BATTLEPOSE_WOUNDED)
-			battleSprite_lblPoseName->setText("Wounded");
+			battleSprite_lblPoseName->setText(tr("Wounded"));
 		else if (poseID == CharacterSprite::BATTLEPOSE_VICTORY)
-			battleSprite_lblPoseName->setText("Victory");
+			battleSprite_lblPoseName->setText(tr("Victory"));
 		else
 			battleSprite_lblPoseName->setText("");
 	}

@@ -1,25 +1,24 @@
 # Traductions / Translations
 
-Les sources Qt sont dans `openrpgmaker2k3_fr.ts` et le catalog compilé utilisé
-à l'exécution est `openrpgmaker2k3_fr.qm`. Le dossier est copié avec `data/`
-dans les jeux exportés.
+Les sources Qt sont dans `openrpgmaker2k3_fr.ts` et le catalogue compilé
+utilisé à l’exécution est `openrpgmaker2k3_fr.qm`. Le dossier est copié avec
+`data/` dans les jeux exportés.
 
-Premiers lots livrés : contexts `Engine`, `MainWindow`, les 18 contexts de la
-Database, `CreateProject`, `OpenProject`, `Loading`, `GameDisk` et `About`, soit 1062 messages. Les autres
-contexts restent à ajouter par lots.
+Le catalogue FR/EN couvre l’éditeur, le moteur, les fenêtres et dialogues,
+les descriptions d’événements et les imports. Il contient **4 923 messages
+terminés, 0 inachevé, dans 200 contextes**. Les identifiants techniques, les
+chemins de ressources, les placeholders Qt et le HTML sont préservés.
 
-Pour extraire les chaînes des contexts déjà couverts, puis recompiler le catalog :
+Validation du catalogue et de l’extraction Qt :
 
 ```sh
-lupdate src/editor/mainwindow.ui src/editor/mainwindow.cpp \
-  src/engine/engine.cpp src/engine/main.cpp \
-  src/editor/database*.ui src/editor/database*.cpp \
-  src/editor/createproject.ui src/editor/createproject.cpp \
-  src/editor/openproject.ui src/editor/openproject.cpp \
-  src/editor/loading.ui src/editor/loading.cpp \
-  src/editor/gamedisk.cpp \
-  src/editor/about.ui \
-  -ts data/translations/openrpgmaker2k3_fr.ts
+python3 tests/check_translations.py
+```
+
+Après modification du fichier `.ts`, recompiler le catalogue avec les outils
+Qt6 (adapter le chemin si nécessaire) :
+
+```sh
 lrelease data/translations/openrpgmaker2k3_fr.ts \
   -qm data/translations/openrpgmaker2k3_fr.qm
 ```
@@ -28,22 +27,21 @@ The Qt sources are in `openrpgmaker2k3_fr.ts`; the compiled catalog loaded at
 runtime is `openrpgmaker2k3_fr.qm`. This directory is copied with `data/` into
 exported games.
 
-First batches delivered: `Engine`, `MainWindow`, all 18 Database contexts,
-`CreateProject`, `OpenProject`, `Loading`, `GameDisk` and `About`, 1062 messages total. Other contexts remain
-to be added in batches.
+The FR/EN catalog covers the editor, engine, windows and dialogs, event
+descriptions and importers. It contains **4,923 finished messages, 0
+unfinished, in 200 contexts**. Technical identifiers, resource paths, Qt
+placeholders and HTML are preserved.
 
-To extract strings from the contexts already covered, then rebuild the catalog:
+Validate the catalog and Qt extraction:
 
 ```sh
-lupdate src/editor/mainwindow.ui src/editor/mainwindow.cpp \
-  src/engine/engine.cpp src/engine/main.cpp \
-  src/editor/database*.ui src/editor/database*.cpp \
-  src/editor/createproject.ui src/editor/createproject.cpp \
-  src/editor/openproject.ui src/editor/openproject.cpp \
-  src/editor/loading.ui src/editor/loading.cpp \
-  src/editor/gamedisk.cpp \
-  src/editor/about.ui \
-  -ts data/translations/openrpgmaker2k3_fr.ts
+python3 tests/check_translations.py
+```
+
+After editing the `.ts` file, recompile the catalog with the Qt6 tools
+(adjust the path if necessary):
+
+```sh
 lrelease data/translations/openrpgmaker2k3_fr.ts \
   -qm data/translations/openrpgmaker2k3_fr.qm
 ```

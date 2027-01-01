@@ -31,7 +31,7 @@ TileBrowser::TileBrowser(int numtiles, QDialog *parent) : QDialog(parent)
 {
 	setupUi(this);
 	QTreeWidgetItem *item;
-	Loading *loading = new Loading("Locating tiles");
+	Loading *loading = new Loading(tr("Locating tiles"));
 	loading->show();
 	item = tileList->topLevelItem(0);
 	item->setFlags(Qt::ItemIsEnabled);
@@ -191,11 +191,11 @@ void TileBrowser::setupDirectoryTree(QTreeWidgetItem *directoryItem)
 			directoryItem->addChild(newFileItem);
 			tempString = "";
 			if (width > 32)
-				tempString += "Animated ";
+				tempString += tr("Animated ");
 			if (height == 160)
-				tempString += "Auto Tile";
+				tempString += tr("Auto Tile");
 			else if (height == 32)
-				tempString += "Single Tile";
+				tempString += tr("Single Tile");
 			else
 				tempString = "DELETE";
 			newFileItem->setText(2, tempString);

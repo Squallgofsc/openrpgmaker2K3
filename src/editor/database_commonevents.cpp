@@ -89,7 +89,7 @@ void Database_CommonEvents::on_bArraySize_clicked()
 		int newSize = arraysize->getValue();
 		if (newSize < numEvents)
 		{
-			int confirmdelete = QMessageBox::warning(0, "Delete Data?", QString("If you decrease the array size then\nany unsaved changes will be perminately lost.\nIs it ok to delete data?"), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
+			int confirmdelete = QMessageBox::warning(0, tr("Delete Data?"), QString(tr("If you decrease the array size then\nany unsaved changes will be perminately lost.\nIs it ok to delete data?")), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
 			if (confirmdelete == QMessageBox::Yes)
 			{
 				if (commonEventRef != NULL && newSize <= commonEventRef->getDataID())
@@ -178,9 +178,9 @@ void Database_CommonEvents::selectCommonEvent(int row)
 	if (!ProjectData::mapExists(referenceMapID))
 		referenceMapID = -1;
 	if (referenceMapID >= 0)
-		lblReferenceMap->setText(QString("Reference map: %1 (event IDs are resolved at runtime on the active map)").arg(ProjectData::getMapName(referenceMapID)));
+		lblReferenceMap->setText(QString(tr("Reference map: %1 (event IDs are resolved at runtime on the active map)")).arg(ProjectData::getMapName(referenceMapID)));
 	else
-		lblReferenceMap->setText("No valid map selected: map-dependent commands are disabled.");
+		lblReferenceMap->setText(tr("No valid map selected: map-dependent commands are disabled."));
 	lwEventCommands->setupView(referenceMapID, 0, (*commonEventRef)->getEvent());
 	twCommonEventList->setCurrentCell(row, 0);
 }

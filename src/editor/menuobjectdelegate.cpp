@@ -159,9 +159,9 @@ QWidget *MenuObjectDelegate::createEditor(QWidget *parent, const QStyleOptionVie
 		else if (row == 8 && column == 1) // Alignment
 		{
 			QComboBox *comboBox = new QComboBox(parent);
-			comboBox->addItem("Left");
-			comboBox->addItem("Center");
-			comboBox->addItem("Right");
+			comboBox->addItem(tr("Left"));
+			comboBox->addItem(tr("Center"));
+			comboBox->addItem(tr("Right"));
 			return comboBox;
 		}
 	}
@@ -196,8 +196,8 @@ QWidget *MenuObjectDelegate::createEditor(QWidget *parent, const QStyleOptionVie
 		else if (row == 4 && column == 1) // Scaled
 		{
 			QComboBox *comboBox = new QComboBox(parent);
-			comboBox->addItem("True");
-			comboBox->addItem("False");
+			comboBox->addItem(tr("True"));
+			comboBox->addItem(tr("False"));
 			return comboBox;
 		}
 		else if (row == 5 && column == 1) // Scaled to Width
@@ -375,16 +375,16 @@ QWidget *MenuObjectDelegate::createEditor(QWidget *parent, const QStyleOptionVie
 		else if (column == 1 && row == 9) // Text Alignment
 		{
 			QComboBox *comboBox = new QComboBox(parent);
-			comboBox->addItem("Left");
-			comboBox->addItem("Center");
-			comboBox->addItem("Right");
+			comboBox->addItem(tr("Left"));
+			comboBox->addItem(tr("Center"));
+			comboBox->addItem(tr("Right"));
 			return comboBox;
 		}
 		else if (column == 1 && row == 17) // Sorting Enabled
 		{
 			QComboBox *comboBox = new QComboBox(parent);
-			comboBox->addItem("True");
-			comboBox->addItem("False");
+			comboBox->addItem(tr("True"));
+			comboBox->addItem(tr("False"));
 			return comboBox;
 		}
 	}

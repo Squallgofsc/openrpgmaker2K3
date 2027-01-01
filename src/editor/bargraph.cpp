@@ -158,13 +158,13 @@ void BarGraph::changeValue(int valueID, int newValue)
 	{
 		values[valueID] = -1;
 		if (valueID == displayValueID)
-			valueDisplayItem->setPlainText("Now: OVERFLOW");
+			valueDisplayItem->setPlainText(tr("Now: OVERFLOW"));
 	}
 	else
 	{
 		values[valueID] = newValue;
 		if (valueID == displayValueID)
-			valueDisplayItem->setPlainText(QString("Now: %1").arg(values[displayValueID]));
+			valueDisplayItem->setPlainText(QString(tr("Now: %1")).arg(values[displayValueID]));
 	}
 }
 
@@ -185,9 +185,9 @@ void BarGraph::setDisplayValue(int valueID)
 	{
 		valueDisplayItem->setVisible(true);
 		if (values[displayValueID] == -1)
-			valueDisplayItem->setPlainText("Now: OVERFLOW");
+			valueDisplayItem->setPlainText(tr("Now: OVERFLOW"));
 		else
-			valueDisplayItem->setPlainText(QString("Now: %1").arg(values[displayValueID]));
+			valueDisplayItem->setPlainText(QString(tr("Now: %1")).arg(values[displayValueID]));
 	}
 	else
 		valueDisplayItem->setVisible(false);

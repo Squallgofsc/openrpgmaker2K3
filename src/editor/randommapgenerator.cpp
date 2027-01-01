@@ -154,7 +154,7 @@ void RandomMapGenerator::on_tbConfigureGenerator_clicked()
 	int mapType = cboxMapType->currentIndex();
 	if (mapType == TYPE_BUILDING)
 	{
-		QMessageBox::information(NULL, "Not Implemented", "This generator is not yet finished.\nPlease be patient and look for it in future releases.");
+		QMessageBox::information(NULL, tr("Not Implemented"), tr("This generator is not yet finished.\nPlease be patient and look for it in future releases."));
 		TODO("Uncomment the following lines when the Building Generator is ready");
 		//buildingGenerator->exec();
 		//if (buildingGenerator->isConfigured())
@@ -180,7 +180,7 @@ void RandomMapGenerator::on_tbConfigureGenerator_clicked()
 	}
 	else if (mapType == TYPE_MOUNTAINSTRUCTURE)
 	{
-		QMessageBox::information(NULL, "Not Implemented", "This generator is not yet finished.\nPlease be patient and look for it in future releases.");
+		QMessageBox::information(NULL, tr("Not Implemented"), tr("This generator is not yet finished.\nPlease be patient and look for it in future releases."));
 		TODO("Uncomment the following lines when the Mountain Generator is ready");
 		//mountainGenerator->exec();
 		//if (mountainGenerator->isConfigured())
@@ -188,7 +188,7 @@ void RandomMapGenerator::on_tbConfigureGenerator_clicked()
 	}
 	else if (mapType == TYPE_TOWN)
 	{
-		QMessageBox::information(NULL, "Not Implemented", "This generator is not yet finished.\nPlease be patient and look for it in future releases.");
+		QMessageBox::information(NULL, tr("Not Implemented"), tr("This generator is not yet finished.\nPlease be patient and look for it in future releases."));
 		TODO("Uncomment the following lines when the Town Generator is ready");
 		//townGenerator->exec();
 		//if (townGenerator->isConfigured())

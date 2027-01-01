@@ -82,12 +82,12 @@ bool ImporterPlugin::validateImage(const QImage &image, const QString &fileLocat
 {
 	if (image.isNull())
 	{
-		QMessageBox::critical(0, "Import Error", QString("Failed to load the %1 image \"%2\".").arg(imageType, fileLocation));
+		QMessageBox::critical(0, tr("Import Error"), QString(tr("Failed to load the %1 image \"%2\".")).arg(imageType, fileLocation));
 		return false;
 	}
 	if (expectedWidth > 0 && expectedHeight > 0 && (image.width() != expectedWidth || image.height() != expectedHeight))
 	{
-		QMessageBox::warning(0, "Import Error", QString("Invalid %1 image dimensions for \"%2\".\nExpected %3 x %4 pixels, got %5 x %6 pixels.")
+		QMessageBox::warning(0, tr("Import Error"), QString(tr("Invalid %1 image dimensions for \"%2\".\nExpected %3 x %4 pixels, got %5 x %6 pixels."))
 			.arg(imageType, fileLocation).arg(expectedWidth).arg(expectedHeight).arg(image.width()).arg(image.height()));
 		return false;
 	}
@@ -138,13 +138,13 @@ void ImporterPlugin::copyFile(QString fileLocation, QString newLocation)
 	file1 = fopen(fileLocation.toLocal8Bit().data(), "rb");
 	if (file1 == NULL)
 	{
-		QMessageBox::critical(0, "Critical Error", QString("Failed to open file \"%1\" in read-only mode.").arg(fileLocation));
+		QMessageBox::critical(0, tr("Critical Error"), QString(tr("Failed to open file \"%1\" in read-only mode.")).arg(fileLocation));
 		return;
 	}
 	file2 = fopen(newLocation.toLocal8Bit().data(), "wb");
 	if (file2 == NULL)
 	{
-		QMessageBox::critical(0, "Critical Error", QString("Failed to open file \"%1\" in write-only mode.").arg(newLocation));
+		QMessageBox::critical(0, tr("Critical Error"), QString(tr("Failed to open file \"%1\" in write-only mode.")).arg(newLocation));
 		return;
 	}
 	while (!feof(file1))

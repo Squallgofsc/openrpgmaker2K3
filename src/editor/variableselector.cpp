@@ -27,18 +27,18 @@ VariableSelector::VariableSelector(int type, int current, QWidget *parent) : QDi
 	variableType = type;
 	if (variableType == TYPE_STRINGS)
 	{
-		setWindowTitle("Strings");
-		lblVariables->setText("Strings");
+		setWindowTitle(tr("Strings"));
+		lblVariables->setText(tr("Strings"));
 	}
 	else if (variableType == TYPE_NUMBERS)
 	{
-		setWindowTitle("Variables");
-		lblVariables->setText("Variables");
+		setWindowTitle(tr("Variables"));
+		lblVariables->setText(tr("Variables"));
 	}
 	else
 	{
-		setWindowTitle("Switches");
-		lblVariables->setText("Switches");
+		setWindowTitle(tr("Switches"));
+		lblVariables->setText(tr("Switches"));
 	}
 	updateGroupList();
 	lwGroupList->item(current / 100)->setSelected(true);

@@ -16,6 +16,7 @@
  *  Copyright (C) 2010, Justin Davis <tuxdavis@gmail.com>                   *
  ****************************************************************************/
 
+#include <QCoreApplication>
 #include <QRegularExpression>
 #include <QMessageBox>
 #include <QDir>
@@ -44,11 +45,11 @@ bool XMLTools::nodeExists(XMLNode nodeToCheck, const char *nodeName)
 	int num = nodeToCheck.nChildNode(nodeName);
 	if (num < 1)
 	{
-		QMessageBox::critical(0, "Error: Missing Data", QString("Missing '%1' node inside '%2' node.\n\nNode Tree: %3\nFile: %4").arg(nodeName).arg(nodeToCheck.getName()).arg(getNodeTree(nodeToCheck) + nodeName).arg(currentFileName));
+		QMessageBox::critical(0, QCoreApplication::translate("xmlTools", "Error: Missing Data"), QString(QCoreApplication::translate("xmlTools", "Missing '%1' node inside '%2' node.\n\nNode Tree: %3\nFile: %4")).arg(nodeName).arg(nodeToCheck.getName()).arg(getNodeTree(nodeToCheck) + nodeName).arg(currentFileName));
 		return false;
 	}
 	else if (num > 1)
-		QMessageBox::warning(0, "Warning: To Much Data", QString("Multiple '%1' nodes found inside '%2' node. Only the first one will be used.\n\nNode Tree: %3\nFile: %4").arg(nodeName).arg(nodeToCheck.getName()).arg(getNodeTree(nodeToCheck) + nodeName).arg(currentFileName));
+		QMessageBox::warning(0, QCoreApplication::translate("xmlTools", "Warning: To Much Data"), QString(QCoreApplication::translate("xmlTools", "Multiple '%1' nodes found inside '%2' node. Only the first one will be used.\n\nNode Tree: %3\nFile: %4")).arg(nodeName).arg(nodeToCheck.getName()).arg(getNodeTree(nodeToCheck) + nodeName).arg(currentFileName));
 	return true;
 }
 
@@ -57,11 +58,11 @@ bool XMLTools::nodesExist(XMLNode nodeToCheck, const char *nodeName, int min, in
 	int num = nodeToCheck.nChildNode(nodeName);
 	if (num < min)
 	{
-		QMessageBox::critical(0, "Error: Missing Data", QString("There should be at least %1 '%2' nodes inside '%3' node, but only %4 were found.\n\nNode Tree: %5\nFile: %6").arg(min).arg(nodeName).arg(nodeToCheck.getName()).arg(num).arg(getNodeTree(nodeToCheck) + nodeName).arg(currentFileName));
+		QMessageBox::critical(0, QCoreApplication::translate("xmlTools", "Error: Missing Data"), QString(QCoreApplication::translate("xmlTools", "There should be at least %1 '%2' nodes inside '%3' node, but only %4 were found.\n\nNode Tree: %5\nFile: %6")).arg(min).arg(nodeName).arg(nodeToCheck.getName()).arg(num).arg(getNodeTree(nodeToCheck) + nodeName).arg(currentFileName));
 		return false;
 	}
 	else if (num > max)
-		QMessageBox::critical(0, "Warning: To Much Data", QString("More than %1 '%2' nodes found inside '%3' node, only the first %4 will be used.\n\nNode Tree: %5\nFile: %6").arg(max).arg(nodeName).arg(nodeToCheck.getName()).arg(max).arg(getNodeTree(nodeToCheck) + nodeName).arg(currentFileName));
+		QMessageBox::critical(0, QCoreApplication::translate("xmlTools", "Warning: To Much Data"), QString(QCoreApplication::translate("xmlTools", "More than %1 '%2' nodes found inside '%3' node, only the first %4 will be used.\n\nNode Tree: %5\nFile: %6")).arg(max).arg(nodeName).arg(nodeToCheck.getName()).arg(max).arg(getNodeTree(nodeToCheck) + nodeName).arg(currentFileName));
 	return true;
 }
 
@@ -79,7 +80,7 @@ bool XMLTools::attributeNameValid(XMLNode nodeToCheck, int attribute, QStringLis
 	if (!validNames.contains(attributeName))
 	{
 		errorString += QString("\n\nNode Tree: %1\nFile: %2").arg(getNodeTree(nodeToCheck) + attributeName).arg(currentFileName);
-		QMessageBox::critical(0, "Error: Invalid Data", errorString);
+		QMessageBox::critical(0, QCoreApplication::translate("xmlTools", "Error: Invalid Data"), errorString);
 		return false;
 	}
 	return true;
@@ -89,7 +90,7 @@ bool XMLTools::attributeExists(XMLNode nodeToCheck, const char *attributeName)
 {
 	if (nodeToCheck.isAttributeSet(attributeName) == FALSE)
 	{
-		QMessageBox::critical(0, "Error: Missing Data", QString("Attribute '%1' is missing inside node '%2'.\n\nNode Tree: %3\nFile: %4").arg(attributeName).arg(nodeToCheck.getName()).arg(getNodeTree(nodeToCheck) + attributeName).arg(currentFileName));
+		QMessageBox::critical(0, QCoreApplication::translate("xmlTools", "Error: Missing Data"), QString(QCoreApplication::translate("xmlTools", "Attribute '%1' is missing inside node '%2'.\n\nNode Tree: %3\nFile: %4")).arg(attributeName).arg(nodeToCheck.getName()).arg(getNodeTree(nodeToCheck) + attributeName).arg(currentFileName));
 		return false;
 	}
 	return true;
@@ -114,14 +115,14 @@ bool XMLTools::attributeStringValid(XMLNode nodeToCheck, const char *attributeNa
 		if (defaultValue == -1)
 		{
 			errorString += QString("\n\nNode Tree: %1\nFile: %2").arg(getNodeTree(nodeToCheck) + attributeName).arg(currentFileName);
-			QMessageBox::critical(0, "Error: Invalid Data", errorString);
+			QMessageBox::critical(0, QCoreApplication::translate("xmlTools", "Error: Invalid Data"), errorString);
 			return false;
 		}
 		else
 		{
 			errorString += QString("\nDefaulting to \"%1\".").arg(expectedValues[defaultValue]);
 			errorString += QString("\n\nNode Tree: %1\nFile: %2").arg(getNodeTree(nodeToCheck) + attributeName).arg(currentFileName);
-			QMessageBox::warning(0, "Warning: Invalid Data", errorString);
+			QMessageBox::warning(0, QCoreApplication::translate("xmlTools", "Warning: Invalid Data"), errorString);
 		}
 	}
 	return true;
@@ -132,7 +133,7 @@ bool XMLTools::attributeIntRangeValid(XMLNode nodeToCheck, const char *attribute
 	int attributeValue = QString(nodeToCheck.getAttribute(attributeName)).toInt(0, base);
 	if (attributeValue < min || attributeValue > max)
 	{
-		QMessageBox::critical(0, "Error: Invalid Data", QString("Attribute '%1' in '%2' node should be between %3 and %4 (value=%5)\n\nNode Tree: %6\nFile: %7").arg(attributeName).arg(nodeToCheck.getName()).arg(min, 0, base).arg(max, 0, base).arg(attributeValue, 0, base).arg(getNodeTree(nodeToCheck) + attributeName).arg(currentFileName));
+		QMessageBox::critical(0, QCoreApplication::translate("xmlTools", "Error: Invalid Data"), QString(QCoreApplication::translate("xmlTools", "Attribute '%1' in '%2' node should be between %3 and %4 (value=%5)\n\nNode Tree: %6\nFile: %7")).arg(attributeName).arg(nodeToCheck.getName()).arg(min, 0, base).arg(max, 0, base).arg(attributeValue, 0, base).arg(getNodeTree(nodeToCheck) + attributeName).arg(currentFileName));
 		return false;
 	}
 	return true;
@@ -143,7 +144,7 @@ bool XMLTools::attributeFloatRangeValid(XMLNode nodeToCheck, const char *attribu
 	float attributeValue = QString(nodeToCheck.getAttribute(attributeName)).toFloat();
 	if (attributeValue < min || attributeValue > max)
 	{
-		QMessageBox::critical(0, "Error: Invalid Data", QString("Attribute '%1' in '%2' node should be between %3 and %4 (value=%5)\n\nNode Tree: %6\nFile: %7").arg(attributeName).arg(nodeToCheck.getName()).arg(min).arg(max).arg(attributeValue).arg(getNodeTree(nodeToCheck) + attributeName).arg(currentFileName));
+		QMessageBox::critical(0, QCoreApplication::translate("xmlTools", "Error: Invalid Data"), QString(QCoreApplication::translate("xmlTools", "Attribute '%1' in '%2' node should be between %3 and %4 (value=%5)\n\nNode Tree: %6\nFile: %7")).arg(attributeName).arg(nodeToCheck.getName()).arg(min).arg(max).arg(attributeValue).arg(getNodeTree(nodeToCheck) + attributeName).arg(currentFileName));
 		return false;
 	}
 	return true;
@@ -182,7 +183,7 @@ void XMLTools::embedResource(XMLNode ResourceNode, QString fileLocation)
 	char base64[73];
 	if (!info.exists())
 	{
-		QMessageBox::critical(0, "Invalid Resource File", QString("Error: Resource to embed doesn't exists.\nResource: \"%1\"").arg(fileLocation));
+		QMessageBox::critical(0, QCoreApplication::translate("xmlTools", "Invalid Resource File"), QString(QCoreApplication::translate("xmlTools", "Error: Resource to embed doesn't exists.\nResource: \"%1\"")).arg(fileLocation));
 		return;
 	}
 	file = fopen(fileLocation.toUtf8().data(), "rb");

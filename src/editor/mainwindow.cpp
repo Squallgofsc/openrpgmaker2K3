@@ -141,10 +141,10 @@ void MainWindow::setupWindow(int argc, char *argv[])
 	enableAudio = true;
 	if (info.exists())
 	{
-		int confirmation = QMessageBox::question(0, "Recover Project", "Open RPG Maker 2K3 has crashed unexpectedly.\nWould you like to try and recover any unsaved changes?", QMessageBox::Yes|QMessageBox::No, QMessageBox::Yes);
+		int confirmation = QMessageBox::question(0, tr("Recover Project"), tr("Open RPG Maker 2K3 has crashed unexpectedly.\nWould you like to try and recover any unsaved changes?"), QMessageBox::Yes|QMessageBox::No, QMessageBox::Yes);
 		if (confirmation == QMessageBox::Yes)
 		{
-			Loading *loading = new Loading("Loading Project");
+			Loading *loading = new Loading(tr("Loading Project"));
 			loading->show();
 			QCoreApplication::processEvents();
 			ProjectData::recoverProject();
@@ -211,7 +211,7 @@ void MainWindow::setupWindow(int argc, char *argv[])
 		}
 		if (!projectLocation.isEmpty())
 		{
-			Loading *loading = new Loading("Loading Project");
+			Loading *loading = new Loading(tr("Loading Project"));
 			loading->show();
 			ProjectData::openProject(projectLocation);
 			if (ProjectData::open)
@@ -261,13 +261,13 @@ void MainWindow::on_aNewProject_triggered()
 	bool ignore = true;
 	if (createproject->exec())
 	{
-		Loading *loading = new Loading("Creating Project");
+		Loading *loading = new Loading(tr("Creating Project"));
 		loading->show();
 		if (ProjectData::open)
 		{
 			if (!ProjectData::saved)
 			{
-				int confirmsave = QMessageBox::warning(0, "Save Changes?", "If you close now all unsaved data will be lost.\nDo you wish to save project data?", QMessageBox::Save | QMessageBox::Discard | QMessageBox::Cancel, QMessageBox::Save);
+				int confirmsave = QMessageBox::warning(0, tr("Save Changes?"), tr("If you close now all unsaved data will be lost.\nDo you wish to save project data?"), QMessageBox::Save | QMessageBox::Discard | QMessageBox::Cancel, QMessageBox::Save);
 				if (confirmsave == QMessageBox::Save)
 				{
 					ProjectData::saveProject();
@@ -332,13 +332,13 @@ void MainWindow::on_aOpenProject_triggered()
 	bool ignore = true;
 	if (openproject->exec())
 	{
-		Loading *loading = new Loading("Loading Project");
+		Loading *loading = new Loading(tr("Loading Project"));
 		loading->show();
 		if (ProjectData::open)
 		{
 			if (!ProjectData::saved)
 			{
-				int confirmsave = QMessageBox::warning(0, "Save Changes?", "If you close now all unsaved data will be lost.\nDo you wish to save project data?", QMessageBox::Save | QMessageBox::Discard | QMessageBox::Cancel, QMessageBox::Save);
+				int confirmsave = QMessageBox::warning(0, tr("Save Changes?"), tr("If you close now all unsaved data will be lost.\nDo you wish to save project data?"), QMessageBox::Save | QMessageBox::Discard | QMessageBox::Cancel, QMessageBox::Save);
 				if (confirmsave == QMessageBox::Save)
 				{
 					ProjectData::saveProject();
@@ -404,7 +404,7 @@ void MainWindow::on_aCloseProject_triggered()
 	bool ignore = false;
 	if (!ProjectData::saved)
 	{
-		int confirmsave = QMessageBox::warning(0, "Save Changes?", "If you close now all unsaved data will be lost.\nDo you wish to save project data?", QMessageBox::Save | QMessageBox::Discard | QMessageBox::Cancel, QMessageBox::Save);
+		int confirmsave = QMessageBox::warning(0, tr("Save Changes?"), tr("If you close now all unsaved data will be lost.\nDo you wish to save project data?"), QMessageBox::Save | QMessageBox::Discard | QMessageBox::Cancel, QMessageBox::Save);
 		if (confirmsave == QMessageBox::Save)
 		{
 			ProjectData::saveProject();
@@ -459,16 +459,16 @@ void MainWindow::on_aCreateGameDisk_triggered()
 	if (!ProjectData::open)
 		return;
 	ProjectData::saveProject();
-	const QString destination = QFileDialog::getExistingDirectory(this, "Choose Game Disk Destination", ProjectData::projectsdir);
+	const QString destination = QFileDialog::getExistingDirectory(this, tr("Choose Game Disk Destination"), ProjectData::projectsdir);
 	if (destination.isEmpty())
 		return;
 	QString error;
 	if (!GameDisk::create(ProjectData::projectLocation, destination, error))
 	{
-		QMessageBox::critical(this, "Game Disk Error", error);
+		QMessageBox::critical(this, tr("Game Disk Error"), error);
 		return;
 	}
-	QMessageBox::information(this, "Game Disk Created", QString("The game disk was created in:\n%1").arg(QDir(destination).absolutePath()));
+	QMessageBox::information(this, tr("Game Disk Created"), QString(tr("The game disk was created in:\n%1")).arg(QDir(destination).absolutePath()));
 }
 
 void MainWindow::on_aSaveChanges_triggered()
@@ -533,11 +533,11 @@ void MainWindow::on_aTestPlay_triggered()
 #endif
 	if (!QFileInfo::exists(enginePath))
 	{
-		QMessageBox::warning(this, "Engine Not Found", QString("The game engine executable was not found:\n%1\nBuild the project again to include src/engine.").arg(enginePath));
+		QMessageBox::warning(this, tr("Engine Not Found"), QString(tr("The game engine executable was not found:\n%1\nBuild the project again to include src/engine.")).arg(enginePath));
 		return;
 	}
 	if (!QProcess::startDetached(enginePath, QStringList() << ProjectData::projectLocation))
-		QMessageBox::warning(this, "Engine Error", QString("Failed to start the game engine:\n%1").arg(enginePath));
+		QMessageBox::warning(this, tr("Engine Error"), QString(tr("Failed to start the game engine:\n%1")).arg(enginePath));
 }
 
 void MainWindow::on_aGameOptions_FS_toggled(bool on)
@@ -677,7 +677,7 @@ void MainWindow::on_aNewRandomMap_triggered()
 
 void MainWindow::on_aDeleteMap_triggered()
 {
-	int confirmation = QMessageBox::question(NULL, "Confirm Delete", "Are you sure you want to delete the selected map?", QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
+	int confirmation = QMessageBox::question(NULL, tr("Confirm Delete"), tr("Are you sure you want to delete the selected map?"), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
 	if (confirmation == QMessageBox::Yes)
 		ProjectData::deleteMap(contextMenuItem);
 	contextMenuItem = NULL;
@@ -693,7 +693,7 @@ void MainWindow::on_aNewArea_triggered()
 
 void MainWindow::on_aDeleteArea_triggered()
 {
-	int confirmation = QMessageBox::question(NULL, "Confirm Delete", "Are you sure you want to delete the selected map area?", QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
+	int confirmation = QMessageBox::question(NULL, tr("Confirm Delete"), tr("Are you sure you want to delete the selected map area?"), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
 	if (confirmation == QMessageBox::Yes)
 		ProjectData::deleteMapArea(contextMenuItem);
 	contextMenuItem = NULL;
@@ -1380,7 +1380,7 @@ void MainWindow::closeEvent(QCloseEvent *event)
 {
 	if (ProjectData::open && !ProjectData::saved)
 	{
-		int confirmsave = QMessageBox::warning(0, "Save Changes?", "If you close now all unsaved data will be lost.\nDo you wish to save project data?", QMessageBox::Save | QMessageBox::Discard | QMessageBox::Cancel, QMessageBox::Save);
+		int confirmsave = QMessageBox::warning(0, tr("Save Changes?"), tr("If you close now all unsaved data will be lost.\nDo you wish to save project data?"), QMessageBox::Save | QMessageBox::Discard | QMessageBox::Cancel, QMessageBox::Save);
 		if (confirmsave == QMessageBox::Save)
 		{
 			ProjectData::saveProject();

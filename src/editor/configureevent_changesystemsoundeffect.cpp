@@ -32,7 +32,7 @@ ConfigureEvent_ChangeSystemSoundEffect::ConfigureEvent_ChangeSystemSoundEffect(Q
 	setMaximumHeight(height());
 	ProjectData::getSystemSFXInfo(ProjectData::SFX_CURSOR, &soundEffect);
 	if (soundEffect.location.isEmpty())
-		leSoundEffect->setText("(OFF)");
+		leSoundEffect->setText(tr("(OFF)"));
 	else
 		leSoundEffect->setText(QFileInfo(soundEffect.location).baseName());
 }
@@ -46,7 +46,7 @@ void ConfigureEvent_ChangeSystemSoundEffect::setSoundEffectToChange(int soundEff
 	cboxSystemSoundEffect->setCurrentIndex(soundEffectToChange);
 	ProjectData::getSystemSFXInfo(soundEffectToChange, &soundEffect);
 	if (soundEffect.location.isEmpty())
-		leSoundEffect->setText("(OFF)");
+		leSoundEffect->setText(tr("(OFF)"));
 	else
 		leSoundEffect->setText(QFileInfo(soundEffect.location).baseName());
 }
@@ -60,7 +60,7 @@ void ConfigureEvent_ChangeSystemSoundEffect::setSoundEffect(AudioManager::SoundE
 	soundEffect.numLoops = info->numLoops;
 	soundEffect.retainPitch = info->retainPitch;
 	if (soundEffect.location.isEmpty())
-		leSoundEffect->setText("(OFF)");
+		leSoundEffect->setText(tr("(OFF)"));
 	else
 		leSoundEffect->setText(QFileInfo(soundEffect.location).baseName());
 }
@@ -97,7 +97,7 @@ void ConfigureEvent_ChangeSystemSoundEffect::on_cboxSystemSoundEffect_currentInd
 {
 	ProjectData::getSystemSFXInfo(index, &soundEffect);
 	if (soundEffect.location.isEmpty())
-		leSoundEffect->setText("(OFF)");
+		leSoundEffect->setText(tr("(OFF)"));
 	else
 		leSoundEffect->setText(QFileInfo(soundEffect.location).baseName());
 }

@@ -95,7 +95,7 @@ class ConfigureEvent_MoveEvent : public QDialog, public Ui::ConfigureEvent_MoveE
 		QList<int> idList;
 		QList<int> vehicleIndexes;
 		QList<int> eventIndexes;
-		static QStringList patternNames;
+		static QStringList patternNames();
 };
 
 #endif // CONFIGUREEVENT_MOVEEVENT_H

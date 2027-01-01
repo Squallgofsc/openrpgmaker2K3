@@ -114,7 +114,7 @@ void MenuPreview::on_buttonBox_clicked(QAbstractButton *button)
 {
 	if (buttonBox->standardButton(button) == QDialogButtonBox::Save)
 	{
-		QString filelocation = QFileDialog::getSaveFileName(0, "Save Location", QDir::homePath(), "PNG Images (*.png)");
+		QString filelocation = QFileDialog::getSaveFileName(0, tr("Save Location"), QDir::homePath(), tr("PNG Images (*.png)"));
 		if (!filelocation.isEmpty())
 			menuPixmap.save(filelocation);
 	}

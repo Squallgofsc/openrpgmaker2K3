@@ -67,8 +67,8 @@ ConfigureEvent_DisplayMessage::ConfigureEvent_DisplayMessage(QWidget *parent) : 
 	changeMenu->addAction(aChangeFaceGraphic);
 	changeMenu->addAction(aChangeDisplaySpeed);
 	bChange->setMenu(changeMenu);
-	QObject::connect(bTopColor, SIGNAL(colorChanged(QColor color)), this, SLOT(updateGradientPreview()));
-	QObject::connect(bBottomColor, SIGNAL(colorChanged(QColor color)), this, SLOT(updateGradientPreview()));
+	QObject::connect(bTopColor, SIGNAL(colorChanged(QColor)), this, SLOT(updateGradientPreview()));
+	QObject::connect(bBottomColor, SIGNAL(colorChanged(QColor)), this, SLOT(updateGradientPreview()));
 }
 
 ConfigureEvent_DisplayMessage::~ConfigureEvent_DisplayMessage()
@@ -307,7 +307,7 @@ void ConfigureEvent_DisplayMessage::on_aChangeColor_triggered()
 
 void ConfigureEvent_DisplayMessage::on_aChangeDisplaySpeed_triggered()
 {
-	GetNumberDialog *dialog = new GetNumberDialog("Display Speed", 0, 20, this);
+	GetNumberDialog *dialog = new GetNumberDialog(tr("Display Speed"), 0, 20, this);
 	if (dialog->exec())
 	{
 		QString text = "$changeDisplaySpeed(";
@@ -676,7 +676,7 @@ void ConfigureEvent_DisplayMessage::on_bClearFaceGraphic_clicked()
 
 void ConfigureEvent_DisplayMessage::on_bPreviewMessage_clicked()
 {
-	QMessageBox::information(this, "Feature Not Implemented", "Previewing of messages is not yet implemented.");
+	QMessageBox::information(this, tr("Feature Not Implemented"), tr("Previewing of messages is not yet implemented."));
 }
 
 void ConfigureEvent_DisplayMessage::on_bSetFaceGraphic_clicked()
@@ -726,12 +726,12 @@ void ConfigureEvent_DisplayMessage::on_rbSpecificSize_toggled(bool checked)
 
 void ConfigureEvent_DisplayMessage::on_sbHeight_valueChanged(int value)
 {
-	lblHeightPixels->setText(QString("%1 pixels").arg((value * 32) + (sbYPadding->value() * 2)));
+	lblHeightPixels->setText(QString(tr("%1 pixels")).arg((value * 32) + (sbYPadding->value() * 2)));
 }
 
 void ConfigureEvent_DisplayMessage::on_sbYPadding_valueChanged(int value)
 {
-	lblHeightPixels->setText(QString("%1 pixels").arg((sbHeight->value() * 32) + (value * 2)));
+	lblHeightPixels->setText(QString(tr("%1 pixels")).arg((sbHeight->value() * 32) + (value * 2)));
 }
 
 void ConfigureEvent_DisplayMessage::updateGradientPreview()

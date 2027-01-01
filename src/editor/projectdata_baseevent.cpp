@@ -1825,8 +1825,8 @@ QStringList BaseEvent::AllowDisallowEscape::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Allow/Disallow Escape: ";
-	viewableText[0] += (allow) ? "Allow":"Forbid";
+	viewableText[0] += QCoreApplication::translate("Event", "Allow/Disallow Escape: ");
+	viewableText[0] += (allow) ? QCoreApplication::translate("Event", "Allow"):QCoreApplication::translate("Event", "Forbid");
 	return viewableText;
 }
 
@@ -1835,7 +1835,7 @@ bool BaseEvent::AllowDisallowEscape::configureEvent(int callerID, int callerType
 {
 	Q_UNUSED(callerID);
 	Q_UNUSED(callerType);
-	ConfigureEvent_AllowDisallow *configAllow = new ConfigureEvent_AllowDisallow("Escaping");
+	ConfigureEvent_AllowDisallow *configAllow = new ConfigureEvent_AllowDisallow(QCoreApplication::translate("Event", "Escaping"));
 	bool configured = false;
 	configAllow->setAllow(allow);
 	if (configAllow->exec())
@@ -1899,8 +1899,8 @@ QStringList BaseEvent::AllowDisallowMainMenu::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Allow/Disallow Main Menu: ";
-	viewableText[0] += (allow) ? "Allow":"Forbid";
+	viewableText[0] += QCoreApplication::translate("Event", "Allow/Disallow Main Menu: ");
+	viewableText[0] += (allow) ? QCoreApplication::translate("Event", "Allow"):QCoreApplication::translate("Event", "Forbid");
 	return viewableText;
 }
 
@@ -1909,7 +1909,7 @@ bool BaseEvent::AllowDisallowMainMenu::configureEvent(int callerID, int callerTy
 {
 	Q_UNUSED(callerID);
 	Q_UNUSED(callerType);
-	ConfigureEvent_AllowDisallow *configAllow = new ConfigureEvent_AllowDisallow("Main Menu");
+	ConfigureEvent_AllowDisallow *configAllow = new ConfigureEvent_AllowDisallow(QCoreApplication::translate("Event", "Main Menu"));
 	bool configured = false;
 	configAllow->setAllow(allow);
 	if (configAllow->exec())
@@ -1973,8 +1973,8 @@ QStringList BaseEvent::AllowDisallowSaving::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Allow/Disallow Saving: ";
-	viewableText[0] += (allow) ? "Allow":"Forbid";
+	viewableText[0] += QCoreApplication::translate("Event", "Allow/Disallow Saving: ");
+	viewableText[0] += (allow) ? QCoreApplication::translate("Event", "Allow"):QCoreApplication::translate("Event", "Forbid");
 	return viewableText;
 }
 
@@ -1983,7 +1983,7 @@ bool BaseEvent::AllowDisallowSaving::configureEvent(int callerID, int callerType
 {
 	Q_UNUSED(callerID);
 	Q_UNUSED(callerType);
-	ConfigureEvent_AllowDisallow *configAllow = new ConfigureEvent_AllowDisallow("Saving");
+	ConfigureEvent_AllowDisallow *configAllow = new ConfigureEvent_AllowDisallow(QCoreApplication::translate("Event", "Saving"));
 	bool configured = false;
 	configAllow->setAllow(allow);
 	if (configAllow->exec())
@@ -2047,8 +2047,8 @@ QStringList BaseEvent::AllowDisallowTeleport::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Allow/Disallow Teleport: ";
-	viewableText[0] += (allow) ? "Allow":"Forbid";
+	viewableText[0] += QCoreApplication::translate("Event", "Allow/Disallow Teleport: ");
+	viewableText[0] += (allow) ? QCoreApplication::translate("Event", "Allow"):QCoreApplication::translate("Event", "Forbid");
 	return viewableText;
 }
 
@@ -2057,7 +2057,7 @@ bool BaseEvent::AllowDisallowTeleport::configureEvent(int callerID, int callerTy
 {
 	Q_UNUSED(callerID);
 	Q_UNUSED(callerType);
-	ConfigureEvent_AllowDisallow *configAllow = new ConfigureEvent_AllowDisallow("Teleporting");
+	ConfigureEvent_AllowDisallow *configAllow = new ConfigureEvent_AllowDisallow(QCoreApplication::translate("Event", "Teleporting"));
 	bool configured = false;
 	configAllow->setAllow(allow);
 	if (configAllow->exec())
@@ -2123,7 +2123,7 @@ QStringList BaseEvent::CallCommonEvent::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Call Common Event: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Call Common Event: ");
 	if (eventReferencedInVariable)
 		viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(eventID));
 	else
@@ -2215,7 +2215,7 @@ QStringList BaseEvent::CallMapEvent::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Call Map Event: event=";
+	viewableText[0] += QCoreApplication::translate("Event", "Call Map Event: event=");
 	if (eventReferencedInVariable)
 		viewableText[0] += QString("[%1] page=").arg(ProjectData::numberVariableIdToString(eventID));
 	else if (eventID == -1)
@@ -2336,16 +2336,16 @@ QStringList BaseEvent::ChangeBattleCommands::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Change Battle Command: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Change Battle Command: ");
 	if (operation == REMOVE)
 	{
-		operationText1 = "remove ";
-		operationText2 = " from ";
+		operationText1 = QCoreApplication::translate("Event", "remove ");
+		operationText2 = QCoreApplication::translate("Event", " from ");
 	}
 	else
 	{
-		operationText1 = "add ";
-		operationText2 = " to ";
+		operationText1 = QCoreApplication::translate("Event", "add ");
+		operationText2 = QCoreApplication::translate("Event", " to ");
 	}
 	if (commandReferencedInVariable)
 		commandText = QString("variable[%1]").arg(ProjectData::numberVariableIdToString(commandID));
@@ -2471,7 +2471,7 @@ QStringList BaseEvent::ChangeBorderTile::getViewableText(int indent)
 	viewableText.append(0);
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
-	viewableText[0] += "<> Change Border Tile: ";
+	viewableText[0] += QCoreApplication::translate("Event", "<> Change Border Tile: ");
 	if (tileReferencedInVariables)
 	{
 		viewableText[0] += QString("tilesetID=variable[%1] ").arg(ProjectData::numberVariableIdToString(tilesetID));
@@ -2618,9 +2618,9 @@ QStringList BaseEvent::ChangeCharacterBaseStats::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Change Character Base Stats: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Change Character Base Stats: ");
 	if (target == ENTIRE_PARTY)
-		targetText = "Entire Party";
+		targetText = QCoreApplication::translate("Event", "Entire Party");
 	else if (target == SPECIFIC_CHARACTER)
 		targetText = ProjectData::characterNames[characterID];
 	else
@@ -2630,22 +2630,22 @@ QStringList BaseEvent::ChangeCharacterBaseStats::getViewableText(int indent)
 	else
 		operationText = "-";
 	if (stat == MAX_HP)
-		statText = "MaxHP";
+		statText = QCoreApplication::translate("Event", "MaxHP");
 	else if (stat == MAX_MP)
-		statText = "MaxMP";
+		statText = QCoreApplication::translate("Event", "MaxMP");
 	else if (stat == ATTACK)
-		statText = "Attack";
+		statText = QCoreApplication::translate("Event", "Attack");
 	else if (stat == DEFENSE)
-		statText = "Defense";
+		statText = QCoreApplication::translate("Event", "Defense");
 	else if (stat == WISDOM)
-		statText = "Wisdom";
+		statText = QCoreApplication::translate("Event", "Wisdom");
 	else
-		statText = "Agility";
+		statText = QCoreApplication::translate("Event", "Agility");
 	if (amountStoredInVariable)
 		amountText = QString("variable[%1]").arg(ProjectData::numberVariableIdToString(amount));
 	else
 		amountText = QString::number(amount);
-	viewableText[0] += targetText + "\'s ";
+	viewableText[0] += targetText + QCoreApplication::translate("Event", "\'s ");
 	viewableText[0] += statText + " ";
 	viewableText[0] += operationText;
 	viewableText[0] += amountText;
@@ -2831,22 +2831,22 @@ QStringList BaseEvent::ChangeCharacterCondition::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Change Character Condition: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Change Character Condition: ");
 	if (target == ENTIRE_PARTY)
-		targetText = "Entire Party";
+		targetText = QCoreApplication::translate("Event", "Entire Party");
 	else if (target == SPECIFIC_CHARACTER)
 		targetText = ProjectData::characterNames[characterID];
 	else
 		targetText = QString("variable[%1]").arg(ProjectData::numberVariableIdToString(characterID));
 	if (operation == ADD_CONDITION)
 	{
-		operationText1 = "Inflict";
-		operationText2 = "on";
+		operationText1 = QCoreApplication::translate("Event", "Inflict");
+		operationText2 = QCoreApplication::translate("Event", "on");
 	}
 	else
 	{
-		operationText1 = "Remove";
-		operationText2 = "from";
+		operationText1 = QCoreApplication::translate("Event", "Remove");
+		operationText2 = QCoreApplication::translate("Event", "from");
 	}
 	if (conditionReferencedInVariable)
 		conditionText = QString("variable[%1]").arg(ProjectData::numberVariableIdToString(conditionID));
@@ -3019,9 +3019,9 @@ QStringList BaseEvent::ChangeCharacterHP::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Change Character HP: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Change Character HP: ");
 	if (target == ENTIRE_PARTY)
-		targetText = "Entire Party";
+		targetText = QCoreApplication::translate("Event", "Entire Party");
 	else if (target == SPECIFIC_CHARACTER)
 		targetText = ProjectData::characterNames[characterID];
 	else
@@ -3034,7 +3034,7 @@ QStringList BaseEvent::ChangeCharacterHP::getViewableText(int indent)
 		amountText = QString("variable[%1]").arg(ProjectData::numberVariableIdToString(amount));
 	else
 		amountText = QString::number(amount);
-	viewableText[0] += targetText + "\'s HP ";
+	viewableText[0] += targetText + QCoreApplication::translate("Event", "\'s HP ");
 	viewableText[0] += operationText;
 	viewableText[0] += amountText;
 	return viewableText;
@@ -3202,9 +3202,9 @@ QStringList BaseEvent::ChangeCharacterLevel::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Change Character Level: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Change Character Level: ");
 	if (target == ENTIRE_PARTY)
-		targetText = "Entire Party";
+		targetText = QCoreApplication::translate("Event", "Entire Party");
 	else if (target == SPECIFIC_CHARACTER)
 		targetText = ProjectData::characterNames[characterID];
 	else
@@ -3217,7 +3217,7 @@ QStringList BaseEvent::ChangeCharacterLevel::getViewableText(int indent)
 		amountText = QString("variable[%1]").arg(ProjectData::numberVariableIdToString(amount));
 	else
 		amountText = QString::number(amount);
-	viewableText[0] += targetText + "\'s Level ";
+	viewableText[0] += targetText + QCoreApplication::translate("Event", "\'s Level ");
 	viewableText[0] += operationText;
 	viewableText[0] += amountText;
 	return viewableText;
@@ -3394,9 +3394,9 @@ QStringList BaseEvent::ChangeCharacterMP::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Change Character MP: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Change Character MP: ");
 	if (target == ENTIRE_PARTY)
-		targetText = "Entire Party";
+		targetText = QCoreApplication::translate("Event", "Entire Party");
 	else if (target == SPECIFIC_CHARACTER)
 		targetText = ProjectData::characterNames[characterID];
 	else
@@ -3409,7 +3409,7 @@ QStringList BaseEvent::ChangeCharacterMP::getViewableText(int indent)
 		amountText = QString("variable[%1]").arg(ProjectData::numberVariableIdToString(amount));
 	else
 		amountText = QString::number(amount);
-	viewableText[0] += targetText + "\'s MP ";
+	viewableText[0] += targetText + QCoreApplication::translate("Event", "\'s MP ");
 	viewableText[0] += operationText;
 	viewableText[0] += amountText;
 	return viewableText;
@@ -3560,12 +3560,12 @@ QStringList BaseEvent::ChangeCharacterSprite::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Change Character Sprite: set ";
+	viewableText[0] += QCoreApplication::translate("Event", "Change Character Sprite: set ");
 	if (characterReferencedInVariable)
 		viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(characterID));
 	else
-		viewableText[0] += ProjectData::characterNames[characterID] + "\'s";
-	viewableText[0] += " sprite to ";
+		viewableText[0] += ProjectData::characterNames[characterID] + QCoreApplication::translate("Event", "\'s");
+	viewableText[0] += QCoreApplication::translate("Event", " sprite to ");
 	if (spriteReferencedInVariable)
 		viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(spriteID));
 	else
@@ -3695,35 +3695,35 @@ QStringList BaseEvent::ChangeClass::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Change Class: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Change Class: ");
 	if (characterReferencedInVariable)
 		viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(characterID));
 	else
 		viewableText[0] += ProjectData::characterNames[characterID];
-	viewableText[0] += " to ";
+	viewableText[0] += QCoreApplication::translate("Event", " to ");
 	if (classReferencedInVariable)
 		viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(classID));
 	else
 		viewableText[0] += ProjectData::classNames[classID];
 	viewableText[0] += ", ";
 	if (retainCurrentLevel)
-		viewableText[0] += "No Level Change, ";
+		viewableText[0] += QCoreApplication::translate("Event", "No Level Change, ");
 	else
-		viewableText[0] += "Change to Level 1, ";
+		viewableText[0] += QCoreApplication::translate("Event", "Change to Level 1, ");
 	if (learnedSkills == LEARNED_NONE)
-		viewableText[0] += "No Skill Change, ";
+		viewableText[0] += QCoreApplication::translate("Event", "No Skill Change, ");
 	else if (learnedSkills == LEARNED_ADDUPTONEWDELETEOLD)
-		viewableText[0] += "Add New Skills and Delete Old, ";
+		viewableText[0] += QCoreApplication::translate("Event", "Add New Skills and Delete Old, ");
 	else
-		viewableText[0] += "Add New Skills but Keep Old, ";
+		viewableText[0] += QCoreApplication::translate("Event", "Add New Skills but Keep Old, ");
 	if (baseStatChange == CHANGE_NONE)
-		viewableText[0] += "No Stat Change";
+		viewableText[0] += QCoreApplication::translate("Event", "No Stat Change");
 	else if (baseStatChange == CHANGE_HALVESTATS)
-		viewableText[0] += "Halve Stats";
+		viewableText[0] += QCoreApplication::translate("Event", "Halve Stats");
 	else if (baseStatChange == CHANGE_TOLEVEL1OFCLASS)
-		viewableText[0] += "Stats to Lvl1 of New Class";
+		viewableText[0] += QCoreApplication::translate("Event", "Stats to Lvl1 of New Class");
 	else
-		viewableText[0] += "Stats to Current Level of New Class";
+		viewableText[0] += QCoreApplication::translate("Event", "Stats to Current Level of New Class");
 	return viewableText;
 }
 
@@ -3894,8 +3894,8 @@ QStringList BaseEvent::ChangeEncounterRate::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Change Encounter Rate: rate=";
-	viewableText[0] += QString("%1% steps=").arg(encounterRate);
+	viewableText[0] += QCoreApplication::translate("Event", "Change Encounter Rate: rate=");
+	viewableText[0] += QString(QCoreApplication::translate("Event", "%1% steps=")).arg(encounterRate);
 	viewableText[0] += QString("%1-%2").arg(minSteps).arg(maxSteps);
 	return viewableText;
 }
@@ -4031,17 +4031,17 @@ QStringList BaseEvent::ChangeEquippedItems::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] = "Change Equipped Items: ";
+	viewableText[0] = QCoreApplication::translate("Event", "Change Equipped Items: ");
 	if (target == ENTIRE_PARTY)
-		targetText = "Entire Party";
+		targetText = QCoreApplication::translate("Event", "Entire Party");
 	else if (target == SPECIFIC_CHARACTER)
 		targetText = ProjectData::characterNames[characterID];
 	else
 		targetText = QString("variable[%1]").arg(ProjectData::numberVariableIdToString(characterID));
 	if (operation == EQUIP_ITEM)
 	{
-		operationText1 = "Equip";
-		operationText2 = " with ";
+		operationText1 = QCoreApplication::translate("Event", "Equip");
+		operationText2 = QCoreApplication::translate("Event", " with ");
 		if (itemReferencedInVariable)
 			itemText = QString("variable[%1]").arg(ProjectData::numberVariableIdToString(itemID));
 		else
@@ -4049,20 +4049,20 @@ QStringList BaseEvent::ChangeEquippedItems::getViewableText(int indent)
 	}
 	else
 	{
-		operationText1 = "Unequip";
+		operationText1 = QCoreApplication::translate("Event", "Unequip");
 		operationText2 = "";
 		if (unequippedSlot == ALL)
 			itemText = "";
 		else if (unequippedSlot == WEAPON)
-			itemText = "\'s Weapon";
+			itemText = QCoreApplication::translate("Event", "\'s Weapon");
 		else if (unequippedSlot == SHIELD)
-			itemText = "\'s Shield";
+			itemText = QCoreApplication::translate("Event", "\'s Shield");
 		else if (unequippedSlot == ARMOR)
-			itemText = "\'s Armor";
+			itemText = QCoreApplication::translate("Event", "\'s Armor");
 		else if (unequippedSlot == HELMET)
-			itemText = "\'s Helmet";
+			itemText = QCoreApplication::translate("Event", "\'s Helmet");
 		else if (unequippedSlot == ACCESSORY)
-			itemText = "\'s Accessory";
+			itemText = QCoreApplication::translate("Event", "\'s Accessory");
 	}
 	viewableText[0] += operationText1 + " ";
 	viewableText[0] += targetText;
@@ -4261,7 +4261,7 @@ QStringList BaseEvent::ChangeEventLocation::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Change Event Location: event=";
+	viewableText[0] += QCoreApplication::translate("Event", "Change Event Location: event=");
 	if (eventReferencedInVariable)
 		viewableText[0] += QString("[%1] location=").arg(ProjectData::numberVariableIdToString(eventID));
 	else if (eventID == -1)
@@ -4407,16 +4407,16 @@ QStringList BaseEvent::ChangeExperiencePoints::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Change Experience Points: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Change Experience Points: ");
 	if (operation == INCREASE_EXPERIENCE)
-		viewableText[0] += "Increase ";
+		viewableText[0] += QCoreApplication::translate("Event", "Increase ");
 	if (target == ENTIRE_PARTY)
-		viewableText[0] += "Entire Party";
+		viewableText[0] += QCoreApplication::translate("Event", "Entire Party");
 	else if (target == SPECIFIC_CHARACTER)
 		viewableText[0] += ProjectData::characterNames[characterID];
 	else
 		viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(characterID));
-	viewableText[0] += "\'s Experience by ";
+	viewableText[0] += QCoreApplication::translate("Event", "\'s Experience by ");
 	if (amountStoredInVariable)
 		viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(amount));
 	else
@@ -4584,12 +4584,12 @@ QStringList BaseEvent::ChangeFaceGraphic::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Change Face Graphic: Set ";
+	viewableText[0] += QCoreApplication::translate("Event", "Change Face Graphic: Set ");
 	if (characterReferencedInVariable)
 		viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(characterID));
 	else
 		viewableText[0] += ProjectData::characterNames[characterID];
-	viewableText[0] += " to \"";
+	viewableText[0] += QCoreApplication::translate("Event", " to \"");
 	viewableText[0] += ProjectData::getRelativeResourcePath(faceLocation);
 	viewableText[0] += "\"";
 	return viewableText;
@@ -4692,12 +4692,12 @@ QStringList BaseEvent::ChangeHeroName::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Change Hero Name: Change ";
+	viewableText[0] += QCoreApplication::translate("Event", "Change Hero Name: Change ");
 	if (characterReferencedInVariable)
 		viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(characterID));
 	else
 		viewableText[0] += ProjectData::characterNames[characterID];
-	viewableText[0] += "\'s name to ";
+	viewableText[0] += QCoreApplication::translate("Event", "\'s name to ");
 	if (stringID == -1)
 		viewableText[0] += newName;
 	else
@@ -4947,134 +4947,134 @@ QStringList BaseEvent::ChangeImage::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Change Image: Set ";
+	viewableText[0] += QCoreApplication::translate("Event", "Change Image: Set ");
 	viewableText[0] += objectName;
-	viewableText[0] += " to ";
+	viewableText[0] += QCoreApplication::translate("Event", " to ");
 	if (imageType == MenuImage::TYPE_PARTYMEMBER)
 	{
-		viewableText[0] += "Party Member ";
+		viewableText[0] += QCoreApplication::translate("Event", "Party Member ");
 		if (imageLocation.partyMemberImage->memberID < 4)
 			viewableText[0] += QString::number(imageLocation.partyMemberImage->memberID + 1);
 		else
 			viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(imageLocation.partyMemberImage->memberID - 4));
-		viewableText[0] += "\'s ";
+		viewableText[0] += QCoreApplication::translate("Event", "\'s ");
 		if (imageLocation.partyMemberImage->graphic == MenuImage::GRAPHIC_FACE)
-			viewableText[0] += "Face Graphic";
+			viewableText[0] += QCoreApplication::translate("Event", "Face Graphic");
 		else if (imageLocation.partyMemberImage->graphic == MenuImage::GRAPHIC_MAPSPRITE)
 		{
-			viewableText[0] += "Map Sprite (";
+			viewableText[0] += QCoreApplication::translate("Event", "Map Sprite (");
 			viewableText[0] += QString("%1, ").arg(imageLocation.partyMemberImage->pose);
 			if (imageLocation.partyMemberImage->direction == 0)
-				viewableText[0] += "up)";
+				viewableText[0] += QCoreApplication::translate("Event", "up)");
 			else if (imageLocation.partyMemberImage->direction == 1)
-				viewableText[0] += "right)";
+				viewableText[0] += QCoreApplication::translate("Event", "right)");
 			else if (imageLocation.partyMemberImage->direction == 2)
-				viewableText[0] += "down)";
+				viewableText[0] += QCoreApplication::translate("Event", "down)");
 			else if (imageLocation.partyMemberImage->direction == 3)
-				viewableText[0] += "left)";
+				viewableText[0] += QCoreApplication::translate("Event", "left)");
 		}
 		else
-			viewableText[0] += "Battle Sprite (pose=" + QString::number(imageLocation.partyMemberImage->pose) + ")";
+			viewableText[0] += QCoreApplication::translate("Event", "Battle Sprite (pose=") + QString::number(imageLocation.partyMemberImage->pose) + ")";
 	}
 	else if (imageType == MenuImage::TYPE_CHARACTER)
 	{
-		viewableText[0] += "Character ";
+		viewableText[0] += QCoreApplication::translate("Event", "Character ");
 		if (imageLocation.characterImage->idIsReferencedInVariable)
 			viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(imageLocation.characterImage->characterID));
 		else
 			viewableText[0] += ProjectData::characterNames[imageLocation.characterImage->characterID];
-		viewableText[0] += "\'s ";
+		viewableText[0] += QCoreApplication::translate("Event", "\'s ");
 		if (imageLocation.characterImage->graphic == MenuImage::GRAPHIC_FACE)
-			viewableText[0] += "Face Graphic";
+			viewableText[0] += QCoreApplication::translate("Event", "Face Graphic");
 		else if (imageLocation.characterImage->graphic == MenuImage::GRAPHIC_MAPSPRITE)
 		{
-			viewableText[0] += "Map Sprite (";
+			viewableText[0] += QCoreApplication::translate("Event", "Map Sprite (");
 			viewableText[0] += QString("%1, ").arg(imageLocation.characterImage->pose);
 			if (imageLocation.characterImage->direction == 0)
-				viewableText[0] += "up)";
+				viewableText[0] += QCoreApplication::translate("Event", "up)");
 			else if (imageLocation.characterImage->direction == 1)
-				viewableText[0] += "right)";
+				viewableText[0] += QCoreApplication::translate("Event", "right)");
 			else if (imageLocation.characterImage->direction == 2)
-				viewableText[0] += "down)";
+				viewableText[0] += QCoreApplication::translate("Event", "down)");
 			else if (imageLocation.characterImage->direction == 3)
-				viewableText[0] += "left)";
+				viewableText[0] += QCoreApplication::translate("Event", "left)");
 		}
 		else
-			viewableText[0] += "Battle Sprite (pose=" + QString::number(imageLocation.characterImage->pose) + ")";
+			viewableText[0] += QCoreApplication::translate("Event", "Battle Sprite (pose=") + QString::number(imageLocation.characterImage->pose) + ")";
 	}
 	else if (imageType == MenuImage::TYPE_CLASS)
 	{
-		viewableText[0] += "Class ";
+		viewableText[0] += QCoreApplication::translate("Event", "Class ");
 		if (imageLocation.classImage->idIsReferencedInVariable)
 			viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(imageLocation.classImage->classID));
 		else
 			viewableText[0] += ProjectData::classNames[imageLocation.classImage->classID];
-		viewableText[0] += "\'s ";
+		viewableText[0] += QCoreApplication::translate("Event", "\'s ");
 		if (imageLocation.classImage->graphic == MenuImage::GRAPHIC_MAPSPRITE)
 		{
-			viewableText[0] += "Map Sprite (";
+			viewableText[0] += QCoreApplication::translate("Event", "Map Sprite (");
 			viewableText[0] += QString("%1, ").arg(imageLocation.classImage->pose);
 			if (imageLocation.classImage->direction == 0)
-				viewableText[0] += "up)";
+				viewableText[0] += QCoreApplication::translate("Event", "up)");
 			else if (imageLocation.classImage->direction == 1)
-				viewableText[0] += "right)";
+				viewableText[0] += QCoreApplication::translate("Event", "right)");
 			else if (imageLocation.classImage->direction == 2)
-				viewableText[0] += "down)";
+				viewableText[0] += QCoreApplication::translate("Event", "down)");
 			else if (imageLocation.classImage->direction == 3)
-				viewableText[0] += "left)";
+				viewableText[0] += QCoreApplication::translate("Event", "left)");
 		}
 		else
-			viewableText[0] += "Battle Sprite (pose=" + QString::number(imageLocation.classImage->pose) + ")";
+			viewableText[0] += QCoreApplication::translate("Event", "Battle Sprite (pose=") + QString::number(imageLocation.classImage->pose) + ")";
 	}
 	else if (imageType == MenuImage::TYPE_MONSTER)
 	{
-		viewableText[0] += "Monster ";
+		viewableText[0] += QCoreApplication::translate("Event", "Monster ");
 		if (imageLocation.monsterImage->idIsReferencedInVariable)
 			viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(imageLocation.monsterImage->monsterID));
 		else
 			viewableText[0] += ProjectData::monsterNames[imageLocation.monsterImage->monsterID];
-		viewableText[0] += "\'s sprite (pos=";
+		viewableText[0] += QCoreApplication::translate("Event", "\'s sprite (pos=");
 		viewableText[0] += QString::number(imageLocation.monsterImage->pose) + ")";
 	}
 	else if (imageType == MenuImage::TYPE_VEHICLE)
 	{
-		viewableText[0] += "Vehicle ";
+		viewableText[0] += QCoreApplication::translate("Event", "Vehicle ");
 		if (imageLocation.vehicleImage->idIsReferencedInVariable)
 			viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(imageLocation.vehicleImage->vehicleID));
 		else
 			viewableText[0] += ProjectData::vehicleNames[imageLocation.vehicleImage->vehicleID];
-		viewableText[0] += "\'s Map Sprite (";
+		viewableText[0] += QCoreApplication::translate("Event", "\'s Map Sprite (");
 		viewableText[0] += QString("%1, ").arg(imageLocation.vehicleImage->pose);
 		if (imageLocation.vehicleImage->direction == 0)
-			viewableText[0] += "up)";
+			viewableText[0] += QCoreApplication::translate("Event", "up)");
 		else if (imageLocation.vehicleImage->direction == 1)
-			viewableText[0] += "right)";
+			viewableText[0] += QCoreApplication::translate("Event", "right)");
 		else if (imageLocation.vehicleImage->direction == 2)
-			viewableText[0] += "down)";
+			viewableText[0] += QCoreApplication::translate("Event", "down)");
 		else if (imageLocation.vehicleImage->direction == 3)
-			viewableText[0] += "left)";
+			viewableText[0] += QCoreApplication::translate("Event", "left)");
 	}
 	else if (imageType == MenuImage::TYPE_TILE)
 	{
-		viewableText[0] += "Tile ";
+		viewableText[0] += QCoreApplication::translate("Event", "Tile ");
 		if (imageLocation.tileImage->idsReferencedInVariables)
 		{
-			viewableText[0] += "set=";
+			viewableText[0] += QCoreApplication::translate("Event", "set=");
 			viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(imageLocation.tileImage->tilesetID));
 			viewableText[0] += " tile=";
 			viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(imageLocation.tileImage->tileID));
 		}
 		else
-			viewableText[0] += QString("set=%1 tile=%2").arg(imageLocation.tileImage->tilesetID, 2, 16, QChar('0')).arg(imageLocation.tileImage->tileID, 2, 16, QChar('0'));
+			viewableText[0] += QString(QCoreApplication::translate("Event", "set=%1 tile=%2")).arg(imageLocation.tileImage->tilesetID, 2, 16, QChar('0')).arg(imageLocation.tileImage->tileID, 2, 16, QChar('0'));
 	}
 	else if (imageType == MenuImage::TYPE_FILE)
 	{
-		viewableText[0] += "File \"";
+		viewableText[0] += QCoreApplication::translate("Event", "File \"");
 		viewableText[0] += ProjectData::getRelativeResourcePath(*(imageLocation.fileLocation));
 		viewableText[0] += "\"";
 	}
 	if (saveSlotID > 0)
-		viewableText[0] += QString(" (SaveSlot=%1)").arg(saveSlotID);
+		viewableText[0] += QString(QCoreApplication::translate("Event", " (SaveSlot=%1)")).arg(saveSlotID);
 	return viewableText;
 }
 
@@ -5589,21 +5589,21 @@ QStringList BaseEvent::ChangeItemList::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Change Item List: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Change Item List: ");
 	viewableText[0] += objectName;
-	viewableText[0] += " to ";
+	viewableText[0] += QCoreApplication::translate("Event", " to ");
 	if (tableType == MenuItemTable::TYPE_ITEMS)
-		viewableText[0] += "Items";
+		viewableText[0] += QCoreApplication::translate("Event", "Items");
 	else if (tableType == MenuItemTable::TYPE_SKILLS)
-		viewableText[0] += "Skills";
+		viewableText[0] += QCoreApplication::translate("Event", "Skills");
 	else if (tableType == MenuItemTable::TYPE_EQUIPMENT)
-		viewableText[0] += "Available Equipment";
+		viewableText[0] += QCoreApplication::translate("Event", "Available Equipment");
 	else if (tableType == MenuItemTable::TYPE_CHARACTERS)
-		viewableText[0] += "Characters";
+		viewableText[0] += QCoreApplication::translate("Event", "Characters");
 	else if (tableType == MenuItemTable::TYPE_CLASSES)
-		viewableText[0] += "Classes";
+		viewableText[0] += QCoreApplication::translate("Event", "Classes");
 	else if (tableType == MenuItemTable::TYPE_MONSTERS)
-		viewableText[0] += "Monsters";
+		viewableText[0] += QCoreApplication::translate("Event", "Monsters");
 	return viewableText;
 }
 
@@ -5929,7 +5929,7 @@ QStringList BaseEvent::ChangeMoney::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Change Money: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Change Money: ");
 	if (changeToMake == INCREASE_MONEY)
 		viewableText[0] += "+";
 	else
@@ -6044,7 +6044,7 @@ QStringList BaseEvent::ChangeParallaxBackground::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Change Parallax Background: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Change Parallax Background: ");
 	viewableText[0] += QFileInfo(bgLocation).fileName();
 	return viewableText;
 }
@@ -6166,11 +6166,11 @@ QStringList BaseEvent::ChangeParty::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Change Party: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Change Party: ");
 	if (changeToMake == ADD_MEMBER)
-		viewableText[0] += "Add ";
+		viewableText[0] += QCoreApplication::translate("Event", "Add ");
 	else
-		viewableText[0] += "Remove ";
+		viewableText[0] += QCoreApplication::translate("Event", "Remove ");
 	if (characterReferencedInVariable)
 		viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(characterID));
 	else
@@ -6273,7 +6273,7 @@ QStringList BaseEvent::ChangeSelectedArea::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Change Selected Area: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Change Selected Area: ");
 	viewableText[0] += objectName;
 	return viewableText;
 }
@@ -6367,18 +6367,18 @@ QStringList BaseEvent::ChangeSkills::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Change Skills: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Change Skills: ");
 	if (target == ENTIRE_PARTY)
-		viewableText[0] += "Entire Party";
+		viewableText[0] += QCoreApplication::translate("Event", "Entire Party");
 	else if (target == SPECIFIC_CHARACTER)
 		viewableText[0] += ProjectData::characterNames[characterID];
 	else
 		viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(characterID));
 	viewableText[0] += " ";
 	if (operation == ADD_SKILL)
-		viewableText[0] += "Learns ";
+		viewableText[0] += QCoreApplication::translate("Event", "Learns ");
 	else
-		viewableText[0] += "Forgets ";
+		viewableText[0] += QCoreApplication::translate("Event", "Forgets ");
 	if (skillReferencedInVariable)
 		viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(skillID));
 	else
@@ -6552,19 +6552,19 @@ QStringList BaseEvent::ChangeSystemBGM::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Change System BGM: Set ";
+	viewableText[0] += QCoreApplication::translate("Event", "Change System BGM: Set ");
 	if (bgmToChange == ProjectData::BGM_TITLESCREEN)
-		viewableText[0] += "Title Screen to ";
+		viewableText[0] += QCoreApplication::translate("Event", "Title Screen to ");
 	else if (bgmToChange == ProjectData::BGM_BATTLE)
-		viewableText[0] += "Battle to ";
+		viewableText[0] += QCoreApplication::translate("Event", "Battle to ");
 	else if (bgmToChange == ProjectData::BGM_VICTORY)
-		viewableText[0] += "Victory to ";
+		viewableText[0] += QCoreApplication::translate("Event", "Victory to ");
 	else if (bgmToChange == ProjectData::BGM_INN)
-		viewableText[0] += "Inn to ";
+		viewableText[0] += QCoreApplication::translate("Event", "Inn to ");
 	else if (bgmToChange == ProjectData::BGM_GAMEOVER)
-		viewableText[0] += "Game Over to ";
+		viewableText[0] += QCoreApplication::translate("Event", "Game Over to ");
 	if (newBGM.location.isEmpty())
-		viewableText[0] += "(OFF)";
+		viewableText[0] += QCoreApplication::translate("Event", "(OFF)");
 	else
 		viewableText[0] += info.fileName();
 	return viewableText;
@@ -6753,25 +6753,25 @@ QStringList BaseEvent::ChangeSystemGraphics::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Change System Graphics: Set ";
+	viewableText[0] += QCoreApplication::translate("Event", "Change System Graphics: Set ");
 	if (graphicToChange == FRAME_BG)
-		viewableText[0] += "Frame Background to \"";
+		viewableText[0] += QCoreApplication::translate("Event", "Frame Background to \"");
 	else if (graphicToChange == FRAME_BORDER)
-		viewableText[0] += "Frame Border to \"";
+		viewableText[0] += QCoreApplication::translate("Event", "Frame Border to \"");
 	else if (graphicToChange == SELECTION_BORDER)
-		viewableText[0] += "Selection Border to \"";
+		viewableText[0] += QCoreApplication::translate("Event", "Selection Border to \"");
 	else if (graphicToChange == EQUIPMENT_INDICATORS)
-		viewableText[0] += "Equipment Indicators to \"";
+		viewableText[0] += QCoreApplication::translate("Event", "Equipment Indicators to \"");
 	else if (graphicToChange == MENU_BG)
-		viewableText[0] += "Menu Background to \"";
+		viewableText[0] += QCoreApplication::translate("Event", "Menu Background to \"");
 	else if (graphicToChange == SCROLL_ARROWS)
-		viewableText[0] += "Scroll Arrows to \"";
+		viewableText[0] += QCoreApplication::translate("Event", "Scroll Arrows to \"");
 	else if (graphicToChange == GRAPPLE_ARM)
-		viewableText[0] += "Grapple Arm to \"";
+		viewableText[0] += QCoreApplication::translate("Event", "Grapple Arm to \"");
 	else if (graphicToChange == GRAPPLE_HOOK)
-		viewableText[0] += "Grapple Hook to \"";
+		viewableText[0] += QCoreApplication::translate("Event", "Grapple Hook to \"");
 	else if (graphicToChange == TIMER_NUMBERS)
-		viewableText[0] += "Timer Numbers to \"";
+		viewableText[0] += QCoreApplication::translate("Event", "Timer Numbers to \"");
 	viewableText[0] += ProjectData::getRelativeResourcePath(newGraphicLocation);
 	viewableText[0] += "\"";
 	return viewableText;
@@ -6893,27 +6893,27 @@ QStringList BaseEvent::ChangeSystemSoundEffect::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Change System Sound Effect: Set ";
+	viewableText[0] += QCoreApplication::translate("Event", "Change System Sound Effect: Set ");
 	if (soundEffectToChange == ProjectData::SFX_CURSOR)
-		viewableText[0] += "Cursor to ";
+		viewableText[0] += QCoreApplication::translate("Event", "Cursor to ");
 	else if (soundEffectToChange == ProjectData::SFX_SELECTCHOICE)
-		viewableText[0] += "Select Choice to ";
+		viewableText[0] += QCoreApplication::translate("Event", "Select Choice to ");
 	else if (soundEffectToChange == ProjectData::SFX_BUZZER)
-		viewableText[0] += "Buzzer to ";
+		viewableText[0] += QCoreApplication::translate("Event", "Buzzer to ");
 	else if (soundEffectToChange == ProjectData::SFX_CANCEL)
-		viewableText[0] += "Cancel to ";
+		viewableText[0] += QCoreApplication::translate("Event", "Cancel to ");
 	else if (soundEffectToChange == ProjectData::SFX_BATTLETRANSITION)
-		viewableText[0] += "Battle Transition to ";
+		viewableText[0] += QCoreApplication::translate("Event", "Battle Transition to ");
 	else if (soundEffectToChange == ProjectData::SFX_FLEEBATTLE)
-		viewableText[0] += "Flee Battle to ";
+		viewableText[0] += QCoreApplication::translate("Event", "Flee Battle to ");
 	else if (soundEffectToChange == ProjectData::SFX_CHARACTERLEVELUP)
-		viewableText[0] += "Character Level Up to ";
+		viewableText[0] += QCoreApplication::translate("Event", "Character Level Up to ");
 	else if (soundEffectToChange == ProjectData::SFX_EVADEATTACK)
-		viewableText[0] += "Evade Attack to ";
+		viewableText[0] += QCoreApplication::translate("Event", "Evade Attack to ");
 	else if (soundEffectToChange == ProjectData::SFX_ITEMUSED)
-		viewableText[0] += "Item Used to ";
+		viewableText[0] += QCoreApplication::translate("Event", "Item Used to ");
 	if (newSoundEffect.location.isEmpty())
-		viewableText[0] += "(OFF)";
+		viewableText[0] += QCoreApplication::translate("Event", "(OFF)");
 	else
 		viewableText[0] += info.fileName();
 	return viewableText;
@@ -7329,9 +7329,9 @@ QStringList BaseEvent::ChangeText::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Change Text: Set ";
+	viewableText[0] += QCoreApplication::translate("Event", "Change Text: Set ");
 	viewableText[0] += objectName;
-	viewableText[0] += " to ";
+	viewableText[0] += QCoreApplication::translate("Event", " to ");
 	if (textType == MenuText::TYPE_PLAINTEXT)
 	{
 		viewableText[0] += "\"";
@@ -7340,188 +7340,188 @@ QStringList BaseEvent::ChangeText::getViewableText(int indent)
 	}
 	else if (textType == MenuText::TYPE_PARTYMEMBER)
 	{
-		viewableText[0] += "Party Member ";
+		viewableText[0] += QCoreApplication::translate("Event", "Party Member ");
 		if (textData.partyMemberText->memberID < 4)
 			viewableText[0] += QString::number(textData.partyMemberText->memberID + 1);
 		else
 			viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(textData.partyMemberText->memberID - 4));
-		viewableText[0] += "\'s ";
+		viewableText[0] += QCoreApplication::translate("Event", "\'s ");
 		if (textData.partyMemberText->textType == MenuText::CHARACTER_NAME)
-			viewableText[0] += "Name";
+			viewableText[0] += QCoreApplication::translate("Event", "Name");
 		else if (textData.partyMemberText->textType == MenuText::CHARACTER_CLASS)
-			viewableText[0] += "Class";
+			viewableText[0] += QCoreApplication::translate("Event", "Class");
 		else if (textData.partyMemberText->textType == MenuText::CHARACTER_CONDITION)
-			viewableText[0] += "Condition";
+			viewableText[0] += QCoreApplication::translate("Event", "Condition");
 		else if (textData.partyMemberText->textType == MenuText::CHARACTER_LEVEL)
-			viewableText[0] += "Level";
+			viewableText[0] += QCoreApplication::translate("Event", "Level");
 		else if (textData.partyMemberText->textType == MenuText::CHARACTER_HP)
-			viewableText[0] += "HP";
+			viewableText[0] += QCoreApplication::translate("Event", "HP");
 		else if (textData.partyMemberText->textType == MenuText::CHARACTER_MAXHP)
-			viewableText[0] += "Max HP";
+			viewableText[0] += QCoreApplication::translate("Event", "Max HP");
 		else if (textData.partyMemberText->textType == MenuText::CHARACTER_MP)
-			viewableText[0] += "MP";
+			viewableText[0] += QCoreApplication::translate("Event", "MP");
 		else if (textData.partyMemberText->textType == MenuText::CHARACTER_MAXMP)
-			viewableText[0] += "Max MP";
+			viewableText[0] += QCoreApplication::translate("Event", "Max MP");
 		else if (textData.partyMemberText->textType == MenuText::CHARACTER_EXPERIENCE)
-			viewableText[0] += "Experience";
+			viewableText[0] += QCoreApplication::translate("Event", "Experience");
 		else if (textData.partyMemberText->textType == MenuText::CHARACTER_EXPERIENCETONEXTLEVEL)
-			viewableText[0] += "Experience To Next Level";
+			viewableText[0] += QCoreApplication::translate("Event", "Experience To Next Level");
 		else if (textData.partyMemberText->textType == MenuText::CHARACTER_BASEATTACK)
-			viewableText[0] += "Base Attack";
+			viewableText[0] += QCoreApplication::translate("Event", "Base Attack");
 		else if (textData.partyMemberText->textType == MenuText::CHARACTER_TOTALATTACK)
-			viewableText[0] += "Total Attack";
+			viewableText[0] += QCoreApplication::translate("Event", "Total Attack");
 		else if (textData.partyMemberText->textType == MenuText::CHARACTER_BASEDEFENSE)
-			viewableText[0] += "Base Defense";
+			viewableText[0] += QCoreApplication::translate("Event", "Base Defense");
 		else if (textData.partyMemberText->textType == MenuText::CHARACTER_TOTALDEFENSE)
-			viewableText[0] += "Total Defense";
+			viewableText[0] += QCoreApplication::translate("Event", "Total Defense");
 		else if (textData.partyMemberText->textType == MenuText::CHARACTER_BASEWISDOM)
-			viewableText[0] += "Base Wisdom";
+			viewableText[0] += QCoreApplication::translate("Event", "Base Wisdom");
 		else if (textData.partyMemberText->textType == MenuText::CHARACTER_TOTALWISDOM)
-			viewableText[0] += "Total Wisdom";
+			viewableText[0] += QCoreApplication::translate("Event", "Total Wisdom");
 		else if (textData.partyMemberText->textType == MenuText::CHARACTER_BASEAGILITY)
-			viewableText[0] += "Base Agility";
+			viewableText[0] += QCoreApplication::translate("Event", "Base Agility");
 		else if (textData.partyMemberText->textType == MenuText::CHARACTER_TOTALAGILITY)
-			viewableText[0] += "Total Agility";
+			viewableText[0] += QCoreApplication::translate("Event", "Total Agility");
 		else if (textData.partyMemberText->textType == MenuText::CHARACTER_EQUIPPEDWEAPON)
-			viewableText[0] += "Equipped Weapon\'s ";
+			viewableText[0] += QCoreApplication::translate("Event", "Equipped Weapon\'s ");
 		else if (textData.partyMemberText->textType == MenuText::CHARACTER_EQUIPPEDSHIELD)
-			viewableText[0] += "Equipped Shield\'s ";
+			viewableText[0] += QCoreApplication::translate("Event", "Equipped Shield\'s ");
 		else if (textData.partyMemberText->textType == MenuText::CHARACTER_EQUIPPEDARMOR)
-			viewableText[0] += "Equipped Armor\'s ";
+			viewableText[0] += QCoreApplication::translate("Event", "Equipped Armor\'s ");
 		else if (textData.partyMemberText->textType == MenuText::CHARACTER_EQUIPPEDHELMET)
-			viewableText[0] += "Equipped Helmet\'s ";
+			viewableText[0] += QCoreApplication::translate("Event", "Equipped Helmet\'s ");
 		else if (textData.partyMemberText->textType == MenuText::CHARACTER_EQUIPPEDACCESSORY)
-			viewableText[0] += "Equipped Accessory\'s ";
+			viewableText[0] += QCoreApplication::translate("Event", "Equipped Accessory\'s ");
 		if (textData.partyMemberText->textType >= MenuText::CHARACTER_EQUIPPEDWEAPON && textData.partyMemberText->textType <= MenuText::CHARACTER_EQUIPPEDACCESSORY)
 		{
 			if (textData.partyMemberText->equipmentTextType == MenuText::EQUIPMENT_NAME)
-				viewableText[0] += "Name";
+				viewableText[0] += QCoreApplication::translate("Event", "Name");
 			else if (textData.partyMemberText->equipmentTextType == MenuText::EQUIPMENT_DESCRIPTION)
-				viewableText[0] += "Description";
+				viewableText[0] += QCoreApplication::translate("Event", "Description");
 			else if (textData.partyMemberText->equipmentTextType == MenuText::EQUIPMENT_ATTACK)
-				viewableText[0] += "Attack";
+				viewableText[0] += QCoreApplication::translate("Event", "Attack");
 			else if (textData.partyMemberText->equipmentTextType == MenuText::EQUIPMENT_DEFENSE)
-				viewableText[0] += "Defense";
+				viewableText[0] += QCoreApplication::translate("Event", "Defense");
 			else if (textData.partyMemberText->equipmentTextType == MenuText::EQUIPMENT_WISDOM)
-				viewableText[0] += "Wisdom";
+				viewableText[0] += QCoreApplication::translate("Event", "Wisdom");
 			else if (textData.partyMemberText->equipmentTextType == MenuText::EQUIPMENT_AGILITY)
-				viewableText[0] += "Agility";
+				viewableText[0] += QCoreApplication::translate("Event", "Agility");
 		}
 	}
 	else if (textType == MenuText::TYPE_MONSTER)
 	{
-		viewableText[0] += "Monster ";
+		viewableText[0] += QCoreApplication::translate("Event", "Monster ");
 		if (textData.monsterText->idIsReferencedInVariable)
 			viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(textData.monsterText->monsterID));
 		else
 			viewableText[0] += ProjectData::monsterNames[textData.monsterText->monsterID];
-		viewableText[0] += "\'s ";
+		viewableText[0] += QCoreApplication::translate("Event", "\'s ");
 		if (textData.monsterText->textType == MenuText::MONSTER_NAME)
-			viewableText[0] += "Name";
+			viewableText[0] += QCoreApplication::translate("Event", "Name");
 		else if (textData.monsterText->textType == MenuText::MONSTER_MONEY)
-			viewableText[0] += "Money";
+			viewableText[0] += QCoreApplication::translate("Event", "Money");
 		else if (textData.monsterText->textType == MenuText::MONSTER_HP)
-			viewableText[0] += "HP";
+			viewableText[0] += QCoreApplication::translate("Event", "HP");
 		else if (textData.monsterText->textType == MenuText::MONSTER_MP)
-			viewableText[0] += "MP";
+			viewableText[0] += QCoreApplication::translate("Event", "MP");
 		else if (textData.monsterText->textType == MenuText::MONSTER_ATTACK)
-			viewableText[0] += "Attack";
+			viewableText[0] += QCoreApplication::translate("Event", "Attack");
 		else if (textData.monsterText->textType == MenuText::MONSTER_DEFENSE)
-			viewableText[0] += "Defense";
+			viewableText[0] += QCoreApplication::translate("Event", "Defense");
 		else if (textData.monsterText->textType == MenuText::MONSTER_WISDOM)
-			viewableText[0] += "Wisdom";
+			viewableText[0] += QCoreApplication::translate("Event", "Wisdom");
 		else if (textData.monsterText->textType == MenuText::MONSTER_AGILITY)
-			viewableText[0] += "Agility";
+			viewableText[0] += QCoreApplication::translate("Event", "Agility");
 		else if (textData.monsterText->textType == MenuText::MONSTER_STRONGAGAINST)
-			viewableText[0] += "Strengths";
+			viewableText[0] += QCoreApplication::translate("Event", "Strengths");
 		else if (textData.monsterText->textType == MenuText::MONSTER_WEAKAGAINST)
-			viewableText[0] += "Weaknesses";
+			viewableText[0] += QCoreApplication::translate("Event", "Weaknesses");
 		else if (textData.monsterText->textType == MenuText::MONSTER_EXPERIENCE)
-			viewableText[0] += "Experience";
+			viewableText[0] += QCoreApplication::translate("Event", "Experience");
 	}
 	else if (textType == MenuText::TYPE_ITEM)
 	{
-		viewableText[0] += "Item ";
+		viewableText[0] += QCoreApplication::translate("Event", "Item ");
 		if (textData.itemText->idIsReferencedInVariable)
 			viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(textData.itemText->itemID));
 		else
 			viewableText[0] += ProjectData::itemNames[textData.itemText->itemID];
-		viewableText[0] += "\'s ";
+		viewableText[0] += QCoreApplication::translate("Event", "\'s ");
 		if (textData.itemText->textType == MenuText::ITEM_NAME)
-			viewableText[0] += "Name";
+			viewableText[0] += QCoreApplication::translate("Event", "Name");
 		else if (textData.itemText->textType == MenuText::ITEM_DESCRIPTION)
-			viewableText[0] += "Description";
+			viewableText[0] += QCoreApplication::translate("Event", "Description");
 		else if (textData.itemText->textType == MenuText::ITEM_PRICE)
-			viewableText[0] += "Price";
+			viewableText[0] += QCoreApplication::translate("Event", "Price");
 	}
 	else if (textType == MenuText::TYPE_CHARACTER)
 	{
-		viewableText[0] += "Character ";
+		viewableText[0] += QCoreApplication::translate("Event", "Character ");
 		if (textData.characterText->idIsReferencedInVariable)
 			viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(textData.characterText->characterID));
 		else
 			viewableText[0] += ProjectData::characterNames[textData.characterText->characterID];
-		viewableText[0] += "\'s ";
+		viewableText[0] += QCoreApplication::translate("Event", "\'s ");
 		if (textData.characterText->textType == MenuText::CHARACTER_NAME)
-			viewableText[0] += "Name";
+			viewableText[0] += QCoreApplication::translate("Event", "Name");
 		else if (textData.characterText->textType == MenuText::CHARACTER_CLASS)
-			viewableText[0] += "Class";
+			viewableText[0] += QCoreApplication::translate("Event", "Class");
 		else if (textData.characterText->textType == MenuText::CHARACTER_CONDITION)
-			viewableText[0] += "Condition";
+			viewableText[0] += QCoreApplication::translate("Event", "Condition");
 		else if (textData.characterText->textType == MenuText::CHARACTER_LEVEL)
-			viewableText[0] += "Level";
+			viewableText[0] += QCoreApplication::translate("Event", "Level");
 		else if (textData.characterText->textType == MenuText::CHARACTER_HP)
-			viewableText[0] += "HP";
+			viewableText[0] += QCoreApplication::translate("Event", "HP");
 		else if (textData.characterText->textType == MenuText::CHARACTER_MAXHP)
-			viewableText[0] += "Max HP";
+			viewableText[0] += QCoreApplication::translate("Event", "Max HP");
 		else if (textData.characterText->textType == MenuText::CHARACTER_MP)
-			viewableText[0] += "MP";
+			viewableText[0] += QCoreApplication::translate("Event", "MP");
 		else if (textData.characterText->textType == MenuText::CHARACTER_MAXMP)
-			viewableText[0] += "Max MP";
+			viewableText[0] += QCoreApplication::translate("Event", "Max MP");
 		else if (textData.characterText->textType == MenuText::CHARACTER_EXPERIENCE)
-			viewableText[0] += "Experience";
+			viewableText[0] += QCoreApplication::translate("Event", "Experience");
 		else if (textData.characterText->textType == MenuText::CHARACTER_EXPERIENCETONEXTLEVEL)
-			viewableText[0] += "Experience To Next Level";
+			viewableText[0] += QCoreApplication::translate("Event", "Experience To Next Level");
 		else if (textData.characterText->textType == MenuText::CHARACTER_BASEATTACK)
-			viewableText[0] += "Base Attack";
+			viewableText[0] += QCoreApplication::translate("Event", "Base Attack");
 		else if (textData.characterText->textType == MenuText::CHARACTER_TOTALATTACK)
-			viewableText[0] += "Total Attack";
+			viewableText[0] += QCoreApplication::translate("Event", "Total Attack");
 		else if (textData.characterText->textType == MenuText::CHARACTER_BASEDEFENSE)
-			viewableText[0] += "Base Defense";
+			viewableText[0] += QCoreApplication::translate("Event", "Base Defense");
 		else if (textData.characterText->textType == MenuText::CHARACTER_TOTALDEFENSE)
-			viewableText[0] += "Total Defense";
+			viewableText[0] += QCoreApplication::translate("Event", "Total Defense");
 		else if (textData.characterText->textType == MenuText::CHARACTER_BASEWISDOM)
-			viewableText[0] += "Base Wisdom";
+			viewableText[0] += QCoreApplication::translate("Event", "Base Wisdom");
 		else if (textData.characterText->textType == MenuText::CHARACTER_TOTALWISDOM)
-			viewableText[0] += "Total Wisdom";
+			viewableText[0] += QCoreApplication::translate("Event", "Total Wisdom");
 		else if (textData.characterText->textType == MenuText::CHARACTER_BASEAGILITY)
-			viewableText[0] += "Base Agility";
+			viewableText[0] += QCoreApplication::translate("Event", "Base Agility");
 		else if (textData.characterText->textType == MenuText::CHARACTER_TOTALAGILITY)
-			viewableText[0] += "Total Agility";
+			viewableText[0] += QCoreApplication::translate("Event", "Total Agility");
 		else if (textData.characterText->textType == MenuText::CHARACTER_EQUIPPEDWEAPON)
-			viewableText[0] += "Equipped Weapon\'s ";
+			viewableText[0] += QCoreApplication::translate("Event", "Equipped Weapon\'s ");
 		else if (textData.characterText->textType == MenuText::CHARACTER_EQUIPPEDSHIELD)
-			viewableText[0] += "Equipped Shield\'s ";
+			viewableText[0] += QCoreApplication::translate("Event", "Equipped Shield\'s ");
 		else if (textData.characterText->textType == MenuText::CHARACTER_EQUIPPEDARMOR)
-			viewableText[0] += "Equipped Armor\'s ";
+			viewableText[0] += QCoreApplication::translate("Event", "Equipped Armor\'s ");
 		else if (textData.characterText->textType == MenuText::CHARACTER_EQUIPPEDHELMET)
-			viewableText[0] += "Equipped Helmet\'s ";
+			viewableText[0] += QCoreApplication::translate("Event", "Equipped Helmet\'s ");
 		else if (textData.characterText->textType == MenuText::CHARACTER_EQUIPPEDACCESSORY)
-			viewableText[0] += "Equipped Accessory\'s ";
+			viewableText[0] += QCoreApplication::translate("Event", "Equipped Accessory\'s ");
 		if (textData.characterText->textType >= MenuText::CHARACTER_EQUIPPEDWEAPON && textData.characterText->textType <= MenuText::CHARACTER_EQUIPPEDACCESSORY)
 		{
 			if (textData.characterText->equipmentTextType == MenuText::EQUIPMENT_NAME)
-				viewableText[0] += "Name";
+				viewableText[0] += QCoreApplication::translate("Event", "Name");
 			else if (textData.characterText->equipmentTextType == MenuText::EQUIPMENT_DESCRIPTION)
-				viewableText[0] += "Description";
+				viewableText[0] += QCoreApplication::translate("Event", "Description");
 			else if (textData.characterText->equipmentTextType == MenuText::EQUIPMENT_ATTACK)
-				viewableText[0] += "Attack";
+				viewableText[0] += QCoreApplication::translate("Event", "Attack");
 			else if (textData.characterText->equipmentTextType == MenuText::EQUIPMENT_DEFENSE)
-				viewableText[0] += "Defense";
+				viewableText[0] += QCoreApplication::translate("Event", "Defense");
 			else if (textData.characterText->equipmentTextType == MenuText::EQUIPMENT_WISDOM)
-				viewableText[0] += "Wisdom";
+				viewableText[0] += QCoreApplication::translate("Event", "Wisdom");
 			else if (textData.characterText->equipmentTextType == MenuText::EQUIPMENT_AGILITY)
-				viewableText[0] += "Agility";
+				viewableText[0] += QCoreApplication::translate("Event", "Agility");
 		}
 	}
 	else if (textType == MenuText::TYPE_VARIABLE)
@@ -7529,9 +7529,9 @@ QStringList BaseEvent::ChangeText::getViewableText(int indent)
 	else if (textType == MenuText::TYPE_SWITCH)
 	{
 		viewableText[0] += QString("string[%1]").arg(ProjectData::switchVariableIdToString(textData.switchText->switchID));
-		viewableText[0] += " On=\"";
+		viewableText[0] += QCoreApplication::translate("Event", " On=\"");
 		viewableText[0] += textData.switchText->onText;
-		viewableText[0] += "\" Off=\"";
+		viewableText[0] += QCoreApplication::translate("Event", "\" Off=\"");
 		viewableText[0] += textData.switchText->offText;
 		viewableText[0] += "\"";
 	}
@@ -7539,154 +7539,154 @@ QStringList BaseEvent::ChangeText::getViewableText(int indent)
 	{
 		if (textData.stringText->systemString)
 		{
-			viewableText[0] += "System String (";
+			viewableText[0] += QCoreApplication::translate("Event", "System String (");
 			if (textData.stringText->stringID == ProjectData::STRING_BATTLEMSG_BEGIN)
-				viewableText[0] += "Battle Message: Begin";
+				viewableText[0] += QCoreApplication::translate("Event", "Battle Message: Begin");
 			else if (textData.stringText->stringID == ProjectData::STRING_BATTLEMSG_INITIATIVE)
-				viewableText[0] += "Battle Message: Initiative";
+				viewableText[0] += QCoreApplication::translate("Event", "Battle Message: Initiative");
 			else if (textData.stringText->stringID == ProjectData::STRING_BATTLEMSG_MISS)
-				viewableText[0] += "Battle Message: Miss";
+				viewableText[0] += QCoreApplication::translate("Event", "Battle Message: Miss");
 			else if (textData.stringText->stringID == ProjectData::STRING_BATTLEMSG_FAILESCAPE)
-				viewableText[0] += "Battle Message: Failed Escape";
+				viewableText[0] += QCoreApplication::translate("Event", "Battle Message: Failed Escape");
 			else if (textData.stringText->stringID == ProjectData::STRING_BATTLEMSG_VICTORY)
-				viewableText[0] += "Battle Message: Victory";
+				viewableText[0] += QCoreApplication::translate("Event", "Battle Message: Victory");
 			else if (textData.stringText->stringID == ProjectData::STRING_BATTLEMSG_DEFEAT)
-				viewableText[0] += "Battle Message: Defeat";
+				viewableText[0] += QCoreApplication::translate("Event", "Battle Message: Defeat");
 			else if (textData.stringText->stringID == ProjectData::STRING_BATTLEMSG_EXPERIENCEGAIN)
-				viewableText[0] += "Battle Message: Experience Gained";
+				viewableText[0] += QCoreApplication::translate("Event", "Battle Message: Experience Gained");
 			else if (textData.stringText->stringID == ProjectData::STRING_BATTLEMSG_MONEYGAIN)
-				viewableText[0] += "Battle Message: Money Gained";
+				viewableText[0] += QCoreApplication::translate("Event", "Battle Message: Money Gained");
 			else if (textData.stringText->stringID == ProjectData::STRING_BATTLEMSG_ITEMGAIN)
-				viewableText[0] += "Battle Message: Item Gained";
+				viewableText[0] += QCoreApplication::translate("Event", "Battle Message: Item Gained");
 			else if (textData.stringText->stringID == ProjectData::STRING_LEVELUP)
-				viewableText[0] += "Level Up";
+				viewableText[0] += QCoreApplication::translate("Event", "Level Up");
 			else if (textData.stringText->stringID == ProjectData::STRING_SKILLLEARNED)
-				viewableText[0] += "Skill Learned";
+				viewableText[0] += QCoreApplication::translate("Event", "Skill Learned");
 			else if (textData.stringText->stringID == ProjectData::STRING_SHOPMSG_GREETING)
-				viewableText[0] += "Shop Message: Greeting";
+				viewableText[0] += QCoreApplication::translate("Event", "Shop Message: Greeting");
 			else if (textData.stringText->stringID == ProjectData::STRING_SHOPMSG_AFTERFIRSTTRANSACTION)
-				viewableText[0] += "Shop Message: After First Transaction";
+				viewableText[0] += QCoreApplication::translate("Event", "Shop Message: After First Transaction");
 			else if (textData.stringText->stringID == ProjectData::STRING_SHOPMSG_BUY)
-				viewableText[0] += "Shop Message: Buy";
+				viewableText[0] += QCoreApplication::translate("Event", "Shop Message: Buy");
 			else if (textData.stringText->stringID == ProjectData::STRING_SHOPMSG_SELL)
-				viewableText[0] += "Shop Message: Sell";
+				viewableText[0] += QCoreApplication::translate("Event", "Shop Message: Sell");
 			else if (textData.stringText->stringID == ProjectData::STRING_SHOPMSG_DONE)
-				viewableText[0] += "Shop Message: Done";
+				viewableText[0] += QCoreApplication::translate("Event", "Shop Message: Done");
 			else if (textData.stringText->stringID == ProjectData::STRING_SHOPMSG_BUYITEM)
-				viewableText[0] += "Shop Message: Buy Item";
+				viewableText[0] += QCoreApplication::translate("Event", "Shop Message: Buy Item");
 			else if (textData.stringText->stringID == ProjectData::STRING_SHOPMSG_BUYHOWMANY)
-				viewableText[0] += "Shop Message: Buy How Many";
+				viewableText[0] += QCoreApplication::translate("Event", "Shop Message: Buy How Many");
 			else if (textData.stringText->stringID == ProjectData::STRING_SHOPMSG_BUYCOMPLETE)
-				viewableText[0] += "Shop Message: Buy Complete";
+				viewableText[0] += QCoreApplication::translate("Event", "Shop Message: Buy Complete");
 			else if (textData.stringText->stringID == ProjectData::STRING_SHOPMSG_SELLITEM)
-				viewableText[0] += "Shop Message: Sell Item";
+				viewableText[0] += QCoreApplication::translate("Event", "Shop Message: Sell Item");
 			else if (textData.stringText->stringID == ProjectData::STRING_SHOPMSG_SELLHOWMANY)
-				viewableText[0] += "Shop Message: Sell How Many";
+				viewableText[0] += QCoreApplication::translate("Event", "Shop Message: Sell How Many");
 			else if (textData.stringText->stringID == ProjectData::STRING_SHOPMSG_SELLCOMPLETE)
-				viewableText[0] += "Shop Message: Sell Complete";
+				viewableText[0] += QCoreApplication::translate("Event", "Shop Message: Sell Complete");
 			else if (textData.stringText->stringID == ProjectData::STRING_INNMSG_PRICEINTRO)
-				viewableText[0] += "Inn Message: Price Intro";
+				viewableText[0] += QCoreApplication::translate("Event", "Inn Message: Price Intro");
 			else if (textData.stringText->stringID == ProjectData::STRING_INNMSG_ACCEPTINQUIRY)
-				viewableText[0] += "Inn Message: Accept Inquiry";
+				viewableText[0] += QCoreApplication::translate("Event", "Inn Message: Accept Inquiry");
 			else if (textData.stringText->stringID == ProjectData::STRING_INNMSG_ACCEPT)
-				viewableText[0] += "Inn Message: Accept";
+				viewableText[0] += QCoreApplication::translate("Event", "Inn Message: Accept");
 			else if (textData.stringText->stringID == ProjectData::STRING_INNMSG_DECLINE)
-				viewableText[0] += "Inn Message: Decline";
+				viewableText[0] += QCoreApplication::translate("Event", "Inn Message: Decline");
 			else if (textData.stringText->stringID == ProjectData::STRING_OTHER_ITEMSPOSSESSED)
-				viewableText[0] += "Other: Items Possessed";
+				viewableText[0] += QCoreApplication::translate("Event", "Other: Items Possessed");
 			else if (textData.stringText->stringID == ProjectData::STRING_OTHER_ITEMSEQUIPPED)
-				viewableText[0] += "Other: Items Equipped";
+				viewableText[0] += QCoreApplication::translate("Event", "Other: Items Equipped");
 			else if (textData.stringText->stringID == ProjectData::STRING_OTHER_CURRENCY)
-				viewableText[0] += "Other: Currency";
+				viewableText[0] += QCoreApplication::translate("Event", "Other: Currency");
 			else if (textData.stringText->stringID == ProjectData::STRING_STATSANDEQUIP_LEVEL)
-				viewableText[0] += "Stat: Level";
+				viewableText[0] += QCoreApplication::translate("Event", "Stat: Level");
 			else if (textData.stringText->stringID == ProjectData::STRING_STATSANDEQUIP_LEVELSHORT)
-				viewableText[0] += "Stat: Level short form";
+				viewableText[0] += QCoreApplication::translate("Event", "Stat: Level short form");
 			else if (textData.stringText->stringID == ProjectData::STRING_STATSANDEQUIP_HP)
-				viewableText[0] += "Stat: HP";
+				viewableText[0] += QCoreApplication::translate("Event", "Stat: HP");
 			else if (textData.stringText->stringID == ProjectData::STRING_STATSANDEQUIP_HPSHORT)
-				viewableText[0] += "Stat: HP short form";
+				viewableText[0] += QCoreApplication::translate("Event", "Stat: HP short form");
 			else if (textData.stringText->stringID == ProjectData::STRING_STATSANDEQUIP_MP)
-				viewableText[0] += "Stat: MP";
+				viewableText[0] += QCoreApplication::translate("Event", "Stat: MP");
 			else if (textData.stringText->stringID == ProjectData::STRING_STATSANDEQUIP_MPSHORT)
-				viewableText[0] += "Stat: MP short form";
+				viewableText[0] += QCoreApplication::translate("Event", "Stat: MP short form");
 			else if (textData.stringText->stringID == ProjectData::STRING_STATSANDEQUIP_NORMALSTATUS)
-				viewableText[0] += "Stat: Normal Status";
+				viewableText[0] += QCoreApplication::translate("Event", "Stat: Normal Status");
 			else if (textData.stringText->stringID == ProjectData::STRING_STATSANDEQUIP_EXPERIENCE)
-				viewableText[0] += "Stat: Experience";
+				viewableText[0] += QCoreApplication::translate("Event", "Stat: Experience");
 			else if (textData.stringText->stringID == ProjectData::STRING_STATSANDEQUIP_ATTACK)
-				viewableText[0] += "Stat: Attack";
+				viewableText[0] += QCoreApplication::translate("Event", "Stat: Attack");
 			else if (textData.stringText->stringID == ProjectData::STRING_STATSANDEQUIP_DEFENSE)
-				viewableText[0] += "Stat: Defense";
+				viewableText[0] += QCoreApplication::translate("Event", "Stat: Defense");
 			else if (textData.stringText->stringID == ProjectData::STRING_STATSANDEQUIP_WISDOM)
-				viewableText[0] += "Stat: Wisdom";
+				viewableText[0] += QCoreApplication::translate("Event", "Stat: Wisdom");
 			else if (textData.stringText->stringID == ProjectData::STRING_STATSANDEQUIP_AGILITY)
-				viewableText[0] += "Stat: Agility";
+				viewableText[0] += QCoreApplication::translate("Event", "Stat: Agility");
 			else if (textData.stringText->stringID == ProjectData::STRING_STATSANDEQUIP_MPUSED)
-				viewableText[0] += "Equipment: MP Used";
+				viewableText[0] += QCoreApplication::translate("Event", "Equipment: MP Used");
 			else if (textData.stringText->stringID == ProjectData::STRING_STATSANDEQUIP_WEAPON)
-				viewableText[0] += "Equipment: Weapon";
+				viewableText[0] += QCoreApplication::translate("Event", "Equipment: Weapon");
 			else if (textData.stringText->stringID == ProjectData::STRING_STATSANDEQUIP_SHIELD)
-				viewableText[0] += "Equipment: Shield";
+				viewableText[0] += QCoreApplication::translate("Event", "Equipment: Shield");
 			else if (textData.stringText->stringID == ProjectData::STRING_STATSANDEQUIP_ARMOR)
-				viewableText[0] += "Equipment: Armor";
+				viewableText[0] += QCoreApplication::translate("Event", "Equipment: Armor");
 			else if (textData.stringText->stringID == ProjectData::STRING_STATSANDEQUIP_HELMET)
-				viewableText[0] += "Equipment: Helmet";
+				viewableText[0] += QCoreApplication::translate("Event", "Equipment: Helmet");
 			else if (textData.stringText->stringID == ProjectData::STRING_STATSANDEQUIP_ACCESSORY)
-				viewableText[0] += "Equipment: Accessory";
+				viewableText[0] += QCoreApplication::translate("Event", "Equipment: Accessory");
 			else if (textData.stringText->stringID == ProjectData::STRING_COMMAND_FIGHT)
-				viewableText[0] += "Command: Fight";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: Fight");
 			else if (textData.stringText->stringID == ProjectData::STRING_COMMAND_AUTOFIGHT)
-				viewableText[0] += "Command: Auto-Fight";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: Auto-Fight");
 			else if (textData.stringText->stringID == ProjectData::STRING_COMMAND_ESCAPE)
-				viewableText[0] += "Command: Escape";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: Escape");
 			else if (textData.stringText->stringID == ProjectData::STRING_COMMAND_ITEM)
-				viewableText[0] += "Command: Item";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: Item");
 			else if (textData.stringText->stringID == ProjectData::STRING_COMMAND_SKILL)
-				viewableText[0] += "Command: Skill";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: Skill");
 			else if (textData.stringText->stringID == ProjectData::STRING_COMMAND_EQUIP)
-				viewableText[0] += "Command: Equip";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: Equip");
 			else if (textData.stringText->stringID == ProjectData::STRING_COMMAND_SAVE)
-				viewableText[0] += "Command: Save";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: Save");
 			else if (textData.stringText->stringID == ProjectData::STRING_COMMAND_QUIT)
-				viewableText[0] += "Command: Quit";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: Quit");
 			else if (textData.stringText->stringID == ProjectData::STRING_COMMAND_STATUS)
-				viewableText[0] += "Command: Status";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: Status");
 			else if (textData.stringText->stringID == ProjectData::STRING_COMMAND_ROW)
-				viewableText[0] += "Command: Row";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: Row");
 			else if (textData.stringText->stringID == ProjectData::STRING_COMMAND_ORDER)
-				viewableText[0] += "Command: Order";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: Order");
 			else if (textData.stringText->stringID == ProjectData::STRING_COMMAND_NEWGAME)
-				viewableText[0] += "Command: New Game";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: New Game");
 			else if (textData.stringText->stringID == ProjectData::STRING_COMMAND_LOADGAME)
-				viewableText[0] += "Command: Load Game";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: Load Game");
 			else if (textData.stringText->stringID == ProjectData::STRING_COMMAND_ENDGAME)
-				viewableText[0] += "Command: End Game";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: End Game");
 			else if (textData.stringText->stringID == ProjectData::STRING_COMMAND_WAITON)
-				viewableText[0] += "Command: Wait ON";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: Wait ON");
 			else if (textData.stringText->stringID == ProjectData::STRING_COMMAND_WAITOFF)
-				viewableText[0] += "Command: Wait OFF";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: Wait OFF");
 			else if (textData.stringText->stringID == ProjectData::STRING_SAVEQUITSCREENMSG_SAVESLOT)
-				viewableText[0] += "Save/Quit: Save Slot";
+				viewableText[0] += QCoreApplication::translate("Event", "Save/Quit: Save Slot");
 			else if (textData.stringText->stringID == ProjectData::STRING_SAVEQUITSCREENMSG_LOADSLOT)
-				viewableText[0] += "Save/Quit: Load Slot";
+				viewableText[0] += QCoreApplication::translate("Event", "Save/Quit: Load Slot");
 			else if (textData.stringText->stringID == ProjectData::STRING_SAVEQUITSCREENMSG_CONFIRMQUIT)
-				viewableText[0] += "Save/Quit: Confirm Quit";
+				viewableText[0] += QCoreApplication::translate("Event", "Save/Quit: Confirm Quit");
 			else if (textData.stringText->stringID == ProjectData::STRING_SAVEQUITSCREENMSG_YES)
-				viewableText[0] += "Save/Quit: Yes";
+				viewableText[0] += QCoreApplication::translate("Event", "Save/Quit: Yes");
 			else if (textData.stringText->stringID == ProjectData::STRING_SAVEQUITSCREENMSG_NO)
-				viewableText[0] += "Save/Quit: No";
+				viewableText[0] += QCoreApplication::translate("Event", "Save/Quit: No");
 			else if (textData.stringText->stringID == ProjectData::STRING_MISC_PARTYSMONEY)
-				viewableText[0] += "Misc: Party\'s Money";
+				viewableText[0] += QCoreApplication::translate("Event", "Misc: Party\'s Money");
 			else if (textData.stringText->stringID == ProjectData::STRING_MISC_TOTALTIMEPLAYED)
-				viewableText[0] += "Misc: Total Time Played";
+				viewableText[0] += QCoreApplication::translate("Event", "Misc: Total Time Played");
 			viewableText[0] += ")";
 		}
 		else
 			viewableText[0] += QString("string[%1]").arg(ProjectData::stringVariableIdToString(textData.stringText->stringID));
 	}
 	if (saveSlotID > 0)
-		viewableText[0] += QString(" (SaveSlot=%1)").arg(saveSlotID);
+		viewableText[0] += QString(QCoreApplication::translate("Event", " (SaveSlot=%1)")).arg(saveSlotID);
 	return viewableText;
 }
 
@@ -8255,7 +8255,7 @@ QStringList BaseEvent::ChangeVehicleGraphic::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Change Vehicle Graphic: vehicle=";
+	viewableText[0] += QCoreApplication::translate("Event", "Change Vehicle Graphic: vehicle=");
 	if (vehicleReferencedInVariable)
 		viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(vehicleID));
 	else
@@ -8376,9 +8376,9 @@ QStringList BaseEvent::CompleteHealing::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Complete Healing: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Complete Healing: ");
 	if (target == ENTIRE_PARTY)
-		viewableText[0] += "Entire Party";
+		viewableText[0] += QCoreApplication::translate("Event", "Entire Party");
 	else if (target == SPECIFIC_CHARACTER)
 		viewableText[0] += ProjectData::characterNames[characterID];
 	else
@@ -8558,13 +8558,13 @@ QStringList BaseEvent::ConditionalBranch_Map::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Conditional Branch: If ";
+	viewableText[0] += QCoreApplication::translate("Event", "Conditional Branch: If ");
 	if (conditionsToMatch == ALL)
-		viewableText[0] += "All Conditions Are Met";
+		viewableText[0] += QCoreApplication::translate("Event", "All Conditions Are Met");
 	else if (conditionsToMatch == AT_LEAST)
-		viewableText[0] += QString("At Least %1 Conditions Are Met").arg(numConditionsToMatch);
+		viewableText[0] += QString(QCoreApplication::translate("Event", "At Least %1 Conditions Are Met")).arg(numConditionsToMatch);
 	else
-		viewableText[0] += "No Conditions Are Met";
+		viewableText[0] += QCoreApplication::translate("Event", "No Conditions Are Met");
 	viewableText.append("");
 	for (int i = 0; i < indent; ++i)
 		viewableText[1].append("  ");
@@ -9631,19 +9631,19 @@ QString BaseEvent::ConditionalBranch_Map::Condition::getViewableText(int indent)
 	viewableText += "::";
 	if (type == SWITCH)
 	{
-		viewableText += "Switch: ";
+		viewableText += QCoreApplication::translate("Event", "Switch: ");
 		if (conditionUnion.switchCondition->switchReferencedInVariable)
 			viewableText += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(conditionUnion.switchCondition->switchID));
 		else
 			viewableText += QString("switch[%1]").arg(ProjectData::switchVariableIdToString(conditionUnion.switchCondition->switchID));
 		if (conditionUnion.switchCondition->isOn)
-			viewableText += " Is ON";
+			viewableText += QCoreApplication::translate("Event", " Is ON");
 		else
-			viewableText += " Is OFF";
+			viewableText += QCoreApplication::translate("Event", " Is OFF");
 	}
 	else if (type == VARIABLE)
 	{
-		viewableText += "Variable: ";
+		viewableText += QCoreApplication::translate("Event", "Variable: ");
 		viewableText += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(conditionUnion.variableCondition->srcVariableID));
 		if (conditionUnion.variableCondition->comparison == VariableCondition::EQUAL_TO)
 			viewableText += " == ";
@@ -9664,27 +9664,27 @@ QString BaseEvent::ConditionalBranch_Map::Condition::getViewableText(int indent)
 	}
 	else if (type == STRING)
 	{
-		viewableText += "String: ";
+		viewableText += QCoreApplication::translate("Event", "String: ");
 		if (conditionUnion.stringCondition->srcStringReferencedInVariable)
 			viewableText += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(conditionUnion.stringCondition->srcStringID));
 		else
 			viewableText += QString("string[%1]").arg(ProjectData::stringVariableIdToString(conditionUnion.stringCondition->srcStringID));
 		if (conditionUnion.stringCondition->comparison == StringCondition::EQUAL_TO)
-			viewableText += " Is Equal To ";
+			viewableText += QCoreApplication::translate("Event", " Is Equal To ");
 		if (conditionUnion.stringCondition->comparison == StringCondition::NOT_EQUAL_TO)
-			viewableText += " Isn\'t Equal To ";
+			viewableText += QCoreApplication::translate("Event", " Isn\'t Equal To ");
 		if (conditionUnion.stringCondition->comparison == StringCondition::STARTS_WITH)
-			viewableText += " Starts With ";
+			viewableText += QCoreApplication::translate("Event", " Starts With ");
 		if (conditionUnion.stringCondition->comparison == StringCondition::ENDS_WITH)
-			viewableText += " Ends With ";
+			viewableText += QCoreApplication::translate("Event", " Ends With ");
 		if (conditionUnion.stringCondition->comparison == StringCondition::CONTAINS)
-			viewableText += " Contains ";
+			viewableText += QCoreApplication::translate("Event", " Contains ");
 		if (conditionUnion.stringCondition->comparison == StringCondition::DOES_NOT_CONTAIN)
-			viewableText += " Doesn\'t Contain ";
+			viewableText += QCoreApplication::translate("Event", " Doesn\'t Contain ");
 		if (conditionUnion.stringCondition->comparison == StringCondition::IS_EMPTY)
-			viewableText += " Is Empty ";
+			viewableText += QCoreApplication::translate("Event", " Is Empty ");
 		if (conditionUnion.stringCondition->comparison == StringCondition::IS_NOT_EMPTY)
-			viewableText += " Isn\'t Empty ";
+			viewableText += QCoreApplication::translate("Event", " Isn\'t Empty ");
 		if (conditionUnion.stringCondition->dstStringType == StringCondition::STRING_VARIABLE)
 			viewableText += QString("string[%1]").arg(ProjectData::stringVariableIdToString(conditionUnion.stringCondition->dstStringID));
 		else if (conditionUnion.stringCondition->dstStringType == StringCondition::REFERENCED_STRING)
@@ -9694,7 +9694,7 @@ QString BaseEvent::ConditionalBranch_Map::Condition::getViewableText(int indent)
 	}
 	else if (type == TIMER)
 	{
-		viewableText += "Timer: ";
+		viewableText += QCoreApplication::translate("Event", "Timer: ");
 		if (conditionUnion.timerCondition->timerReferencedInVariable)
 			viewableText += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(conditionUnion.timerCondition->timerID));
 		else
@@ -9718,7 +9718,7 @@ QString BaseEvent::ConditionalBranch_Map::Condition::getViewableText(int indent)
 	}
 	else if (type == MONEY)
 	{
-		viewableText += "Money: ";
+		viewableText += QCoreApplication::translate("Event", "Money: ");
 		if (conditionUnion.variableCondition->comparison == VariableCondition::EQUAL_TO)
 			viewableText += "== ";
 		if (conditionUnion.variableCondition->comparison == VariableCondition::NOT_EQUAL_TO)
@@ -9738,11 +9738,11 @@ QString BaseEvent::ConditionalBranch_Map::Condition::getViewableText(int indent)
 	}
 	else if (type == ITEM)
 	{
-		viewableText += "Item: ";
+		viewableText += QCoreApplication::translate("Event", "Item: ");
 		if (conditionUnion.itemCondition->partyPossesses)
-			viewableText += "Party Possesses ";
+			viewableText += QCoreApplication::translate("Event", "Party Possesses ");
 		else
-			viewableText += "Party Doesn't Possess ";
+			viewableText += QCoreApplication::translate("Event", "Party Doesn't Possess ");
 		if (conditionUnion.itemCondition->itemReferencedInVariable)
 			viewableText += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(conditionUnion.itemCondition->itemID));
 		else
@@ -9750,16 +9750,16 @@ QString BaseEvent::ConditionalBranch_Map::Condition::getViewableText(int indent)
 	}
 	else if (type == HERO)
 	{
-		viewableText += "Hero: ";
+		viewableText += QCoreApplication::translate("Event", "Hero: ");
 		if (conditionUnion.heroCondition->characterReferencedInVariable)
 			viewableText += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(conditionUnion.heroCondition->characterID));
 		else
 			viewableText += ProjectData::characterNames[conditionUnion.heroCondition->characterID];
 		if (conditionUnion.heroCondition->conditionType == HeroCondition::IN_PARTY)
-			viewableText += " Is In Party";
+			viewableText += QCoreApplication::translate("Event", " Is In Party");
 		else if (conditionUnion.heroCondition->conditionType == HeroCondition::NAME_IS)
 		{
-			viewableText += "\'s Name Is ";
+			viewableText += QCoreApplication::translate("Event", "\'s Name Is ");
 			if (conditionUnion.heroCondition->valueStoredInVariable)
 				viewableText += QString("string[%1]").arg(ProjectData::stringVariableIdToString(conditionUnion.heroCondition->value));
 			else
@@ -9767,39 +9767,39 @@ QString BaseEvent::ConditionalBranch_Map::Condition::getViewableText(int indent)
 		}
 		else if (conditionUnion.heroCondition->conditionType == HeroCondition::LEVEL_IS_AT_LEAST)
 		{
-			viewableText += "\'s Level Is At Least ";
+			viewableText += QCoreApplication::translate("Event", "\'s Level Is At Least ");
 			viewableText += QString::number(conditionUnion.heroCondition->value);
 		}
 		else if (conditionUnion.heroCondition->conditionType == HeroCondition::HP_IS_AT_LEAST)
 		{
-			viewableText += "\'s HP Is At Least ";
+			viewableText += QCoreApplication::translate("Event", "\'s HP Is At Least ");
 			viewableText += QString::number(conditionUnion.heroCondition->value);
 		}
 		else if (conditionUnion.heroCondition->conditionType == HeroCondition::CAN_USE_SKILL)
 		{
-			viewableText += " Can Use ";
+			viewableText += QCoreApplication::translate("Event", " Can Use ");
 			viewableText += ProjectData::skillNames[conditionUnion.heroCondition->value];
 		}
 		else if (conditionUnion.heroCondition->conditionType == HeroCondition::HAS_ITEM_EQUIPPED)
 		{
-			viewableText += " Has ";
+			viewableText += QCoreApplication::translate("Event", " Has ");
 			viewableText += ProjectData::itemNames[conditionUnion.heroCondition->value];
-			viewableText += " Equipped";
+			viewableText += QCoreApplication::translate("Event", " Equipped");
 		}
 		else if (conditionUnion.heroCondition->conditionType == HeroCondition::AFFLICTED_WITH_CONDITION)
 		{
-			viewableText += " Afflicted With ";
+			viewableText += QCoreApplication::translate("Event", " Afflicted With ");
 			viewableText += ProjectData::attributeNames[conditionUnion.heroCondition->value];
 		}
 	}
 	else if (type == SPRITE)
 	{
-		viewableText += "Sprite: ";
+		viewableText += QCoreApplication::translate("Event", "Sprite: ");
 		if (conditionUnion.spriteCondition->spriteType == SpriteCondition::HERO)
-			viewableText += "Hero";
+			viewableText += QCoreApplication::translate("Event", "Hero");
 		else if (conditionUnion.spriteCondition->spriteType == SpriteCondition::VEHICLE)
 		{
-			viewableText += "Vehicle=";
+			viewableText += QCoreApplication::translate("Event", "Vehicle=");
 			if (conditionUnion.spriteCondition->spriteReferencedInVariable)
 				viewableText += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(conditionUnion.spriteCondition->spriteID));
 			else
@@ -9807,36 +9807,36 @@ QString BaseEvent::ConditionalBranch_Map::Condition::getViewableText(int indent)
 		}
 		else if (conditionUnion.spriteCondition->spriteType == SpriteCondition::EVENT)
 		{
-			viewableText += "Event=";
+			viewableText += QCoreApplication::translate("Event", "Event=");
 			if (conditionUnion.spriteCondition->spriteReferencedInVariable)
 				viewableText += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(conditionUnion.spriteCondition->spriteID));
 			else if (conditionUnion.spriteCondition->spriteID == -1)
-				viewableText += "this";
+				viewableText += QCoreApplication::translate("Event", "this");
 			else
 				viewableText += QString::number(conditionUnion.spriteCondition->spriteID);
 		}
-		viewableText += " Is Facing ";
+		viewableText += QCoreApplication::translate("Event", " Is Facing ");
 		if (conditionUnion.spriteCondition->direction == MapEvent::DIRECTION_UP)
-			viewableText += "Up";
+			viewableText += QCoreApplication::translate("Event", "Up");
 		else if (conditionUnion.spriteCondition->direction == MapEvent::DIRECTION_RIGHT)
-			viewableText += "Right";
+			viewableText += QCoreApplication::translate("Event", "Right");
 		else if (conditionUnion.spriteCondition->direction == MapEvent::DIRECTION_DOWN)
-			viewableText += "Down";
+			viewableText += QCoreApplication::translate("Event", "Down");
 		else if (conditionUnion.spriteCondition->direction == MapEvent::DIRECTION_LEFT)
-			viewableText += "Left";
+			viewableText += QCoreApplication::translate("Event", "Left");
 	}
 	else if (type == PARTY_IS_RIDING)
 	{
-		viewableText += "Party Is Riding: ";
+		viewableText += QCoreApplication::translate("Event", "Party Is Riding: ");
 		if (conditionUnion.partyIsRidingCondition->vehicleReferencedInVariable)
 			viewableText += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(conditionUnion.partyIsRidingCondition->vehicleID));
 		else
 			viewableText += ProjectData::vehicleNames[conditionUnion.partyIsRidingCondition->vehicleID];
 	}
 	else if (type == EVENT_STARTED_WITH_ACTION_KEY)
-		viewableText += "Event Started With Action Key";
+		viewableText += QCoreApplication::translate("Event", "Event Started With Action Key");
 	else if (type == BGM_PLAYED_THROUGH_ONCE)
-		viewableText += "BGM Has Played Through Once";
+		viewableText += QCoreApplication::translate("Event", "BGM Has Played Through Once");
 	return viewableText;
 }
 
@@ -10383,13 +10383,13 @@ QStringList BaseEvent::ConditionalBranch_Menu::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Conditional Branch: If ";
+	viewableText[0] += QCoreApplication::translate("Event", "Conditional Branch: If ");
 	if (conditionsToMatch == ALL)
-		viewableText[0] += "All Conditions Are Met";
+		viewableText[0] += QCoreApplication::translate("Event", "All Conditions Are Met");
 	else if (conditionsToMatch == AT_LEAST)
-		viewableText[0] += QString("At Least %1 Conditions Are Met").arg(numConditionsToMatch);
+		viewableText[0] += QString(QCoreApplication::translate("Event", "At Least %1 Conditions Are Met")).arg(numConditionsToMatch);
 	else
-		viewableText[0] += "No Conditions Are Met";
+		viewableText[0] += QCoreApplication::translate("Event", "No Conditions Are Met");
 	viewableText.append("");
 	for (int i = 0; i < indent; ++i)
 		viewableText[1].append("  ");
@@ -11435,19 +11435,19 @@ QString BaseEvent::ConditionalBranch_Menu::Condition::getViewableText(int indent
 	viewableText += "::";
 	if (type == SWITCH)
 	{
-		viewableText += "Switch: ";
+		viewableText += QCoreApplication::translate("Event", "Switch: ");
 		if (conditionUnion.switchCondition->switchReferencedInVariable)
 			viewableText += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(conditionUnion.switchCondition->switchID));
 		else
 			viewableText += QString("switch[%1]").arg(ProjectData::switchVariableIdToString(conditionUnion.switchCondition->switchID));
 		if (conditionUnion.switchCondition->isOn)
-			viewableText += " Is ON";
+			viewableText += QCoreApplication::translate("Event", " Is ON");
 		else
-			viewableText += " Is OFF";
+			viewableText += QCoreApplication::translate("Event", " Is OFF");
 	}
 	else if (type == VARIABLE)
 	{
-		viewableText += "Variable: ";
+		viewableText += QCoreApplication::translate("Event", "Variable: ");
 		viewableText += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(conditionUnion.variableCondition->srcVariableID));
 		if (conditionUnion.variableCondition->comparison == VariableCondition::EQUAL_TO)
 			viewableText += " == ";
@@ -11468,27 +11468,27 @@ QString BaseEvent::ConditionalBranch_Menu::Condition::getViewableText(int indent
 	}
 	else if (type == STRING)
 	{
-		viewableText += "String: ";
+		viewableText += QCoreApplication::translate("Event", "String: ");
 		if (conditionUnion.stringCondition->srcStringReferencedInVariable)
 			viewableText += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(conditionUnion.stringCondition->srcStringID));
 		else
 			viewableText += QString("string[%1]").arg(ProjectData::stringVariableIdToString(conditionUnion.stringCondition->srcStringID));
 		if (conditionUnion.stringCondition->comparison == StringCondition::EQUAL_TO)
-			viewableText += " Is Equal To ";
+			viewableText += QCoreApplication::translate("Event", " Is Equal To ");
 		if (conditionUnion.stringCondition->comparison == StringCondition::NOT_EQUAL_TO)
-			viewableText += " Isn\'t Equal To ";
+			viewableText += QCoreApplication::translate("Event", " Isn\'t Equal To ");
 		if (conditionUnion.stringCondition->comparison == StringCondition::STARTS_WITH)
-			viewableText += " Starts With ";
+			viewableText += QCoreApplication::translate("Event", " Starts With ");
 		if (conditionUnion.stringCondition->comparison == StringCondition::ENDS_WITH)
-			viewableText += " Ends With ";
+			viewableText += QCoreApplication::translate("Event", " Ends With ");
 		if (conditionUnion.stringCondition->comparison == StringCondition::CONTAINS)
-			viewableText += " Contains ";
+			viewableText += QCoreApplication::translate("Event", " Contains ");
 		if (conditionUnion.stringCondition->comparison == StringCondition::DOES_NOT_CONTAIN)
-			viewableText += " Doesn\'t Contain ";
+			viewableText += QCoreApplication::translate("Event", " Doesn\'t Contain ");
 		if (conditionUnion.stringCondition->comparison == StringCondition::IS_EMPTY)
-			viewableText += " Is Empty ";
+			viewableText += QCoreApplication::translate("Event", " Is Empty ");
 		if (conditionUnion.stringCondition->comparison == StringCondition::IS_NOT_EMPTY)
-			viewableText += " Isn\'t Empty ";
+			viewableText += QCoreApplication::translate("Event", " Isn\'t Empty ");
 		if (conditionUnion.stringCondition->dstStringType == StringCondition::STRING_VARIABLE)
 			viewableText += QString("string[%1]").arg(ProjectData::stringVariableIdToString(conditionUnion.stringCondition->dstStringID));
 		else if (conditionUnion.stringCondition->dstStringType == StringCondition::REFERENCED_STRING)
@@ -11498,7 +11498,7 @@ QString BaseEvent::ConditionalBranch_Menu::Condition::getViewableText(int indent
 	}
 	else if (type == TIMER)
 	{
-		viewableText += "Timer: ";
+		viewableText += QCoreApplication::translate("Event", "Timer: ");
 		if (conditionUnion.timerCondition->timerReferencedInVariable)
 			viewableText += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(conditionUnion.timerCondition->timerID));
 		else
@@ -11522,7 +11522,7 @@ QString BaseEvent::ConditionalBranch_Menu::Condition::getViewableText(int indent
 	}
 	else if (type == MONEY)
 	{
-		viewableText += "Money: ";
+		viewableText += QCoreApplication::translate("Event", "Money: ");
 		if (conditionUnion.variableCondition->comparison == VariableCondition::EQUAL_TO)
 			viewableText += "== ";
 		if (conditionUnion.variableCondition->comparison == VariableCondition::NOT_EQUAL_TO)
@@ -11542,11 +11542,11 @@ QString BaseEvent::ConditionalBranch_Menu::Condition::getViewableText(int indent
 	}
 	else if (type == ITEM)
 	{
-		viewableText += "Item: ";
+		viewableText += QCoreApplication::translate("Event", "Item: ");
 		if (conditionUnion.itemCondition->partyPossesses)
-			viewableText += "Party Possesses ";
+			viewableText += QCoreApplication::translate("Event", "Party Possesses ");
 		else
-			viewableText += "Party Doesn't Possess ";
+			viewableText += QCoreApplication::translate("Event", "Party Doesn't Possess ");
 		if (conditionUnion.itemCondition->itemReferencedInVariable)
 			viewableText += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(conditionUnion.itemCondition->itemID));
 		else
@@ -11554,16 +11554,16 @@ QString BaseEvent::ConditionalBranch_Menu::Condition::getViewableText(int indent
 	}
 	else if (type == HERO)
 	{
-		viewableText += "Hero: ";
+		viewableText += QCoreApplication::translate("Event", "Hero: ");
 		if (conditionUnion.heroCondition->characterReferencedInVariable)
 			viewableText += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(conditionUnion.heroCondition->characterID));
 		else
 			viewableText += ProjectData::characterNames[conditionUnion.heroCondition->characterID];
 		if (conditionUnion.heroCondition->conditionType == HeroCondition::IN_PARTY)
-			viewableText += " Is In Party";
+			viewableText += QCoreApplication::translate("Event", " Is In Party");
 		else if (conditionUnion.heroCondition->conditionType == HeroCondition::NAME_IS)
 		{
-			viewableText += "\'s Name Is ";
+			viewableText += QCoreApplication::translate("Event", "\'s Name Is ");
 			if (conditionUnion.heroCondition->valueStoredInVariable)
 				viewableText += QString("string[%1]").arg(ProjectData::stringVariableIdToString(conditionUnion.heroCondition->value));
 			else
@@ -11571,34 +11571,34 @@ QString BaseEvent::ConditionalBranch_Menu::Condition::getViewableText(int indent
 		}
 		else if (conditionUnion.heroCondition->conditionType == HeroCondition::LEVEL_IS_AT_LEAST)
 		{
-			viewableText += "\'s Level Is At Least ";
+			viewableText += QCoreApplication::translate("Event", "\'s Level Is At Least ");
 			viewableText += QString::number(conditionUnion.heroCondition->value);
 		}
 		else if (conditionUnion.heroCondition->conditionType == HeroCondition::HP_IS_AT_LEAST)
 		{
-			viewableText += "\'s HP Is At Least ";
+			viewableText += QCoreApplication::translate("Event", "\'s HP Is At Least ");
 			viewableText += QString::number(conditionUnion.heroCondition->value);
 		}
 		else if (conditionUnion.heroCondition->conditionType == HeroCondition::CAN_USE_SKILL)
 		{
-			viewableText += " Can Use ";
+			viewableText += QCoreApplication::translate("Event", " Can Use ");
 			viewableText += ProjectData::skillNames[conditionUnion.heroCondition->value];
 		}
 		else if (conditionUnion.heroCondition->conditionType == HeroCondition::HAS_ITEM_EQUIPPED)
 		{
-			viewableText += " Has ";
+			viewableText += QCoreApplication::translate("Event", " Has ");
 			viewableText += ProjectData::itemNames[conditionUnion.heroCondition->value];
-			viewableText += " Equipped";
+			viewableText += QCoreApplication::translate("Event", " Equipped");
 		}
 		else if (conditionUnion.heroCondition->conditionType == HeroCondition::AFFLICTED_WITH_CONDITION)
 		{
-			viewableText += " Afflicted With ";
+			viewableText += QCoreApplication::translate("Event", " Afflicted With ");
 			viewableText += ProjectData::attributeNames[conditionUnion.heroCondition->value];
 		}
 	}
 	else if (type == PARTY_IS_RIDING)
 	{
-		viewableText += "Party Is Riding: ";
+		viewableText += QCoreApplication::translate("Event", "Party Is Riding: ");
 		if (conditionUnion.partyIsRidingCondition->vehicleReferencedInVariable)
 			viewableText += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(conditionUnion.partyIsRidingCondition->vehicleID));
 		else
@@ -11606,16 +11606,16 @@ QString BaseEvent::ConditionalBranch_Menu::Condition::getViewableText(int indent
 	}
 	else if (type == PREVIOUS_SELECTED_AREA)
 	{
-		viewableText += "Previously Selected Area: ";
+		viewableText += QCoreApplication::translate("Event", "Previously Selected Area: ");
 		viewableText += conditionUnion.previousSelectedAreaCondition->objectName;
 	}
 	else if (type == CURRENT_HIGHLIGHTED_AREA)
 	{
-		viewableText += "Current Highlighted Area: ";
+		viewableText += QCoreApplication::translate("Event", "Current Highlighted Area: ");
 		viewableText += conditionUnion.currentHighlightedAreaCondition->objectName;
 	}
 	else if (type == BGM_PLAYED_THROUGH_ONCE)
-		viewableText += "BGM Has Played Through Once";
+		viewableText += QCoreApplication::translate("Event", "BGM Has Played Through Once");
 	return viewableText;
 }
 
@@ -12137,7 +12137,7 @@ QStringList BaseEvent::DisplayMessage::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Display Message: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Display Message: ");
 	for (int i = 0; i < messageLines.size(); ++i)
 	{
 		if (i > 0)
@@ -12399,9 +12399,9 @@ QStringList BaseEvent::EnableDisableObject::getViewableText(int indent)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
 	if (enable)
-		viewableText[0] += "Enable Object: ";
+		viewableText[0] += QCoreApplication::translate("Event", "Enable Object: ");
 	else
-		viewableText[0] += "Disable Object: ";
+		viewableText[0] += QCoreApplication::translate("Event", "Disable Object: ");
 	viewableText[0] += objectName;
 	return viewableText;
 }
@@ -12624,17 +12624,17 @@ QStringList BaseEvent::EnemyEncounter::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Enemy Encounter: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Enemy Encounter: ");
 	if (specialConditions == NONE)
-		viewableText[0] += "Normal, ";
+		viewableText[0] += QCoreApplication::translate("Event", "Normal, ");
 	else if (specialConditions == INITIATIVE)
-		viewableText[0] += "Initiative, ";
+		viewableText[0] += QCoreApplication::translate("Event", "Initiative, ");
 	else if (specialConditions == BACK_ATTACK)
-		viewableText[0] += "Back Attack, ";
+		viewableText[0] += QCoreApplication::translate("Event", "Back Attack, ");
 	else if (specialConditions == SURROUND_ATTACK)
-		viewableText[0] += "Surround Attack, ";
+		viewableText[0] += QCoreApplication::translate("Event", "Surround Attack, ");
 	else if (specialConditions == PINCERS_ATTACK)
-		viewableText[0] += "Pincers Attack, ";
+		viewableText[0] += QCoreApplication::translate("Event", "Pincers Attack, ");
 	if (monsterGroupReferencedInVariable)
 		viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(monsterGroupID));
 	else
@@ -12651,7 +12651,7 @@ QStringList BaseEvent::EnemyEncounter::getViewableText(int indent)
 		viewableText[0] += ProjectData::terrainNames[terrainID];
 	}
 	if (beginBattleWithFirstStrike)
-		viewableText[0] += ", First Strike";
+		viewableText[0] += QCoreApplication::translate("Event", ", First Strike");
 	viewableText.append("");
 	for (int i = 0; i < indent; ++i)
 		viewableText[viewableText.size() - 1] += "  ";
@@ -13244,7 +13244,7 @@ QStringList BaseEvent::FadeBGM::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += QString("Fade BGM: %1sec.").arg(fadeOutTime);
+	viewableText[0] += QString(QCoreApplication::translate("Event", "Fade BGM: %1sec.")).arg(fadeOutTime);
 	return viewableText;
 }
 
@@ -13349,18 +13349,18 @@ QStringList BaseEvent::FlashScreen::getViewableText(int indent)
 	viewableText[0] += "<> ";
 	if (flash == ONCE)
 	{
-		viewableText[0] += "Flash Once: ";
+		viewableText[0] += QCoreApplication::translate("Event", "Flash Once: ");
 		viewableText[0] += QString("color=rgb(%1, %2, %3) ").arg(color.red()).arg(color.green()).arg(color.blue());
 		if (opacityStoredInVariable)
 			viewableText[0] += QString("opacity=variable[%1]").arg(ProjectData::numberVariableIdToString(opacity));
 		else
 			viewableText[0] += QString("opacity=%1").arg(opacity);
 		if (haltOtherProcesses)
-			viewableText[0] += " Halt Other Processes";
+			viewableText[0] += QCoreApplication::translate("Event", " Halt Other Processes");
 	}
 	else if (flash == BEGIN)
 	{
-		viewableText[0] += "Begin Flashing: ";
+		viewableText[0] += QCoreApplication::translate("Event", "Begin Flashing: ");
 		viewableText[0] += QString("color=rgb(%1, %2, %3) ").arg(color.red()).arg(color.green()).arg(color.blue());
 		if (opacityStoredInVariable)
 			viewableText[0] += QString("opacity=variable[%1] ").arg(ProjectData::numberVariableIdToString(opacity));
@@ -13372,7 +13372,7 @@ QStringList BaseEvent::FlashScreen::getViewableText(int indent)
 			viewableText[0] += QString("delay=%1").arg(delayBetweenFlashes);
 	}
 	else if (flash == STOP)
-		viewableText[0] += "Stop Flashing";
+		viewableText[0] += QCoreApplication::translate("Event", "Stop Flashing");
 	return viewableText;
 }
 
@@ -13631,11 +13631,11 @@ QStringList BaseEvent::FlashSprite_Map::getViewableText(int indent)
 	viewableText[0] += "<> ";
 	if (flash == ONCE)
 	{
-		viewableText[0] += "Flash Once: ";
+		viewableText[0] += QCoreApplication::translate("Event", "Flash Once: ");
 		if (targetType == HERO)
-			viewableText[0] += "Hero ";
+			viewableText[0] += QCoreApplication::translate("Event", "Hero ");
 		else if (targetType == THIS_EVENT)
-			viewableText[0] += "This Event ";
+			viewableText[0] += QCoreApplication::translate("Event", "This Event ");
 		else if (targetType == VEHICLE)
 			viewableText[0] += QString("%1 ").arg(ProjectData::vehicleNames[targetID]);
 		else if (targetType == EVENT)
@@ -13646,15 +13646,15 @@ QStringList BaseEvent::FlashSprite_Map::getViewableText(int indent)
 		else
 			viewableText[0] += QString("opacity=%1").arg(opacity);
 		if (haltOtherProcesses)
-			viewableText[0] += " Halt Other Processes";
+			viewableText[0] += QCoreApplication::translate("Event", " Halt Other Processes");
 	}
 	else if (flash == BEGIN)
 	{
-		viewableText[0] += "Begin Flashing: ";
+		viewableText[0] += QCoreApplication::translate("Event", "Begin Flashing: ");
 		if (targetType == HERO)
-			viewableText[0] += "Hero ";
+			viewableText[0] += QCoreApplication::translate("Event", "Hero ");
 		else if (targetType == THIS_EVENT)
-			viewableText[0] += "This Event ";
+			viewableText[0] += QCoreApplication::translate("Event", "This Event ");
 		else if (targetType == VEHICLE)
 			viewableText[0] += QString("%1 ").arg(ProjectData::vehicleNames[targetID]);
 		else if (targetType == EVENT)
@@ -13671,11 +13671,11 @@ QStringList BaseEvent::FlashSprite_Map::getViewableText(int indent)
 	}
 	else if (flash == STOP)
 	{
-		viewableText[0] += "Stop Flashing";
+		viewableText[0] += QCoreApplication::translate("Event", "Stop Flashing");
 		if (targetType == HERO)
-			viewableText[0] += "Hero ";
+			viewableText[0] += QCoreApplication::translate("Event", "Hero ");
 		else if (targetType == THIS_EVENT)
-			viewableText[0] += "This Event ";
+			viewableText[0] += QCoreApplication::translate("Event", "This Event ");
 		else if (targetType == VEHICLE)
 			viewableText[0] += QString("%1 ").arg(ProjectData::vehicleNames[targetID]);
 		else if (targetType == EVENT)
@@ -13939,7 +13939,7 @@ QStringList BaseEvent::HeroSpriteTransparency::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Hero Sprite Transparency: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Hero Sprite Transparency: ");
 	if (opacityStoredInVariable)
 		viewableText[0] += QString("opacity=variable[%1]").arg(ProjectData::numberVariableIdToString(opacity));
 	else
@@ -13952,7 +13952,7 @@ bool BaseEvent::HeroSpriteTransparency::configureEvent(int callerID, int callerT
 {
 	Q_UNUSED(callerID);
 	Q_UNUSED(callerType);
-	GetNumberDialog *dialog = new GetNumberDialog("Opacity", 0, 100);
+	GetNumberDialog *dialog = new GetNumberDialog(QCoreApplication::translate("Event", "Opacity"), 0, 100);
 	bool configured = false;
 	dialog->setValueStoredInVariable(opacityStoredInVariable);
 	dialog->setValue(opacity);
@@ -14069,53 +14069,53 @@ QStringList BaseEvent::HideLayer::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Hide Layer: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Hide Layer: ");
 	if (layerReferencedInVariable)
 		viewableText[0] += QString("layer=variable[%1], ").arg(ProjectData::numberVariableIdToString(layer));
 	else
 		viewableText[0] += QString("layer=%1, ").arg(layer);
 	if (transition == ProjectData::ERASE_FADEOUT)
-		viewableText[0] += "Fade Out";
+		viewableText[0] += QCoreApplication::translate("Event", "Fade Out");
 	else if (transition == ProjectData::ERASE_REMOVEBLOCKS)
-		viewableText[0] += "Remove Blocks";
+		viewableText[0] += QCoreApplication::translate("Event", "Remove Blocks");
 	else if (transition == ProjectData::ERASE_WIPEDOWNWARD)
-		viewableText[0] += "Wipe Downward";
+		viewableText[0] += QCoreApplication::translate("Event", "Wipe Downward");
 	else if (transition == ProjectData::ERASE_WIPEUPWARD)
-		viewableText[0] += "Wipe Upward";
+		viewableText[0] += QCoreApplication::translate("Event", "Wipe Upward");
 	else if (transition == ProjectData::ERASE_VENETIANBLINDS)
-		viewableText[0] += "Venetian Blinds";
+		viewableText[0] += QCoreApplication::translate("Event", "Venetian Blinds");
 	else if (transition == ProjectData::ERASE_VERTICALBLINDS)
-		viewableText[0] += "Vertical Blinds";
+		viewableText[0] += QCoreApplication::translate("Event", "Vertical Blinds");
 	else if (transition == ProjectData::ERASE_HORIZONTALBLINDS)
-		viewableText[0] += "Horizontal Blinds";
+		viewableText[0] += QCoreApplication::translate("Event", "Horizontal Blinds");
 	else if (transition == ProjectData::ERASE_RECEDINGSQUARE)
-		viewableText[0] += "Receding Square";
+		viewableText[0] += QCoreApplication::translate("Event", "Receding Square");
 	else if (transition == ProjectData::ERASE_EXPANDINGSQUARE)
-		viewableText[0] += "Expanding Square";
+		viewableText[0] += QCoreApplication::translate("Event", "Expanding Square");
 	else if (transition == ProjectData::ERASE_SCREENMOVESUP)
-		viewableText[0] += "Screen Moves Up";
+		viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Up");
 	else if (transition == ProjectData::ERASE_SCREENMOVESDOWN)
-		viewableText[0] += "Screen Moves Down";
+		viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Down");
 	else if (transition == ProjectData::ERASE_SCREENMOVESLEFT)
-		viewableText[0] += "Screen Moves Left";
+		viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Left");
 	else if (transition == ProjectData::ERASE_SCREENMOVESRIGHT)
-		viewableText[0] += "Screen Moves Right";
+		viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Right");
 	else if (transition == ProjectData::ERASE_VERTICALDIVISION)
-		viewableText[0] += "Vertical Division";
+		viewableText[0] += QCoreApplication::translate("Event", "Vertical Division");
 	else if (transition == ProjectData::ERASE_HORIZONTALDIVISION)
-		viewableText[0] += "Horizontal Division";
+		viewableText[0] += QCoreApplication::translate("Event", "Horizontal Division");
 	else if (transition == ProjectData::ERASE_QUADRASECTION)
-		viewableText[0] += "Quadrasection";
+		viewableText[0] += QCoreApplication::translate("Event", "Quadrasection");
 	else if (transition == ProjectData::ERASE_ZOOMIN)
-		viewableText[0] += "Zoom In";
+		viewableText[0] += QCoreApplication::translate("Event", "Zoom In");
 	else if (transition == ProjectData::ERASE_MOSAIC)
-		viewableText[0] += "Mosaic";
+		viewableText[0] += QCoreApplication::translate("Event", "Mosaic");
 	else if (transition == ProjectData::ERASE_WAVERSCREEN)
-		viewableText[0] += "Waver Screen";
+		viewableText[0] += QCoreApplication::translate("Event", "Waver Screen");
 	else if (transition == ProjectData::ERASE_INSTANTANEOUS)
-		viewableText[0] += "Instant";
+		viewableText[0] += QCoreApplication::translate("Event", "Instant");
 	else if (transition == ProjectData::ERASE_NOTRANSITION)
-		viewableText[0] += "No Transition";
+		viewableText[0] += QCoreApplication::translate("Event", "No Transition");
 	return viewableText;
 }
 
@@ -14248,49 +14248,49 @@ QStringList BaseEvent::HideScreen::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Hide Screen: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Hide Screen: ");
 	if (transition == ProjectData::ERASE_FADEOUT)
-		viewableText[0] += "Fade Out";
+		viewableText[0] += QCoreApplication::translate("Event", "Fade Out");
 	else if (transition == ProjectData::ERASE_REMOVEBLOCKS)
-		viewableText[0] += "Remove Blocks";
+		viewableText[0] += QCoreApplication::translate("Event", "Remove Blocks");
 	else if (transition == ProjectData::ERASE_WIPEDOWNWARD)
-		viewableText[0] += "Wipe Downward";
+		viewableText[0] += QCoreApplication::translate("Event", "Wipe Downward");
 	else if (transition == ProjectData::ERASE_WIPEUPWARD)
-		viewableText[0] += "Wipe Upward";
+		viewableText[0] += QCoreApplication::translate("Event", "Wipe Upward");
 	else if (transition == ProjectData::ERASE_VENETIANBLINDS)
-		viewableText[0] += "Venetian Blinds";
+		viewableText[0] += QCoreApplication::translate("Event", "Venetian Blinds");
 	else if (transition == ProjectData::ERASE_VERTICALBLINDS)
-		viewableText[0] += "Vertical Blinds";
+		viewableText[0] += QCoreApplication::translate("Event", "Vertical Blinds");
 	else if (transition == ProjectData::ERASE_HORIZONTALBLINDS)
-		viewableText[0] += "Horizontal Blinds";
+		viewableText[0] += QCoreApplication::translate("Event", "Horizontal Blinds");
 	else if (transition == ProjectData::ERASE_RECEDINGSQUARE)
-		viewableText[0] += "Receding Square";
+		viewableText[0] += QCoreApplication::translate("Event", "Receding Square");
 	else if (transition == ProjectData::ERASE_EXPANDINGSQUARE)
-		viewableText[0] += "Expanding Square";
+		viewableText[0] += QCoreApplication::translate("Event", "Expanding Square");
 	else if (transition == ProjectData::ERASE_SCREENMOVESUP)
-		viewableText[0] += "Screen Moves Up";
+		viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Up");
 	else if (transition == ProjectData::ERASE_SCREENMOVESDOWN)
-		viewableText[0] += "Screen Moves Down";
+		viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Down");
 	else if (transition == ProjectData::ERASE_SCREENMOVESLEFT)
-		viewableText[0] += "Screen Moves Left";
+		viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Left");
 	else if (transition == ProjectData::ERASE_SCREENMOVESRIGHT)
-		viewableText[0] += "Screen Moves Right";
+		viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Right");
 	else if (transition == ProjectData::ERASE_VERTICALDIVISION)
-		viewableText[0] += "Vertical Division";
+		viewableText[0] += QCoreApplication::translate("Event", "Vertical Division");
 	else if (transition == ProjectData::ERASE_HORIZONTALDIVISION)
-		viewableText[0] += "Horizontal Division";
+		viewableText[0] += QCoreApplication::translate("Event", "Horizontal Division");
 	else if (transition == ProjectData::ERASE_QUADRASECTION)
-		viewableText[0] += "Quadrasection";
+		viewableText[0] += QCoreApplication::translate("Event", "Quadrasection");
 	else if (transition == ProjectData::ERASE_ZOOMIN)
-		viewableText[0] += "Zoom In";
+		viewableText[0] += QCoreApplication::translate("Event", "Zoom In");
 	else if (transition == ProjectData::ERASE_MOSAIC)
-		viewableText[0] += "Mosaic";
+		viewableText[0] += QCoreApplication::translate("Event", "Mosaic");
 	else if (transition == ProjectData::ERASE_WAVERSCREEN)
-		viewableText[0] += "Waver Screen";
+		viewableText[0] += QCoreApplication::translate("Event", "Waver Screen");
 	else if (transition == ProjectData::ERASE_INSTANTANEOUS)
-		viewableText[0] += "Instant";
+		viewableText[0] += QCoreApplication::translate("Event", "Instant");
 	else if (transition == ProjectData::ERASE_NOTRANSITION)
-		viewableText[0] += "No Transition";
+		viewableText[0] += QCoreApplication::translate("Event", "No Transition");
 	return viewableText;
 }
 
@@ -14406,49 +14406,49 @@ QStringList BaseEvent::HideScreenOverlay::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Hide Screen Overlay: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Hide Screen Overlay: ");
 	if (transition == ProjectData::ERASE_FADEOUT)
-		viewableText[0] += "Fade Out";
+		viewableText[0] += QCoreApplication::translate("Event", "Fade Out");
 	else if (transition == ProjectData::ERASE_REMOVEBLOCKS)
-		viewableText[0] += "Remove Blocks";
+		viewableText[0] += QCoreApplication::translate("Event", "Remove Blocks");
 	else if (transition == ProjectData::ERASE_WIPEDOWNWARD)
-		viewableText[0] += "Wipe Downward";
+		viewableText[0] += QCoreApplication::translate("Event", "Wipe Downward");
 	else if (transition == ProjectData::ERASE_WIPEUPWARD)
-		viewableText[0] += "Wipe Upward";
+		viewableText[0] += QCoreApplication::translate("Event", "Wipe Upward");
 	else if (transition == ProjectData::ERASE_VENETIANBLINDS)
-		viewableText[0] += "Venetian Blinds";
+		viewableText[0] += QCoreApplication::translate("Event", "Venetian Blinds");
 	else if (transition == ProjectData::ERASE_VERTICALBLINDS)
-		viewableText[0] += "Vertical Blinds";
+		viewableText[0] += QCoreApplication::translate("Event", "Vertical Blinds");
 	else if (transition == ProjectData::ERASE_HORIZONTALBLINDS)
-		viewableText[0] += "Horizontal Blinds";
+		viewableText[0] += QCoreApplication::translate("Event", "Horizontal Blinds");
 	else if (transition == ProjectData::ERASE_RECEDINGSQUARE)
-		viewableText[0] += "Receding Square";
+		viewableText[0] += QCoreApplication::translate("Event", "Receding Square");
 	else if (transition == ProjectData::ERASE_EXPANDINGSQUARE)
-		viewableText[0] += "Expanding Square";
+		viewableText[0] += QCoreApplication::translate("Event", "Expanding Square");
 	else if (transition == ProjectData::ERASE_SCREENMOVESUP)
-		viewableText[0] += "Screen Moves Up";
+		viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Up");
 	else if (transition == ProjectData::ERASE_SCREENMOVESDOWN)
-		viewableText[0] += "Screen Moves Down";
+		viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Down");
 	else if (transition == ProjectData::ERASE_SCREENMOVESLEFT)
-		viewableText[0] += "Screen Moves Left";
+		viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Left");
 	else if (transition == ProjectData::ERASE_SCREENMOVESRIGHT)
-		viewableText[0] += "Screen Moves Right";
+		viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Right");
 	else if (transition == ProjectData::ERASE_VERTICALDIVISION)
-		viewableText[0] += "Vertical Division";
+		viewableText[0] += QCoreApplication::translate("Event", "Vertical Division");
 	else if (transition == ProjectData::ERASE_HORIZONTALDIVISION)
-		viewableText[0] += "Horizontal Division";
+		viewableText[0] += QCoreApplication::translate("Event", "Horizontal Division");
 	else if (transition == ProjectData::ERASE_QUADRASECTION)
-		viewableText[0] += "Quadrasection";
+		viewableText[0] += QCoreApplication::translate("Event", "Quadrasection");
 	else if (transition == ProjectData::ERASE_ZOOMIN)
-		viewableText[0] += "Zoom In";
+		viewableText[0] += QCoreApplication::translate("Event", "Zoom In");
 	else if (transition == ProjectData::ERASE_MOSAIC)
-		viewableText[0] += "Mosaic";
+		viewableText[0] += QCoreApplication::translate("Event", "Mosaic");
 	else if (transition == ProjectData::ERASE_WAVERSCREEN)
-		viewableText[0] += "Waver Screen";
+		viewableText[0] += QCoreApplication::translate("Event", "Waver Screen");
 	else if (transition == ProjectData::ERASE_INSTANTANEOUS)
-		viewableText[0] += "Instant";
+		viewableText[0] += QCoreApplication::translate("Event", "Instant");
 	else if (transition == ProjectData::ERASE_NOTRANSITION)
-		viewableText[0] += "No Transition";
+		viewableText[0] += QCoreApplication::translate("Event", "No Transition");
 	return viewableText;
 }
 
@@ -14647,11 +14647,11 @@ QStringList BaseEvent::ItemManagement::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Item Management: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Item Management: ");
 	if (addItem)
-		viewableText[0] += "Add ";
+		viewableText[0] += QCoreApplication::translate("Event", "Add ");
 	else
-		viewableText[0] += "Remove ";
+		viewableText[0] += QCoreApplication::translate("Event", "Remove ");
 	if (amountStoredInVariable)
 		viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(amount));
 	else
@@ -14661,7 +14661,7 @@ QStringList BaseEvent::ItemManagement::getViewableText(int indent)
 		viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(itemID));
 	else
 		viewableText[0] += ProjectData::itemNames[itemID];
-	viewableText[0] += "(s)";
+	viewableText[0] += QCoreApplication::translate("Event", "(s)");
 	return viewableText;
 }
 
@@ -14773,7 +14773,7 @@ QStringList BaseEvent::JumpToLabel::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Jump to Label: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Jump to Label: ");
 	viewableText[0] += QString::number(labelID);
 	return viewableText;
 }
@@ -14857,14 +14857,14 @@ QStringList BaseEvent::KeyInputProcessing::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Key Input Processing: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Key Input Processing: ");
 	viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(variable1ID));
 	if (waitForKeyPress)
 	{
-		viewableText[0] += ", Wait";
+		viewableText[0] += QCoreApplication::translate("Event", ", Wait");
 		if (storeTimeForKeyPress)
 		{
-			viewableText[0] += ", Store Time Taken in ";
+			viewableText[0] += QCoreApplication::translate("Event", ", Store Time Taken in ");
 			viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(variable2ID));
 		}
 	}
@@ -14977,7 +14977,7 @@ QStringList BaseEvent::Label::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Label: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Label: ");
 	viewableText[0] += QString::number(labelID);
 	return viewableText;
 }
@@ -15053,7 +15053,7 @@ QStringList BaseEvent::LoadGame::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Load Game: Slot=";
+	viewableText[0] += QCoreApplication::translate("Event", "Load Game: Slot=");
 	if (slotReferencedInVariable)
 		viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(slot));
 	else
@@ -15160,7 +15160,7 @@ QStringList BaseEvent::Loop::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Loop";
+	viewableText[0] += QCoreApplication::translate("Event", "Loop");
 	for (int i = 0; i < events.size(); ++i)
 		viewableText += events[i]->getViewableText(indent + 1);
 	viewableText.append("");
@@ -15253,10 +15253,10 @@ QStringList BaseEvent::MemorizePosition::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Memorize Position: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Memorize Position: ");
 	viewableText[0] += QString("map[%1] ").arg(ProjectData::numberVariableIdToString(mapVariableID));
-	viewableText[0] += QString("x[%1] ").arg(ProjectData::numberVariableIdToString(xVariableID));
-	viewableText[0] += QString("y[%1] ").arg(ProjectData::numberVariableIdToString(yVariableID));
+	viewableText[0] += QString(QCoreApplication::translate("Event", "x[%1] ")).arg(ProjectData::numberVariableIdToString(xVariableID));
+	viewableText[0] += QString(QCoreApplication::translate("Event", "y[%1] ")).arg(ProjectData::numberVariableIdToString(yVariableID));
 	viewableText[0] += QString("layer[%1]").arg(ProjectData::numberVariableIdToString(layerVariableID));
 	return viewableText;
 }
@@ -15393,11 +15393,11 @@ QStringList BaseEvent::MoveEvent::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Move Event: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Move Event: ");
 	if (eventType == HERO)
-		viewableText[0] += "Hero";
+		viewableText[0] += QCoreApplication::translate("Event", "Hero");
 	else if (eventType == THIS_EVENT)
-		viewableText[0] += "This Event";
+		viewableText[0] += QCoreApplication::translate("Event", "This Event");
 	else if (eventType == VEHICLE)
 		viewableText[0] += ProjectData::vehicleNames[eventID];
 	else if (eventType == EVENT)
@@ -15537,7 +15537,7 @@ QStringList BaseEvent::OpenMenu::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Open Menu: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Open Menu: ");
 	if (menuReferencedInVariable)
 		viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(menuID));
 	else
@@ -15714,28 +15714,28 @@ QStringList BaseEvent::PanScreen::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Pan Screen: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Pan Screen: ");
 	if (operation == LOCK_PAN_STATE)
-		viewableText[0] += "Lock Pan State";
+		viewableText[0] += QCoreApplication::translate("Event", "Lock Pan State");
 	else if (operation == UNLOCK_PAN_STATE)
-		viewableText[0] += "Unlock Pan State";
+		viewableText[0] += QCoreApplication::translate("Event", "Unlock Pan State");
 	else if (operation == PAN_SCREEN)
 	{
 		if (pan == DIRECTION)
 		{
 			if (panDirection.direction == UP)
-				viewableText[0] += "Pan Up ";
+				viewableText[0] += QCoreApplication::translate("Event", "Pan Up ");
 			else if (panDirection.direction == DOWN)
-				viewableText[0] += "Pan Down ";
+				viewableText[0] += QCoreApplication::translate("Event", "Pan Down ");
 			else if (panDirection.direction == LEFT)
-				viewableText[0] += "Pan Left ";
+				viewableText[0] += QCoreApplication::translate("Event", "Pan Left ");
 			else if (panDirection.direction == RIGHT)
-				viewableText[0] += "Pan Right ";
-			viewableText[0] += QString("%1 tiles").arg(panDirection.tiles);
+				viewableText[0] += QCoreApplication::translate("Event", "Pan Right ");
+			viewableText[0] += QString(QCoreApplication::translate("Event", "%1 tiles")).arg(panDirection.tiles);
 		}
 		else if (pan == LOCATION)
 		{
-			viewableText[0] += "Pan to (";
+			viewableText[0] += QCoreApplication::translate("Event", "Pan to (");
 			if (panLocation.coordinatesStoredInVariables)
 			{
 				viewableText[0] += QString("variable[%1], ").arg(ProjectData::numberVariableIdToString(panLocation.x));
@@ -15745,13 +15745,13 @@ QStringList BaseEvent::PanScreen::getViewableText(int indent)
 				viewableText[0] += QString("%1, %2)").arg(panLocation.x).arg(panLocation.y);
 		}
 		if (haltOtherProcesses)
-			viewableText[0] += " (Halt Other Processes During Transition)";
+			viewableText[0] += QCoreApplication::translate("Event", " (Halt Other Processes During Transition)");
 	}
 	else if (operation == RETURN_TO_ORIGIN)
 	{
-		viewableText[0] += "Return To Origin";
+		viewableText[0] += QCoreApplication::translate("Event", "Return To Origin");
 		if (haltOtherProcesses)
-			viewableText[0] += " (Halt Other Processes During Transition)";
+			viewableText[0] += QCoreApplication::translate("Event", " (Halt Other Processes During Transition)");
 	}
 	return viewableText;
 }
@@ -16045,7 +16045,7 @@ QStringList BaseEvent::PlayBGM::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Play BGM: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Play BGM: ");
 	viewableText[0] += ProjectData::getRelativeResourcePath(bgm.location);
 	return viewableText;
 }
@@ -16198,7 +16198,7 @@ QStringList BaseEvent::PlayMovie::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Play Movie: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Play Movie: ");
 	viewableText[0] += ProjectData::getRelativeResourcePath(movieLocation);
 	return viewableText;
 }
@@ -16209,7 +16209,7 @@ bool BaseEvent::PlayMovie::configureEvent(int callerID, int callerType)
 	Q_UNUSED(callerID);
 	Q_UNUSED(callerType);
 	bool configured = false;
-	QMessageBox::information(0, "Not Yet Implemented", "Movie's are not yet implemented");
+	QMessageBox::information(0, QCoreApplication::translate("Event", "Not Yet Implemented"), QCoreApplication::translate("Event", "Movie's are not yet implemented"));
 	return configured;
 }
 #endif
@@ -16313,7 +16313,7 @@ QStringList BaseEvent::PlaySoundEffect::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Play Sound Effect: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Play Sound Effect: ");
 	viewableText[0] += ProjectData::getRelativeResourcePath(soundEffect.location);
 	return viewableText;
 }
@@ -16463,17 +16463,17 @@ QStringList BaseEvent::PlaySystemBGM::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Play System BGM: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Play System BGM: ");
 	if (bgm == ProjectData::BGM_TITLESCREEN)
-		viewableText[0] += "Title Screen";
+		viewableText[0] += QCoreApplication::translate("Event", "Title Screen");
 	else if (bgm == ProjectData::BGM_BATTLE)
-		viewableText[0] += "Battle";
+		viewableText[0] += QCoreApplication::translate("Event", "Battle");
 	else if (bgm == ProjectData::BGM_VICTORY)
-		viewableText[0] += "Victory";
+		viewableText[0] += QCoreApplication::translate("Event", "Victory");
 	else if (bgm == ProjectData::BGM_INN)
-		viewableText[0] += "Inn";
+		viewableText[0] += QCoreApplication::translate("Event", "Inn");
 	else if (bgm == ProjectData::BGM_GAMEOVER)
-		viewableText[0] += "Game Over";
+		viewableText[0] += QCoreApplication::translate("Event", "Game Over");
 	return viewableText;
 }
 
@@ -16482,7 +16482,7 @@ bool BaseEvent::PlaySystemBGM::configureEvent(int callerID, int callerType)
 {
 	Q_UNUSED(callerID);
 	Q_UNUSED(callerType);
-	GetItemDialog2 *getBGM = new GetItemDialog2("System BGM", "BGM Type", QStringList() << "Title Screen" << "Battle" << "Victory" << "Inn" << "Game Over");
+	GetItemDialog2 *getBGM = new GetItemDialog2(QCoreApplication::translate("Event", "System BGM"), QCoreApplication::translate("Event", "BGM Type"), QStringList() << QCoreApplication::translate("Event", "Title Screen") << QCoreApplication::translate("Event", "Battle") << QCoreApplication::translate("Event", "Victory") << QCoreApplication::translate("Event", "Inn") << QCoreApplication::translate("Event", "Game Over"));
 	bool configured = false;
 	getBGM->setItemID(bgm);
 	if (getBGM->exec())
@@ -16580,25 +16580,25 @@ QStringList BaseEvent::PlaySystemSoundEffect::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Play System Sound Effect: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Play System Sound Effect: ");
 	if (soundEffect == ProjectData::SFX_CURSOR)
-		viewableText[0] += "Cursor";
+		viewableText[0] += QCoreApplication::translate("Event", "Cursor");
 	else if (soundEffect == ProjectData::SFX_SELECTCHOICE)
-		viewableText[0] += "Select Choice";
+		viewableText[0] += QCoreApplication::translate("Event", "Select Choice");
 	else if (soundEffect == ProjectData::SFX_BUZZER)
-		viewableText[0] += "Buzzer";
+		viewableText[0] += QCoreApplication::translate("Event", "Buzzer");
 	else if (soundEffect == ProjectData::SFX_CANCEL)
-		viewableText[0] += "Cancel";
+		viewableText[0] += QCoreApplication::translate("Event", "Cancel");
 	else if (soundEffect == ProjectData::SFX_BATTLETRANSITION)
-		viewableText[0] += "Battle Transition";
+		viewableText[0] += QCoreApplication::translate("Event", "Battle Transition");
 	else if (soundEffect == ProjectData::SFX_FLEEBATTLE)
-		viewableText[0] += "Flee Battle";
+		viewableText[0] += QCoreApplication::translate("Event", "Flee Battle");
 	else if (soundEffect == ProjectData::SFX_CHARACTERLEVELUP)
-		viewableText[0] += "Character Level Up";
+		viewableText[0] += QCoreApplication::translate("Event", "Character Level Up");
 	else if (soundEffect == ProjectData::SFX_EVADEATTACK)
-		viewableText[0] += "Evade Attack";
+		viewableText[0] += QCoreApplication::translate("Event", "Evade Attack");
 	else if (soundEffect == ProjectData::SFX_ITEMUSED)
-		viewableText[0] += "Item Used";
+		viewableText[0] += QCoreApplication::translate("Event", "Item Used");
 	return viewableText;
 }
 
@@ -16607,7 +16607,7 @@ bool BaseEvent::PlaySystemSoundEffect::configureEvent(int callerID, int callerTy
 {
 	Q_UNUSED(callerID);
 	Q_UNUSED(callerType);
-	GetItemDialog2 *getSoundEffect = new GetItemDialog2("System SFX", "SFX Type", QStringList() << "Cursor" << "Select Choice" << "Buzzer" << "Cancel" << "Battle Transition" << "Flee Battle" << "Character Level Up" << "Evade Attack" << "Item Used");
+	GetItemDialog2 *getSoundEffect = new GetItemDialog2(QCoreApplication::translate("Event", "System SFX"), QCoreApplication::translate("Event", "SFX Type"), QStringList() << QCoreApplication::translate("Event", "Cursor") << QCoreApplication::translate("Event", "Select Choice") << QCoreApplication::translate("Event", "Buzzer") << QCoreApplication::translate("Event", "Cancel") << QCoreApplication::translate("Event", "Battle Transition") << QCoreApplication::translate("Event", "Flee Battle") << QCoreApplication::translate("Event", "Character Level Up") << QCoreApplication::translate("Event", "Evade Attack") << QCoreApplication::translate("Event", "Item Used"));
 	bool configured = false;
 	getSoundEffect->setItemID(soundEffect);
 	if (getSoundEffect->exec())
@@ -16742,7 +16742,7 @@ QStringList BaseEvent::PreviousSelectedAreaBranch::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		text += "  ";
 	text += "<> ";
-	text += "Previous Selected Area Branch";
+	text += QCoreApplication::translate("Event", "Previous Selected Area Branch");
 	viewableText.append(text);
 	for (int i = 0; i < selectableAreaNames.size(); ++i)
 	{
@@ -16958,7 +16958,7 @@ QStringList BaseEvent::SaveGame::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Save Game: Slot=";
+	viewableText[0] += QCoreApplication::translate("Event", "Save Game: Slot=");
 	if (slotReferencedInVariable)
 		viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(slot));
 	else
@@ -17066,9 +17066,9 @@ QStringList BaseEvent::ScrollArea::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Scroll Area: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Scroll Area: ");
 	viewableText[0] += scrollAreaObjectName;
-	viewableText[0] += " scroll to ";
+	viewableText[0] += QCoreApplication::translate("Event", " scroll to ");
 	if (scrollTo == CHILD_OBJECT)
 		viewableText[0] += childObjectName;
 	else if (scrollTo == SPECIFIC_LOCATION)
@@ -17350,110 +17350,110 @@ QStringList BaseEvent::SetScreenTransition::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Set Screen Transition: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Set Screen Transition: ");
 	if (transitionType == TELEPORT_ERASE)
-		viewableText[0] += "Teleport Erase, ";
+		viewableText[0] += QCoreApplication::translate("Event", "Teleport Erase, ");
 	else if (transitionType == TELEPORT_SHOW)
-		viewableText[0] += "Teleport Show, ";
+		viewableText[0] += QCoreApplication::translate("Event", "Teleport Show, ");
 	else if (transitionType == MENU_ERASE)
-		viewableText[0] += "Menu Erase, ";
+		viewableText[0] += QCoreApplication::translate("Event", "Menu Erase, ");
 	else if (transitionType == MENU_SHOW)
-		viewableText[0] += "Menu Show, ";
+		viewableText[0] += QCoreApplication::translate("Event", "Menu Show, ");
 	else if (transitionType == BATTLE_ENTRY_ERASE)
-		viewableText[0] += "Battle Entry Erase, ";
+		viewableText[0] += QCoreApplication::translate("Event", "Battle Entry Erase, ");
 	else if (transitionType == BATTLE_ENTRY_SHOW)
-		viewableText[0] += "Battle Entry Show, ";
+		viewableText[0] += QCoreApplication::translate("Event", "Battle Entry Show, ");
 	else if (transitionType == BATTLE_EXIT_ERASE)
-		viewableText[0] += "Battle Exit Erase, ";
+		viewableText[0] += QCoreApplication::translate("Event", "Battle Exit Erase, ");
 	else if (transitionType == BATTLE_EXIT_SHOW)
-		viewableText[0] += "Battle Exit Show, ";
+		viewableText[0] += QCoreApplication::translate("Event", "Battle Exit Show, ");
 	if (transitionType == TELEPORT_ERASE || transitionType == MENU_ERASE || transitionType == BATTLE_ENTRY_ERASE || transitionType == BATTLE_EXIT_ERASE)
 	{
 		if (transition == ProjectData::ERASE_FADEOUT)
-			viewableText[0] += "Fade Out";
+			viewableText[0] += QCoreApplication::translate("Event", "Fade Out");
 		else if (transition == ProjectData::ERASE_REMOVEBLOCKS)
-			viewableText[0] += "Remove Blocks";
+			viewableText[0] += QCoreApplication::translate("Event", "Remove Blocks");
 		else if (transition == ProjectData::ERASE_WIPEDOWNWARD)
-			viewableText[0] += "Wipe Downward";
+			viewableText[0] += QCoreApplication::translate("Event", "Wipe Downward");
 		else if (transition == ProjectData::ERASE_WIPEUPWARD)
-			viewableText[0] += "Wipe Upward";
+			viewableText[0] += QCoreApplication::translate("Event", "Wipe Upward");
 		else if (transition == ProjectData::ERASE_VENETIANBLINDS)
-			viewableText[0] += "Venetian Blinds";
+			viewableText[0] += QCoreApplication::translate("Event", "Venetian Blinds");
 		else if (transition == ProjectData::ERASE_VERTICALBLINDS)
-			viewableText[0] += "Vertical Blinds";
+			viewableText[0] += QCoreApplication::translate("Event", "Vertical Blinds");
 		else if (transition == ProjectData::ERASE_HORIZONTALBLINDS)
-			viewableText[0] += "Horizontal Blinds";
+			viewableText[0] += QCoreApplication::translate("Event", "Horizontal Blinds");
 		else if (transition == ProjectData::ERASE_RECEDINGSQUARE)
-			viewableText[0] += "Receding Square";
+			viewableText[0] += QCoreApplication::translate("Event", "Receding Square");
 		else if (transition == ProjectData::ERASE_EXPANDINGSQUARE)
-			viewableText[0] += "Expanding Square";
+			viewableText[0] += QCoreApplication::translate("Event", "Expanding Square");
 		else if (transition == ProjectData::ERASE_SCREENMOVESUP)
-			viewableText[0] += "Screen Moves Up";
+			viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Up");
 		else if (transition == ProjectData::ERASE_SCREENMOVESDOWN)
-			viewableText[0] += "Screen Moves Down";
+			viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Down");
 		else if (transition == ProjectData::ERASE_SCREENMOVESLEFT)
-			viewableText[0] += "Screen Moves Left";
+			viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Left");
 		else if (transition == ProjectData::ERASE_SCREENMOVESRIGHT)
-			viewableText[0] += "Screen Moves Right";
+			viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Right");
 		else if (transition == ProjectData::ERASE_VERTICALDIVISION)
-			viewableText[0] += "Vertical Division";
+			viewableText[0] += QCoreApplication::translate("Event", "Vertical Division");
 		else if (transition == ProjectData::ERASE_HORIZONTALDIVISION)
-			viewableText[0] += "Horizontal Division";
+			viewableText[0] += QCoreApplication::translate("Event", "Horizontal Division");
 		else if (transition == ProjectData::ERASE_QUADRASECTION)
-			viewableText[0] += "Quadrasection";
+			viewableText[0] += QCoreApplication::translate("Event", "Quadrasection");
 		else if (transition == ProjectData::ERASE_ZOOMIN)
-			viewableText[0] += "Zoom In";
+			viewableText[0] += QCoreApplication::translate("Event", "Zoom In");
 		else if (transition == ProjectData::ERASE_MOSAIC)
-			viewableText[0] += "Mosaic";
+			viewableText[0] += QCoreApplication::translate("Event", "Mosaic");
 		else if (transition == ProjectData::ERASE_WAVERSCREEN)
-			viewableText[0] += "Waver Screen";
+			viewableText[0] += QCoreApplication::translate("Event", "Waver Screen");
 		else if (transition == ProjectData::ERASE_INSTANTANEOUS)
-			viewableText[0] += "Instant";
+			viewableText[0] += QCoreApplication::translate("Event", "Instant");
 		else if (transition == ProjectData::ERASE_NOTRANSITION)
-			viewableText[0] += "No Transition";
+			viewableText[0] += QCoreApplication::translate("Event", "No Transition");
 	}
 	else
 	{
 		if (transition == ProjectData::SHOW_FADEIN)
-			viewableText[0] += "Fade In";
+			viewableText[0] += QCoreApplication::translate("Event", "Fade In");
 		else if (transition == ProjectData::SHOW_RECONSTITUTEBLOCKS)
-			viewableText[0] += "Reconstitute Blocks";
+			viewableText[0] += QCoreApplication::translate("Event", "Reconstitute Blocks");
 		else if (transition == ProjectData::SHOW_UNWIPEDOWNWARD)
-			viewableText[0] += "Unwipe Downward";
+			viewableText[0] += QCoreApplication::translate("Event", "Unwipe Downward");
 		else if (transition == ProjectData::SHOW_UNWIPEUPWARD)
-			viewableText[0] += "Unwipe Upward";
+			viewableText[0] += QCoreApplication::translate("Event", "Unwipe Upward");
 		else if (transition == ProjectData::SHOW_VENETIANBLINDS)
-			viewableText[0] += "Venetian Blinds";
+			viewableText[0] += QCoreApplication::translate("Event", "Venetian Blinds");
 		else if (transition == ProjectData::SHOW_VERTICALBLINDS)
-			viewableText[0] += "Vertical Blinds";
+			viewableText[0] += QCoreApplication::translate("Event", "Vertical Blinds");
 		else if (transition == ProjectData::SHOW_HORIZONTALBLINDS)
-			viewableText[0] += "Horizontal Blinds";
+			viewableText[0] += QCoreApplication::translate("Event", "Horizontal Blinds");
 		else if (transition == ProjectData::SHOW_RECEDINGSQUARE)
-			viewableText[0] += "Receding Square";
+			viewableText[0] += QCoreApplication::translate("Event", "Receding Square");
 		else if (transition == ProjectData::SHOW_EXPANDINGSQUARE)
-			viewableText[0] += "Expanding Square";
+			viewableText[0] += QCoreApplication::translate("Event", "Expanding Square");
 		else if (transition == ProjectData::SHOW_SCREENMOVESDOWN)
-			viewableText[0] += "Screen Moves Down";
+			viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Down");
 		else if (transition == ProjectData::SHOW_SCREENMOVESUP)
-			viewableText[0] += "Screen Moves Up";
+			viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Up");
 		else if (transition == ProjectData::SHOW_SCREENMOVESRIGHT)
-			viewableText[0] += "Screen Moves Right";
+			viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Right");
 		else if (transition == ProjectData::SHOW_SCREENMOVESLEFT)
-			viewableText[0] += "Screen Moves Left";
+			viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Left");
 		else if (transition == ProjectData::SHOW_VERTICALUNIFY)
-			viewableText[0] += "Vertical Unify";
+			viewableText[0] += QCoreApplication::translate("Event", "Vertical Unify");
 		else if (transition == ProjectData::SHOW_HORIZONTALUNIFY)
-			viewableText[0] += "Horizontal Unify";
+			viewableText[0] += QCoreApplication::translate("Event", "Horizontal Unify");
 		else if (transition == ProjectData::SHOW_UNIFYQUADRANTS)
-			viewableText[0] += "Unify Quadrants";
+			viewableText[0] += QCoreApplication::translate("Event", "Unify Quadrants");
 		else if (transition == ProjectData::SHOW_ZOOMOUT)
-			viewableText[0] += "Zoom Out";
+			viewableText[0] += QCoreApplication::translate("Event", "Zoom Out");
 		else if (transition == ProjectData::SHOW_MOSAIC)
-			viewableText[0] += "Mosaic";
+			viewableText[0] += QCoreApplication::translate("Event", "Mosaic");
 		else if (transition == ProjectData::SHOW_WAVERSCREEN)
-			viewableText[0] += "Waver Screen";
+			viewableText[0] += QCoreApplication::translate("Event", "Waver Screen");
 		else if (transition == ProjectData::SHOW_INSTANTANEOUS)
-			viewableText[0] += "Instant";
+			viewableText[0] += QCoreApplication::translate("Event", "Instant");
 	}
 	return viewableText;
 }
@@ -17574,25 +17574,25 @@ QStringList BaseEvent::ShakeScreen::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Shake Screen: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Shake Screen: ");
 	if (action == SHAKE_ONCE)
 	{
-		viewableText[0] += "Once For ";
+		viewableText[0] += QCoreApplication::translate("Event", "Once For ");
 		if (timeStoredInVariable)
 			viewableText[0] += QString("variable[%1] deciseconds ").arg(ProjectData::numberVariableIdToString(time));
 		else
-			viewableText[0] += QString("%1 deciseconds ").arg(time);
+			viewableText[0] += QString(QCoreApplication::translate("Event", "%1 deciseconds ")).arg(time);
 		viewableText[0] += QString("strength=%1 speed=%2").arg(strength).arg(speed);
 		if (haltOtherProcesses)
-			viewableText[0] += " (Halt Other Processes During Transition)";
+			viewableText[0] += QCoreApplication::translate("Event", " (Halt Other Processes During Transition)");
 	}
 	else if (action == BEGIN_SHAKING)
 	{
-		viewableText[0] += "Begin Shaking ";
+		viewableText[0] += QCoreApplication::translate("Event", "Begin Shaking ");
 		viewableText[0] += QString("strength=%1 speed=%2").arg(strength).arg(speed);
 	}
 	else if (action == STOP_SHAKING)
-		viewableText[0] += "Stop Shaking";
+		viewableText[0] += QCoreApplication::translate("Event", "Stop Shaking");
 	return viewableText;
 }
 
@@ -17767,18 +17767,18 @@ QStringList BaseEvent::ShowBattleAnimation_Map::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Show Battle Animation: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Show Battle Animation: ");
 	viewableText[0] += ProjectData::battleAnimationNames[animationID];
 	if (targetType == HERO)
-		viewableText[0] += ", Hero";
+		viewableText[0] += QCoreApplication::translate("Event", ", Hero");
 	else if (targetType == THIS_EVENT)
-		viewableText[0] += ", This Event";
+		viewableText[0] += QCoreApplication::translate("Event", ", This Event");
 	else if (targetType == VEHICLE)
 		viewableText[0] += QString(", %1").arg(ProjectData::vehicleNames[targetID]);
 	else if (targetType == EVENT)
-		viewableText[0] += QString(", Event%1").arg(targetID, 3, 10, QChar('0'));
+		viewableText[0] += QString(QCoreApplication::translate("Event", ", Event%1")).arg(targetID, 3, 10, QChar('0'));
 	if (haltOtherProcesses)
-		viewableText[0] += " (Halt Other Processes)";
+		viewableText[0] += QCoreApplication::translate("Event", " (Halt Other Processes)");
 	return viewableText;
 }
 
@@ -17920,17 +17920,17 @@ QStringList BaseEvent::ShowGlobalAnimation::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Show Global Animation: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Show Global Animation: ");
 	if (action == PLAY_ONCE)
 	{
-		viewableText[0] += QString("Play %1 Once").arg(ProjectData::globalAnimationNames[animationID]);
+		viewableText[0] += QString(QCoreApplication::translate("Event", "Play %1 Once")).arg(ProjectData::globalAnimationNames[animationID]);
 		if (haltOtherProcesses)
-			viewableText[0] += " (Halt Other Processes)";
+			viewableText[0] += QCoreApplication::translate("Event", " (Halt Other Processes)");
 	}
 	else if (action == BEGIN_PLAYING)
-		viewableText[0] += QString("Start Playing %1").arg(ProjectData::globalAnimationNames[animationID]);
+		viewableText[0] += QString(QCoreApplication::translate("Event", "Start Playing %1")).arg(ProjectData::globalAnimationNames[animationID]);
 	else if (action == STOP_PLAYING)
-		viewableText[0] += "Stop Playing";
+		viewableText[0] += QCoreApplication::translate("Event", "Stop Playing");
 	return viewableText;
 }
 
@@ -18090,51 +18090,51 @@ QStringList BaseEvent::ShowLayer::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Show Layer: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Show Layer: ");
 	if (layerReferencedInVariable)
 		viewableText[0] += QString("layer=variable[%1], ").arg(ProjectData::numberVariableIdToString(layer));
 	else
 		viewableText[0] += QString("layer=%1, ").arg(layer);
 	if (transition == ProjectData::SHOW_FADEIN)
-		viewableText[0] += "Fade In";
+		viewableText[0] += QCoreApplication::translate("Event", "Fade In");
 	else if (transition == ProjectData::SHOW_RECONSTITUTEBLOCKS)
-		viewableText[0] += "Reconstitute Blocks";
+		viewableText[0] += QCoreApplication::translate("Event", "Reconstitute Blocks");
 	else if (transition == ProjectData::SHOW_UNWIPEDOWNWARD)
-		viewableText[0] += "Unwipe Downward";
+		viewableText[0] += QCoreApplication::translate("Event", "Unwipe Downward");
 	else if (transition == ProjectData::SHOW_UNWIPEUPWARD)
-		viewableText[0] += "Unwipe Upward";
+		viewableText[0] += QCoreApplication::translate("Event", "Unwipe Upward");
 	else if (transition == ProjectData::SHOW_VENETIANBLINDS)
-		viewableText[0] += "Venetian Blinds";
+		viewableText[0] += QCoreApplication::translate("Event", "Venetian Blinds");
 	else if (transition == ProjectData::SHOW_VERTICALBLINDS)
-		viewableText[0] += "Vertical Blinds";
+		viewableText[0] += QCoreApplication::translate("Event", "Vertical Blinds");
 	else if (transition == ProjectData::SHOW_HORIZONTALBLINDS)
-		viewableText[0] += "Horizontal Blinds";
+		viewableText[0] += QCoreApplication::translate("Event", "Horizontal Blinds");
 	else if (transition == ProjectData::SHOW_RECEDINGSQUARE)
-		viewableText[0] += "Receding Square";
+		viewableText[0] += QCoreApplication::translate("Event", "Receding Square");
 	else if (transition == ProjectData::SHOW_EXPANDINGSQUARE)
-		viewableText[0] += "Expanding Square";
+		viewableText[0] += QCoreApplication::translate("Event", "Expanding Square");
 	else if (transition == ProjectData::SHOW_SCREENMOVESDOWN)
-		viewableText[0] += "Screen Moves Down";
+		viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Down");
 	else if (transition == ProjectData::SHOW_SCREENMOVESUP)
-		viewableText[0] += "Screen Moves Up";
+		viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Up");
 	else if (transition == ProjectData::SHOW_SCREENMOVESRIGHT)
-		viewableText[0] += "Screen Moves Right";
+		viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Right");
 	else if (transition == ProjectData::SHOW_SCREENMOVESLEFT)
-		viewableText[0] += "Screen Moves Left";
+		viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Left");
 	else if (transition == ProjectData::SHOW_VERTICALUNIFY)
-		viewableText[0] += "Vertical Unify";
+		viewableText[0] += QCoreApplication::translate("Event", "Vertical Unify");
 	else if (transition == ProjectData::SHOW_HORIZONTALUNIFY)
-		viewableText[0] += "Horizontal Unify";
+		viewableText[0] += QCoreApplication::translate("Event", "Horizontal Unify");
 	else if (transition == ProjectData::SHOW_UNIFYQUADRANTS)
-		viewableText[0] += "Unify Quadrants";
+		viewableText[0] += QCoreApplication::translate("Event", "Unify Quadrants");
 	else if (transition == ProjectData::SHOW_ZOOMOUT)
-		viewableText[0] += "Zoom Out";
+		viewableText[0] += QCoreApplication::translate("Event", "Zoom Out");
 	else if (transition == ProjectData::SHOW_MOSAIC)
-		viewableText[0] += "Mosaic";
+		viewableText[0] += QCoreApplication::translate("Event", "Mosaic");
 	else if (transition == ProjectData::SHOW_WAVERSCREEN)
-		viewableText[0] += "Waver Screen";
+		viewableText[0] += QCoreApplication::translate("Event", "Waver Screen");
 	else if (transition == ProjectData::SHOW_INSTANTANEOUS)
-		viewableText[0] += "Instant";
+		viewableText[0] += QCoreApplication::translate("Event", "Instant");
 	return viewableText;
 }
 
@@ -18234,7 +18234,7 @@ QStringList BaseEvent::ShowPopupMenu::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Show Popup Menu: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Show Popup Menu: ");
 	if (menuReferencedInVariable)
 		viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(menuID));
 	else
@@ -18384,47 +18384,47 @@ QStringList BaseEvent::ShowScreen::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Show Screen: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Show Screen: ");
 	if (transition == ProjectData::SHOW_FADEIN)
-		viewableText[0] += "Fade In";
+		viewableText[0] += QCoreApplication::translate("Event", "Fade In");
 	else if (transition == ProjectData::SHOW_RECONSTITUTEBLOCKS)
-		viewableText[0] += "Reconstitute Blocks";
+		viewableText[0] += QCoreApplication::translate("Event", "Reconstitute Blocks");
 	else if (transition == ProjectData::SHOW_UNWIPEDOWNWARD)
-		viewableText[0] += "Unwipe Downward";
+		viewableText[0] += QCoreApplication::translate("Event", "Unwipe Downward");
 	else if (transition == ProjectData::SHOW_UNWIPEUPWARD)
-		viewableText[0] += "Unwipe Upward";
+		viewableText[0] += QCoreApplication::translate("Event", "Unwipe Upward");
 	else if (transition == ProjectData::SHOW_VENETIANBLINDS)
-		viewableText[0] += "Venetian Blinds";
+		viewableText[0] += QCoreApplication::translate("Event", "Venetian Blinds");
 	else if (transition == ProjectData::SHOW_VERTICALBLINDS)
-		viewableText[0] += "Vertical Blinds";
+		viewableText[0] += QCoreApplication::translate("Event", "Vertical Blinds");
 	else if (transition == ProjectData::SHOW_HORIZONTALBLINDS)
-		viewableText[0] += "Horizontal Blinds";
+		viewableText[0] += QCoreApplication::translate("Event", "Horizontal Blinds");
 	else if (transition == ProjectData::SHOW_RECEDINGSQUARE)
-		viewableText[0] += "Receding Square";
+		viewableText[0] += QCoreApplication::translate("Event", "Receding Square");
 	else if (transition == ProjectData::SHOW_EXPANDINGSQUARE)
-		viewableText[0] += "Expanding Square";
+		viewableText[0] += QCoreApplication::translate("Event", "Expanding Square");
 	else if (transition == ProjectData::SHOW_SCREENMOVESDOWN)
-		viewableText[0] += "Screen Moves Down";
+		viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Down");
 	else if (transition == ProjectData::SHOW_SCREENMOVESUP)
-		viewableText[0] += "Screen Moves Up";
+		viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Up");
 	else if (transition == ProjectData::SHOW_SCREENMOVESRIGHT)
-		viewableText[0] += "Screen Moves Right";
+		viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Right");
 	else if (transition == ProjectData::SHOW_SCREENMOVESLEFT)
-		viewableText[0] += "Screen Moves Left";
+		viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Left");
 	else if (transition == ProjectData::SHOW_VERTICALUNIFY)
-		viewableText[0] += "Vertical Unify";
+		viewableText[0] += QCoreApplication::translate("Event", "Vertical Unify");
 	else if (transition == ProjectData::SHOW_HORIZONTALUNIFY)
-		viewableText[0] += "Horizontal Unify";
+		viewableText[0] += QCoreApplication::translate("Event", "Horizontal Unify");
 	else if (transition == ProjectData::SHOW_UNIFYQUADRANTS)
-		viewableText[0] += "Unify Quadrants";
+		viewableText[0] += QCoreApplication::translate("Event", "Unify Quadrants");
 	else if (transition == ProjectData::SHOW_ZOOMOUT)
-		viewableText[0] += "Zoom Out";
+		viewableText[0] += QCoreApplication::translate("Event", "Zoom Out");
 	else if (transition == ProjectData::SHOW_MOSAIC)
-		viewableText[0] += "Mosaic";
+		viewableText[0] += QCoreApplication::translate("Event", "Mosaic");
 	else if (transition == ProjectData::SHOW_WAVERSCREEN)
-		viewableText[0] += "Waver Screen";
+		viewableText[0] += QCoreApplication::translate("Event", "Waver Screen");
 	else if (transition == ProjectData::SHOW_INSTANTANEOUS)
-		viewableText[0] += "Instant";
+		viewableText[0] += QCoreApplication::translate("Event", "Instant");
 	return viewableText;
 }
 
@@ -18541,49 +18541,49 @@ QStringList BaseEvent::ShowScreenOverlay::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Show Screen Overlay: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Show Screen Overlay: ");
 	//viewableText[0] += ProjectData::screenOverlayNames[overlayID];
 	viewableText[0] += " ";
 	if (transition == ProjectData::SHOW_FADEIN)
-		viewableText[0] += "Fade In";
+		viewableText[0] += QCoreApplication::translate("Event", "Fade In");
 	else if (transition == ProjectData::SHOW_RECONSTITUTEBLOCKS)
-		viewableText[0] += "Reconstitute Blocks";
+		viewableText[0] += QCoreApplication::translate("Event", "Reconstitute Blocks");
 	else if (transition == ProjectData::SHOW_UNWIPEDOWNWARD)
-		viewableText[0] += "Unwipe Downward";
+		viewableText[0] += QCoreApplication::translate("Event", "Unwipe Downward");
 	else if (transition == ProjectData::SHOW_UNWIPEUPWARD)
-		viewableText[0] += "Unwipe Upward";
+		viewableText[0] += QCoreApplication::translate("Event", "Unwipe Upward");
 	else if (transition == ProjectData::SHOW_VENETIANBLINDS)
-		viewableText[0] += "Venetian Blinds";
+		viewableText[0] += QCoreApplication::translate("Event", "Venetian Blinds");
 	else if (transition == ProjectData::SHOW_VERTICALBLINDS)
-		viewableText[0] += "Vertical Blinds";
+		viewableText[0] += QCoreApplication::translate("Event", "Vertical Blinds");
 	else if (transition == ProjectData::SHOW_HORIZONTALBLINDS)
-		viewableText[0] += "Horizontal Blinds";
+		viewableText[0] += QCoreApplication::translate("Event", "Horizontal Blinds");
 	else if (transition == ProjectData::SHOW_RECEDINGSQUARE)
-		viewableText[0] += "Receding Square";
+		viewableText[0] += QCoreApplication::translate("Event", "Receding Square");
 	else if (transition == ProjectData::SHOW_EXPANDINGSQUARE)
-		viewableText[0] += "Expanding Square";
+		viewableText[0] += QCoreApplication::translate("Event", "Expanding Square");
 	else if (transition == ProjectData::SHOW_SCREENMOVESDOWN)
-		viewableText[0] += "Screen Moves Down";
+		viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Down");
 	else if (transition == ProjectData::SHOW_SCREENMOVESUP)
-		viewableText[0] += "Screen Moves Up";
+		viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Up");
 	else if (transition == ProjectData::SHOW_SCREENMOVESRIGHT)
-		viewableText[0] += "Screen Moves Right";
+		viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Right");
 	else if (transition == ProjectData::SHOW_SCREENMOVESLEFT)
-		viewableText[0] += "Screen Moves Left";
+		viewableText[0] += QCoreApplication::translate("Event", "Screen Moves Left");
 	else if (transition == ProjectData::SHOW_VERTICALUNIFY)
-		viewableText[0] += "Vertical Unify";
+		viewableText[0] += QCoreApplication::translate("Event", "Vertical Unify");
 	else if (transition == ProjectData::SHOW_HORIZONTALUNIFY)
-		viewableText[0] += "Horizontal Unify";
+		viewableText[0] += QCoreApplication::translate("Event", "Horizontal Unify");
 	else if (transition == ProjectData::SHOW_UNIFYQUADRANTS)
-		viewableText[0] += "Unify Quadrants";
+		viewableText[0] += QCoreApplication::translate("Event", "Unify Quadrants");
 	else if (transition == ProjectData::SHOW_ZOOMOUT)
-		viewableText[0] += "Zoom Out";
+		viewableText[0] += QCoreApplication::translate("Event", "Zoom Out");
 	else if (transition == ProjectData::SHOW_MOSAIC)
-		viewableText[0] += "Mosaic";
+		viewableText[0] += QCoreApplication::translate("Event", "Mosaic");
 	else if (transition == ProjectData::SHOW_WAVERSCREEN)
-		viewableText[0] += "Waver Screen";
+		viewableText[0] += QCoreApplication::translate("Event", "Waver Screen");
 	else if (transition == ProjectData::SHOW_INSTANTANEOUS)
-		viewableText[0] += "Instant";
+		viewableText[0] += QCoreApplication::translate("Event", "Instant");
 	return viewableText;
 }
 
@@ -18592,8 +18592,8 @@ bool BaseEvent::ShowScreenOverlay::configureEvent(int callerID, int callerType)
 {
 	Q_UNUSED(callerID);
 	Q_UNUSED(callerType);
-	QMessageBox::information(0, "Not Implemented", "Screen Overlays are not yet implemented.");
-	TODO("Uncomment following when screen overlays are ready.");
+	QMessageBox::information(0, QCoreApplication::translate("Event", "Not Implemented"), QCoreApplication::translate("Event", "Screen Overlays are not yet implemented."));
+	TODO(QCoreApplication::translate("Event", "Uncomment following when screen overlays are ready."));
 	/*ConfigureEvent_ShowScreenOverlay *configEvent = new ConfigureEvent_ShowScreenOverlay;
 	bool configured = false;
 	configEvent->setOverlayID(overlayID);
@@ -18678,7 +18678,7 @@ QStringList BaseEvent::StoreEventID::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Store Event ID: location=";
+	viewableText[0] += QCoreApplication::translate("Event", "Store Event ID: location=");
 	if (locationStoredInVariables)
 		viewableText[0] += QString("(variable[%1], variable[%2]) layer=variable[%3] ").arg(ProjectData::numberVariableIdToString(x)).arg(ProjectData::numberVariableIdToString(y)).arg(ProjectData::numberVariableIdToString(layer));
 	else
@@ -18691,7 +18691,7 @@ QStringList BaseEvent::StoreEventID::getViewableText(int indent)
 bool BaseEvent::StoreEventID::configureEvent(int callerID, int callerType)
 {
 	Q_UNUSED(callerType);
-	ConfigureEvent_StoreTargetID *configEvent = new ConfigureEvent_StoreTargetID("Event", callerID);
+	ConfigureEvent_StoreTargetID *configEvent = new ConfigureEvent_StoreTargetID(QCoreApplication::translate("Event", "Event"), callerID);
 	bool configured = false;
 	configEvent->setXLocation(x);
 	configEvent->setYLocation(y);
@@ -18795,7 +18795,7 @@ QStringList BaseEvent::StoreTerrainID::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Store Terrain ID: location=";
+	viewableText[0] += QCoreApplication::translate("Event", "Store Terrain ID: location=");
 	if (locationStoredInVariables)
 		viewableText[0] += QString("(variable[%1], variable[%2]) layer=variable[%3] ").arg(ProjectData::numberVariableIdToString(x)).arg(ProjectData::numberVariableIdToString(y)).arg(ProjectData::numberVariableIdToString(layer));
 	else
@@ -18808,7 +18808,7 @@ QStringList BaseEvent::StoreTerrainID::getViewableText(int indent)
 bool BaseEvent::StoreTerrainID::configureEvent(int callerID, int callerType)
 {
 	Q_UNUSED(callerType);
-	ConfigureEvent_StoreTargetID *configEvent = new ConfigureEvent_StoreTargetID("Terrain", callerID);
+	ConfigureEvent_StoreTargetID *configEvent = new ConfigureEvent_StoreTargetID(QCoreApplication::translate("Event", "Terrain"), callerID);
 	bool configured = false;
 	configEvent->setXLocation(x);
 	configEvent->setYLocation(y);
@@ -19057,7 +19057,7 @@ QStringList BaseEvent::StringOperation::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "String Operation: ";
+	viewableText[0] += QCoreApplication::translate("Event", "String Operation: ");
 	if (stringToChange == SINGLE)
 		viewableText[0] += QString("string[%1]").arg(ProjectData::stringVariableIdToString(string1ID));
 	else if (stringToChange == RANGE)
@@ -19067,13 +19067,13 @@ QStringList BaseEvent::StringOperation::getViewableText(int indent)
 		viewableText[0] += QString("string[%1]").arg(ProjectData::stringVariableIdToString(string2ID));
 	}
 	if (operation == SET)
-		viewableText[0] += ", Set, ";
+		viewableText[0] += QCoreApplication::translate("Event", ", Set, ");
 	else if (operation == ADD)
-		viewableText[0] += ", Add, ";
+		viewableText[0] += QCoreApplication::translate("Event", ", Add, ");
 	else if (operation == REMOVE_FIRST_CHARACTER)
-		viewableText[0] += ", Remove First Character";
+		viewableText[0] += QCoreApplication::translate("Event", ", Remove First Character");
 	else if (operation == REMOVE_LAST_CHARACTER)
-		viewableText[0] += ", Remove Last Character";
+		viewableText[0] += QCoreApplication::translate("Event", ", Remove Last Character");
 	if (operation == SET || operation == ADD)
 	{
 		if (operand == VALUE)
@@ -19086,7 +19086,7 @@ QStringList BaseEvent::StringOperation::getViewableText(int indent)
 		}
 		else if (operand == STRING)
 		{
-			viewableText[0] += "String ";
+			viewableText[0] += QCoreApplication::translate("Event", "String ");
 			if (operandReferencedInVariable)
 				viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(operandID));
 			else
@@ -19095,303 +19095,303 @@ QStringList BaseEvent::StringOperation::getViewableText(int indent)
 		else if (operand == VARIABLE)
 		{
 			if (operandReferencedInVariable)
-				viewableText[0] += "Referenced Variable ";
+				viewableText[0] += QCoreApplication::translate("Event", "Referenced Variable ");
 			else
-				viewableText[0] += "Variable ";
+				viewableText[0] += QCoreApplication::translate("Event", "Variable ");
 			viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(operandID));
 		}
 		else if (operand == SWITCH)
 		{
-			viewableText[0] += "Switch ";
+			viewableText[0] += QCoreApplication::translate("Event", "Switch ");
 			if (operandReferencedInVariable)
 				viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(operandID));
 			else
 				viewableText[0] += QString("string[%1]").arg(ProjectData::switchVariableIdToString(operandID));
-			viewableText[0] += " On=\"";
+			viewableText[0] += QCoreApplication::translate("Event", " On=\"");
 			viewableText[0] += value1;
-			viewableText[0] += "\" Off=\"";
+			viewableText[0] += QCoreApplication::translate("Event", "\" Off=\"");
 			viewableText[0] += value2;
 			viewableText[0] += "\"";
 		}
 		else if (operand == PARTY_MEMBER_NAME)
 		{
-			viewableText[0] += "Party Member ";
+			viewableText[0] += QCoreApplication::translate("Event", "Party Member ");
 			if (operandID < 4)
 				viewableText[0] += QString::number(operandID);
 			else
 				viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(operandID - 4));
-			viewableText[0] += "\'s Name";
+			viewableText[0] += QCoreApplication::translate("Event", "\'s Name");
 		}
 		else if (operand == PARTY_MEMBER_CLASS)
 		{
-			viewableText[0] += "Party Member ";
+			viewableText[0] += QCoreApplication::translate("Event", "Party Member ");
 			if (operandID < 4)
 				viewableText[0] += QString::number(operandID);
 			else
 				viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(operandID - 4));
-			viewableText[0] += "\'s Class";
+			viewableText[0] += QCoreApplication::translate("Event", "\'s Class");
 		}
 		else if (operand == CHARACTER_NAME)
 		{
-			viewableText[0] += "Character ";
+			viewableText[0] += QCoreApplication::translate("Event", "Character ");
 			if (operandReferencedInVariable)
 				viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(operandID));
 			else
 				viewableText[0] += ProjectData::characterNames[operandID];
-			viewableText[0] += "\'s Name";
+			viewableText[0] += QCoreApplication::translate("Event", "\'s Name");
 		}
 		else if (operand == CHARACTER_CLASS)
 		{
-			viewableText[0] += "Character ";
+			viewableText[0] += QCoreApplication::translate("Event", "Character ");
 			if (operandReferencedInVariable)
 				viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(operandID));
 			else
 				viewableText[0] += ProjectData::characterNames[operandID];
-			viewableText[0] += "\'s Class";
+			viewableText[0] += QCoreApplication::translate("Event", "\'s Class");
 		}
 		else if (operand == CLASS_NAME)
 		{
-			viewableText[0] += "Class ";
+			viewableText[0] += QCoreApplication::translate("Event", "Class ");
 			if (operandReferencedInVariable)
 				viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(operandID));
 			else
 				viewableText[0] += ProjectData::classNames[operandID];
-			viewableText[0] += "\'s Name";
+			viewableText[0] += QCoreApplication::translate("Event", "\'s Name");
 		}
 		else if (operand == TERRAIN_NAME)
 		{
-			viewableText[0] += "Terrain ";
+			viewableText[0] += QCoreApplication::translate("Event", "Terrain ");
 			if (operandReferencedInVariable)
 				viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(operandID));
 			else
 				viewableText[0] += ProjectData::terrainNames[operandID];
-			viewableText[0] += "\'s Name";
+			viewableText[0] += QCoreApplication::translate("Event", "\'s Name");
 		}
 		else if (operand == SKILL_NAME)
 		{
-			viewableText[0] += "Skill ";
+			viewableText[0] += QCoreApplication::translate("Event", "Skill ");
 			if (operandReferencedInVariable)
 				viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(operandID));
 			else
 				viewableText[0] += ProjectData::skillNames[operandID];
-			viewableText[0] += "\'s Name";
+			viewableText[0] += QCoreApplication::translate("Event", "\'s Name");
 		}
 		else if (operand == SKILL_DESCRIPTION)
 		{
-			viewableText[0] += "Skill ";
+			viewableText[0] += QCoreApplication::translate("Event", "Skill ");
 			if (operandReferencedInVariable)
 				viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(operandID));
 			else
 				viewableText[0] += ProjectData::skillNames[operandID];
-			viewableText[0] += "\'s Description";
+			viewableText[0] += QCoreApplication::translate("Event", "\'s Description");
 		}
 		else if (operand == ITEM_NAME)
 		{
-			viewableText[0] += "Item ";
+			viewableText[0] += QCoreApplication::translate("Event", "Item ");
 			if (operandReferencedInVariable)
 				viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(operandID));
 			else
 				viewableText[0] += ProjectData::itemNames[operandID];
-			viewableText[0] += "\'s Name";
+			viewableText[0] += QCoreApplication::translate("Event", "\'s Name");
 		}
 		else if (operand == ITEM_DESCRIPTION)
 		{
-			viewableText[0] += "Item ";
+			viewableText[0] += QCoreApplication::translate("Event", "Item ");
 			if (operandReferencedInVariable)
 				viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(operandID));
 			else
 				viewableText[0] += ProjectData::itemNames[operandID];
-			viewableText[0] += "\'s Description";
+			viewableText[0] += QCoreApplication::translate("Event", "\'s Description");
 		}
 		else if (operand == ATTRIBUTE_NAME)
 		{
-			viewableText[0] += "Attribute ";
+			viewableText[0] += QCoreApplication::translate("Event", "Attribute ");
 			if (operandReferencedInVariable)
 				viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(operandID));
 			else
 				viewableText[0] += ProjectData::attributeNames[operandID];
-			viewableText[0] += "\'s Name";
+			viewableText[0] += QCoreApplication::translate("Event", "\'s Name");
 		}
 		else if (operand == CONDITION_NAME)
 		{
-			viewableText[0] += "Condition ";
+			viewableText[0] += QCoreApplication::translate("Event", "Condition ");
 			if (operandReferencedInVariable)
 				viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(operandID));
 			else
 				viewableText[0] += ProjectData::conditionNames[operandID];
-			viewableText[0] += "\'s Name";
+			viewableText[0] += QCoreApplication::translate("Event", "\'s Name");
 		}
 		else if (operand == SYSTEM_STRING)
 		{
-			viewableText[0] += "System String (";
+			viewableText[0] += QCoreApplication::translate("Event", "System String (");
 			if (operandID == ProjectData::STRING_BATTLEMSG_BEGIN)
-				viewableText[0] += "Battle Message: Begin";
+				viewableText[0] += QCoreApplication::translate("Event", "Battle Message: Begin");
 			else if (operandID == ProjectData::STRING_BATTLEMSG_INITIATIVE)
-				viewableText[0] += "Battle Message: Initiative";
+				viewableText[0] += QCoreApplication::translate("Event", "Battle Message: Initiative");
 			else if (operandID == ProjectData::STRING_BATTLEMSG_MISS)
-				viewableText[0] += "Battle Message: Miss";
+				viewableText[0] += QCoreApplication::translate("Event", "Battle Message: Miss");
 			else if (operandID == ProjectData::STRING_BATTLEMSG_FAILESCAPE)
-				viewableText[0] += "Battle Message: Failed Escape";
+				viewableText[0] += QCoreApplication::translate("Event", "Battle Message: Failed Escape");
 			else if (operandID == ProjectData::STRING_BATTLEMSG_VICTORY)
-				viewableText[0] += "Battle Message: Victory";
+				viewableText[0] += QCoreApplication::translate("Event", "Battle Message: Victory");
 			else if (operandID == ProjectData::STRING_BATTLEMSG_DEFEAT)
-				viewableText[0] += "Battle Message: Defeat";
+				viewableText[0] += QCoreApplication::translate("Event", "Battle Message: Defeat");
 			else if (operandID == ProjectData::STRING_BATTLEMSG_EXPERIENCEGAIN)
-				viewableText[0] += "Battle Message: Experience Gained";
+				viewableText[0] += QCoreApplication::translate("Event", "Battle Message: Experience Gained");
 			else if (operandID == ProjectData::STRING_BATTLEMSG_MONEYGAIN)
-				viewableText[0] += "Battle Message: Money Gained";
+				viewableText[0] += QCoreApplication::translate("Event", "Battle Message: Money Gained");
 			else if (operandID == ProjectData::STRING_BATTLEMSG_ITEMGAIN)
-				viewableText[0] += "Battle Message: Item Gained";
+				viewableText[0] += QCoreApplication::translate("Event", "Battle Message: Item Gained");
 			else if (operandID == ProjectData::STRING_LEVELUP)
-				viewableText[0] += "Level Up";
+				viewableText[0] += QCoreApplication::translate("Event", "Level Up");
 			else if (operandID == ProjectData::STRING_SKILLLEARNED)
-				viewableText[0] += "Skill Learned";
+				viewableText[0] += QCoreApplication::translate("Event", "Skill Learned");
 			else if (operandID == ProjectData::STRING_SHOPMSG_GREETING)
-				viewableText[0] += "Shop Message: Greeting";
+				viewableText[0] += QCoreApplication::translate("Event", "Shop Message: Greeting");
 			else if (operandID == ProjectData::STRING_SHOPMSG_AFTERFIRSTTRANSACTION)
-				viewableText[0] += "Shop Message: After First Transaction";
+				viewableText[0] += QCoreApplication::translate("Event", "Shop Message: After First Transaction");
 			else if (operandID == ProjectData::STRING_SHOPMSG_BUY)
-				viewableText[0] += "Shop Message: Buy";
+				viewableText[0] += QCoreApplication::translate("Event", "Shop Message: Buy");
 			else if (operandID == ProjectData::STRING_SHOPMSG_SELL)
-				viewableText[0] += "Shop Message: Sell";
+				viewableText[0] += QCoreApplication::translate("Event", "Shop Message: Sell");
 			else if (operandID == ProjectData::STRING_SHOPMSG_DONE)
-				viewableText[0] += "Shop Message: Done";
+				viewableText[0] += QCoreApplication::translate("Event", "Shop Message: Done");
 			else if (operandID == ProjectData::STRING_SHOPMSG_BUYITEM)
-				viewableText[0] += "Shop Message: Buy Item";
+				viewableText[0] += QCoreApplication::translate("Event", "Shop Message: Buy Item");
 			else if (operandID == ProjectData::STRING_SHOPMSG_BUYHOWMANY)
-				viewableText[0] += "Shop Message: Buy How Many";
+				viewableText[0] += QCoreApplication::translate("Event", "Shop Message: Buy How Many");
 			else if (operandID == ProjectData::STRING_SHOPMSG_BUYCOMPLETE)
-				viewableText[0] += "Shop Message: Buy Complete";
+				viewableText[0] += QCoreApplication::translate("Event", "Shop Message: Buy Complete");
 			else if (operandID == ProjectData::STRING_SHOPMSG_SELLITEM)
-				viewableText[0] += "Shop Message: Sell Item";
+				viewableText[0] += QCoreApplication::translate("Event", "Shop Message: Sell Item");
 			else if (operandID == ProjectData::STRING_SHOPMSG_SELLHOWMANY)
-				viewableText[0] += "Shop Message: Sell How Many";
+				viewableText[0] += QCoreApplication::translate("Event", "Shop Message: Sell How Many");
 			else if (operandID == ProjectData::STRING_SHOPMSG_SELLCOMPLETE)
-				viewableText[0] += "Shop Message: Sell Complete";
+				viewableText[0] += QCoreApplication::translate("Event", "Shop Message: Sell Complete");
 			else if (operandID == ProjectData::STRING_INNMSG_PRICEINTRO)
-				viewableText[0] += "Inn Message: Price Intro";
+				viewableText[0] += QCoreApplication::translate("Event", "Inn Message: Price Intro");
 			else if (operandID == ProjectData::STRING_INNMSG_ACCEPTINQUIRY)
-				viewableText[0] += "Inn Message: Accept Inquiry";
+				viewableText[0] += QCoreApplication::translate("Event", "Inn Message: Accept Inquiry");
 			else if (operandID == ProjectData::STRING_INNMSG_ACCEPT)
-				viewableText[0] += "Inn Message: Accept";
+				viewableText[0] += QCoreApplication::translate("Event", "Inn Message: Accept");
 			else if (operandID == ProjectData::STRING_INNMSG_DECLINE)
-				viewableText[0] += "Inn Message: Decline";
+				viewableText[0] += QCoreApplication::translate("Event", "Inn Message: Decline");
 			else if (operandID == ProjectData::STRING_OTHER_ITEMSPOSSESSED)
-				viewableText[0] += "Other: Items Possessed";
+				viewableText[0] += QCoreApplication::translate("Event", "Other: Items Possessed");
 			else if (operandID == ProjectData::STRING_OTHER_ITEMSEQUIPPED)
-				viewableText[0] += "Other: Items Equipped";
+				viewableText[0] += QCoreApplication::translate("Event", "Other: Items Equipped");
 			else if (operandID == ProjectData::STRING_OTHER_CURRENCY)
-				viewableText[0] += "Other: Currency";
+				viewableText[0] += QCoreApplication::translate("Event", "Other: Currency");
 			else if (operandID == ProjectData::STRING_STATSANDEQUIP_LEVEL)
-				viewableText[0] += "Stat: Level";
+				viewableText[0] += QCoreApplication::translate("Event", "Stat: Level");
 			else if (operandID == ProjectData::STRING_STATSANDEQUIP_LEVELSHORT)
-				viewableText[0] += "Stat: Level short form";
+				viewableText[0] += QCoreApplication::translate("Event", "Stat: Level short form");
 			else if (operandID == ProjectData::STRING_STATSANDEQUIP_HP)
-				viewableText[0] += "Stat: HP";
+				viewableText[0] += QCoreApplication::translate("Event", "Stat: HP");
 			else if (operandID == ProjectData::STRING_STATSANDEQUIP_HPSHORT)
-				viewableText[0] += "Stat: HP short form";
+				viewableText[0] += QCoreApplication::translate("Event", "Stat: HP short form");
 			else if (operandID == ProjectData::STRING_STATSANDEQUIP_MP)
-				viewableText[0] += "Stat: MP";
+				viewableText[0] += QCoreApplication::translate("Event", "Stat: MP");
 			else if (operandID == ProjectData::STRING_STATSANDEQUIP_MPSHORT)
-				viewableText[0] += "Stat: MP short form";
+				viewableText[0] += QCoreApplication::translate("Event", "Stat: MP short form");
 			else if (operandID == ProjectData::STRING_STATSANDEQUIP_NORMALSTATUS)
-				viewableText[0] += "Stat: Normal Status";
+				viewableText[0] += QCoreApplication::translate("Event", "Stat: Normal Status");
 			else if (operandID == ProjectData::STRING_STATSANDEQUIP_EXPERIENCE)
-				viewableText[0] += "Stat: Experience";
+				viewableText[0] += QCoreApplication::translate("Event", "Stat: Experience");
 			else if (operandID == ProjectData::STRING_STATSANDEQUIP_ATTACK)
-				viewableText[0] += "Stat: Attack";
+				viewableText[0] += QCoreApplication::translate("Event", "Stat: Attack");
 			else if (operandID == ProjectData::STRING_STATSANDEQUIP_DEFENSE)
-				viewableText[0] += "Stat: Defense";
+				viewableText[0] += QCoreApplication::translate("Event", "Stat: Defense");
 			else if (operandID == ProjectData::STRING_STATSANDEQUIP_WISDOM)
-				viewableText[0] += "Stat: Wisdom";
+				viewableText[0] += QCoreApplication::translate("Event", "Stat: Wisdom");
 			else if (operandID == ProjectData::STRING_STATSANDEQUIP_AGILITY)
-				viewableText[0] += "Stat: Agility";
+				viewableText[0] += QCoreApplication::translate("Event", "Stat: Agility");
 			else if (operandID == ProjectData::STRING_STATSANDEQUIP_MPUSED)
-				viewableText[0] += "Equipment: MP Used";
+				viewableText[0] += QCoreApplication::translate("Event", "Equipment: MP Used");
 			else if (operandID == ProjectData::STRING_STATSANDEQUIP_WEAPON)
-				viewableText[0] += "Equipment: Weapon";
+				viewableText[0] += QCoreApplication::translate("Event", "Equipment: Weapon");
 			else if (operandID == ProjectData::STRING_STATSANDEQUIP_SHIELD)
-				viewableText[0] += "Equipment: Shield";
+				viewableText[0] += QCoreApplication::translate("Event", "Equipment: Shield");
 			else if (operandID == ProjectData::STRING_STATSANDEQUIP_ARMOR)
-				viewableText[0] += "Equipment: Armor";
+				viewableText[0] += QCoreApplication::translate("Event", "Equipment: Armor");
 			else if (operandID == ProjectData::STRING_STATSANDEQUIP_HELMET)
-				viewableText[0] += "Equipment: Helmet";
+				viewableText[0] += QCoreApplication::translate("Event", "Equipment: Helmet");
 			else if (operandID == ProjectData::STRING_STATSANDEQUIP_ACCESSORY)
-				viewableText[0] += "Equipment: Accessory";
+				viewableText[0] += QCoreApplication::translate("Event", "Equipment: Accessory");
 			else if (operandID == ProjectData::STRING_COMMAND_FIGHT)
-				viewableText[0] += "Command: Fight";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: Fight");
 			else if (operandID == ProjectData::STRING_COMMAND_AUTOFIGHT)
-				viewableText[0] += "Command: Auto-Fight";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: Auto-Fight");
 			else if (operandID == ProjectData::STRING_COMMAND_ESCAPE)
-				viewableText[0] += "Command: Escape";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: Escape");
 			else if (operandID == ProjectData::STRING_COMMAND_ITEM)
-				viewableText[0] += "Command: Item";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: Item");
 			else if (operandID == ProjectData::STRING_COMMAND_SKILL)
-				viewableText[0] += "Command: Skill";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: Skill");
 			else if (operandID == ProjectData::STRING_COMMAND_EQUIP)
-				viewableText[0] += "Command: Equip";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: Equip");
 			else if (operandID == ProjectData::STRING_COMMAND_SAVE)
-				viewableText[0] += "Command: Save";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: Save");
 			else if (operandID == ProjectData::STRING_COMMAND_QUIT)
-				viewableText[0] += "Command: Quit";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: Quit");
 			else if (operandID == ProjectData::STRING_COMMAND_STATUS)
-				viewableText[0] += "Command: Status";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: Status");
 			else if (operandID == ProjectData::STRING_COMMAND_ROW)
-				viewableText[0] += "Command: Row";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: Row");
 			else if (operandID == ProjectData::STRING_COMMAND_ORDER)
-				viewableText[0] += "Command: Order";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: Order");
 			else if (operandID == ProjectData::STRING_COMMAND_NEWGAME)
-				viewableText[0] += "Command: New Game";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: New Game");
 			else if (operandID == ProjectData::STRING_COMMAND_LOADGAME)
-				viewableText[0] += "Command: Load Game";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: Load Game");
 			else if (operandID == ProjectData::STRING_COMMAND_ENDGAME)
-				viewableText[0] += "Command: End Game";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: End Game");
 			else if (operandID == ProjectData::STRING_COMMAND_WAITON)
-				viewableText[0] += "Command: Wait ON";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: Wait ON");
 			else if (operandID == ProjectData::STRING_COMMAND_WAITOFF)
-				viewableText[0] += "Command: Wait OFF";
+				viewableText[0] += QCoreApplication::translate("Event", "Command: Wait OFF");
 			else if (operandID == ProjectData::STRING_SAVEQUITSCREENMSG_SAVESLOT)
-				viewableText[0] += "Save/Quit: Save Slot";
+				viewableText[0] += QCoreApplication::translate("Event", "Save/Quit: Save Slot");
 			else if (operandID == ProjectData::STRING_SAVEQUITSCREENMSG_LOADSLOT)
-				viewableText[0] += "Save/Quit: Load Slot";
+				viewableText[0] += QCoreApplication::translate("Event", "Save/Quit: Load Slot");
 			else if (operandID == ProjectData::STRING_SAVEQUITSCREENMSG_CONFIRMQUIT)
-				viewableText[0] += "Save/Quit: Confirm Quit";
+				viewableText[0] += QCoreApplication::translate("Event", "Save/Quit: Confirm Quit");
 			else if (operandID == ProjectData::STRING_SAVEQUITSCREENMSG_YES)
-				viewableText[0] += "Save/Quit: Yes";
+				viewableText[0] += QCoreApplication::translate("Event", "Save/Quit: Yes");
 			else if (operandID == ProjectData::STRING_SAVEQUITSCREENMSG_NO)
-				viewableText[0] += "Save/Quit: No";
+				viewableText[0] += QCoreApplication::translate("Event", "Save/Quit: No");
 			else if (operandID == ProjectData::STRING_MISC_PARTYSMONEY)
-				viewableText[0] += "Misc: Party\'s Money";
+				viewableText[0] += QCoreApplication::translate("Event", "Misc: Party\'s Money");
 			else if (operandID == ProjectData::STRING_MISC_TOTALTIMEPLAYED)
-				viewableText[0] += "Misc: Total Time Played";
+				viewableText[0] += QCoreApplication::translate("Event", "Misc: Total Time Played");
 			viewableText[0] += ")";
 		}
 		else if (operand == VEHICLE_NAME)
 		{
-			viewableText[0] += "Vehicle ";
+			viewableText[0] += QCoreApplication::translate("Event", "Vehicle ");
 			if (operandReferencedInVariable)
 				viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(operandID));
 			else
 				viewableText[0] += ProjectData::vehicleNames[operandID];
-			viewableText[0] += "\'s Name";
+			viewableText[0] += QCoreApplication::translate("Event", "\'s Name");
 		}
 		else if (operand == MONSTER_NAME)
 		{
-			viewableText[0] += "Monster ";
+			viewableText[0] += QCoreApplication::translate("Event", "Monster ");
 			if (operandReferencedInVariable)
 				viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(operandID));
 			else
 				viewableText[0] += ProjectData::monsterNames[operandID];
-			viewableText[0] += "\'s Name";
+			viewableText[0] += QCoreApplication::translate("Event", "\'s Name");
 		}
 		else if (operand == MONSTER_GROUP_NAME)
 		{
-			viewableText[0] += "Monster Group ";
+			viewableText[0] += QCoreApplication::translate("Event", "Monster Group ");
 			if (operandReferencedInVariable)
 				viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(operandID));
 			else
 				viewableText[0] += ProjectData::monsterGroupNames[operandID];
-			viewableText[0] += "\'s Name";
+			viewableText[0] += QCoreApplication::translate("Event", "\'s Name");
 		}
 	}
 	return viewableText;
@@ -19895,7 +19895,7 @@ QStringList BaseEvent::SwapTile::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Swap Tile: location=";
+	viewableText[0] += QCoreApplication::translate("Event", "Swap Tile: location=");
 	if (locationStoredInVariables)
 		viewableText[0] += QString("(variable[%1], variable[%2]) layer=variable[%3] ").arg(ProjectData::numberVariableIdToString(x)).arg(ProjectData::numberVariableIdToString(y)).arg(ProjectData::numberVariableIdToString(layer));
 	else
@@ -20069,13 +20069,13 @@ QStringList BaseEvent::SwitchOperation::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Switch Operation: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Switch Operation: ");
 	if (operation == TURN_ON)
-		viewableText[0] += "Turn On ";
+		viewableText[0] += QCoreApplication::translate("Event", "Turn On ");
 	else if (operation == TURN_OFF)
-		viewableText[0] += "Turn Off ";
+		viewableText[0] += QCoreApplication::translate("Event", "Turn Off ");
 	else
-		viewableText[0] += "Toggle ";
+		viewableText[0] += QCoreApplication::translate("Event", "Toggle ");
 	if (switchToChange == SINGLE)
 		viewableText[0] += QString("string[%1]").arg(ProjectData::switchVariableIdToString(switch1ID));
 	else if (switchToChange == RANGE)
@@ -20245,7 +20245,7 @@ QStringList BaseEvent::Teleport::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Teleport: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Teleport: ");
 	if (coordinatesStoredInVariables)
 	{
 		viewableText[0] += QString("map=variable[%1]").arg(ProjectData::numberVariableIdToString(mapID));
@@ -20262,15 +20262,15 @@ QStringList BaseEvent::Teleport::getViewableText(int indent)
 		viewableText[0] += QString(" (%1, %2) layer=%3 ").arg(x).arg(y).arg(layer);
 	}
 	if (facing == RETAIN_CURRENT_FACING)
-		viewableText[0] += "Retain Facing";
+		viewableText[0] += QCoreApplication::translate("Event", "Retain Facing");
 	else if (facing == FACE_UP)
-		viewableText[0] += "Face Up";
+		viewableText[0] += QCoreApplication::translate("Event", "Face Up");
 	else if (facing == FACE_RIGHT)
-		viewableText[0] += "Face Right";
+		viewableText[0] += QCoreApplication::translate("Event", "Face Right");
 	else if (facing == FACE_DOWN)
-		viewableText[0] += "Face Down";
+		viewableText[0] += QCoreApplication::translate("Event", "Face Down");
 	else if (facing == FACE_LEFT)
-		viewableText[0] += "Face Left";
+		viewableText[0] += QCoreApplication::translate("Event", "Face Left");
 	return viewableText;
 }
 
@@ -20416,7 +20416,7 @@ QStringList BaseEvent::TileSubstitution::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Tile Substitution: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Tile Substitution: ");
 	if (tile1ReferencedInVariables)
 	{
 		viewableText[0] += QString("tileset1=variable[%1] ").arg(ProjectData::numberVariableIdToString(tileset1ID));
@@ -20432,13 +20432,13 @@ QStringList BaseEvent::TileSubstitution::getViewableText(int indent)
 	else
 		viewableText[0] += QString("tileset2=%1 tile2=%2 ").arg(tileset2ID).arg(tile2ID);
 	if (layer == ALL)
-		viewableText[0] += "(All Layers)";
+		viewableText[0] += QCoreApplication::translate("Event", "(All Layers)");
 	else if (layer == LOWER)
-		viewableText[0] += "(Lower Layer)";
+		viewableText[0] += QCoreApplication::translate("Event", "(Lower Layer)");
 	else if (layer == HERO)
-		viewableText[0] += "(Hero Layer)";
+		viewableText[0] += QCoreApplication::translate("Event", "(Hero Layer)");
 	else if (layer == UPPER)
-		viewableText[0] += "(Upper Layer)";
+		viewableText[0] += QCoreApplication::translate("Event", "(Upper Layer)");
 	return viewableText;
 }
 
@@ -20639,7 +20639,7 @@ QStringList BaseEvent::TimerOperation::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Timer Operation: Timer=";
+	viewableText[0] += QCoreApplication::translate("Event", "Timer Operation: Timer=");
 	if (timerReferencedInVariable)
 		viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(timerID));
 	else
@@ -20647,16 +20647,16 @@ QStringList BaseEvent::TimerOperation::getViewableText(int indent)
 	viewableText[0] += ", ";
 	if (operation == SET)
 	{
-		viewableText[0] += "Set ";
+		viewableText[0] += QCoreApplication::translate("Event", "Set ");
 		if (data.setData.timeStoredInVariable)
 			viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(data.setData.seconds));
 		else
 			viewableText[0] += QString("%1:%2").arg(data.setData.minutes).arg(data.setData.seconds);
 	}
 	else if (operation == START)
-		viewableText[0] += "Start";
+		viewableText[0] += QCoreApplication::translate("Event", "Start");
 	else
-		viewableText[0] += "Stop";
+		viewableText[0] += QCoreApplication::translate("Event", "Stop");
 	return viewableText;
 }
 
@@ -20936,7 +20936,7 @@ QStringList BaseEvent::TintScreen::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Tint Screen: color=rgb";
+	viewableText[0] += QCoreApplication::translate("Event", "Tint Screen: color=rgb");
 	viewableText[0] += QString("(%1, %2, %3) ").arg(color.red()).arg(color.green()).arg(color.blue());
 	if (opacityStoredInVariable)
 		viewableText[0] += QString("opacity=variable[%1] ").arg(ProjectData::numberVariableIdToString(opacity));
@@ -20947,7 +20947,7 @@ QStringList BaseEvent::TintScreen::getViewableText(int indent)
 	else
 		viewableText[0] += QString("transitionTime=%1").arg(transitionTime);
 	if (haltOtherProcesses)
-		viewableText[0] += " (Halt Other Processes During Transition)";
+		viewableText[0] += QCoreApplication::translate("Event", " (Halt Other Processes During Transition)");
 	return viewableText;
 }
 
@@ -21100,12 +21100,12 @@ QStringList BaseEvent::TradeTwoEventLocations::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Trade Two Event Locations: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Trade Two Event Locations: ");
 	viewableText[0] += "Event1=";
 	if (event1Type == HERO)
-		viewableText[0] += "Hero";
+		viewableText[0] += QCoreApplication::translate("Event", "Hero");
 	else if (event1Type == THIS_EVENT)
-		viewableText[0] += "This Event";
+		viewableText[0] += QCoreApplication::translate("Event", "This Event");
 	else if (event1Type == VEHICLE)
 		viewableText[0] += ProjectData::vehicleNames[event1ID];
 	else if (event1Type == EVENT)
@@ -21114,7 +21114,7 @@ QStringList BaseEvent::TradeTwoEventLocations::getViewableText(int indent)
 	if (event2Type == HERO)
 		viewableText[0] += "Event2=Hero";
 	else if (event2Type == THIS_EVENT)
-		viewableText[0] += "This Event";
+		viewableText[0] += QCoreApplication::translate("Event", "This Event");
 	else if (event2Type == VEHICLE)
 		viewableText[0] += ProjectData::vehicleNames[event2ID];
 	else if (event2Type == EVENT)
@@ -21304,7 +21304,7 @@ QStringList BaseEvent::VariableMultiValueConditionalBranch::getViewableText(int 
 	for (int i = 0; i < indent; ++i)
 		text += "  ";
 	text += "<> ";
-	text += "Variable Multi-Value Conditional Branch: ";
+	text += QCoreApplication::translate("Event", "Variable Multi-Value Conditional Branch: ");
 	text += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(variableID));
 	viewableText.append(text);
 	for (int i = 0; i < values.size(); ++i)
@@ -21805,7 +21805,7 @@ QStringList BaseEvent::VariableOperation::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Variable Operation: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Variable Operation: ");
 	if (variableToChange == SINGLE)
 		viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(srcVar1ID));
 	else if (variableToChange == RANGE)
@@ -21818,17 +21818,17 @@ QStringList BaseEvent::VariableOperation::getViewableText(int indent)
 		viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(srcVar1ID));
 	viewableText[0] += ", ";
 	if (operation == SET)
-		viewableText[0] += "Set, ";
+		viewableText[0] += QCoreApplication::translate("Event", "Set, ");
 	else if (operation == ADD)
-		viewableText[0] += "Add, ";
+		viewableText[0] += QCoreApplication::translate("Event", "Add, ");
 	else if (operation == SUB)
-		viewableText[0] += "Subtract, ";
+		viewableText[0] += QCoreApplication::translate("Event", "Subtract, ");
 	else if (operation == MUL)
-		viewableText[0] += "Multiply, ";
+		viewableText[0] += QCoreApplication::translate("Event", "Multiply, ");
 	else if (operation == DIV)
-		viewableText[0] += "Divide, ";
+		viewableText[0] += QCoreApplication::translate("Event", "Divide, ");
 	else if (operation == MOD)
-		viewableText[0] += "Modulus, ";
+		viewableText[0] += QCoreApplication::translate("Event", "Modulus, ");
 	if (operand == VALUE)
 		viewableText[0] += QString::number(dstValue);
 	else if (operand == VARIABLE)
@@ -21837,7 +21837,7 @@ QStringList BaseEvent::VariableOperation::getViewableText(int indent)
 		{
 			QString string = QString("variable[%1]").arg(ProjectData::numberVariableIdToString(dstID));
 			string[0] = QChar('V');
-			viewableText[0] += "referenced";
+			viewableText[0] += QCoreApplication::translate("Event", "referenced");
 			viewableText[0] += string;
 		}
 		else
@@ -21845,12 +21845,12 @@ QStringList BaseEvent::VariableOperation::getViewableText(int indent)
 	}
 	else if (operand == RANDOM_NUMBER)
 	{
-		viewableText[0] += "Random Number min=";
+		viewableText[0] += QCoreApplication::translate("Event", "Random Number min=");
 		if (dstIDStoredInVariable)
 			viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(value1));
 		else
 			viewableText[0] += QString::number(value1);
-		viewableText[0] += " max=";
+		viewableText[0] += QCoreApplication::translate("Event", " max=");
 		if (dstIDStoredInVariable)
 			viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(value2));
 		else
@@ -21858,162 +21858,162 @@ QStringList BaseEvent::VariableOperation::getViewableText(int indent)
 	}
 	else if (operand == ITEM)
 	{
-		viewableText[0] += "Item ";
+		viewableText[0] += QCoreApplication::translate("Event", "Item ");
 		if (dstIDStoredInVariable)
 			viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(dstID));
 		else
 			viewableText[0] += ProjectData::itemNames[dstID];
-		viewableText[0] += "\'s ";
+		viewableText[0] += QCoreApplication::translate("Event", "\'s ");
 		if (dstValue == NUM_HELD)
-			viewableText[0] += "Number Held";
+			viewableText[0] += QCoreApplication::translate("Event", "Number Held");
 		else if (dstValue == NUM_EQUIPPED)
-			viewableText[0] += "Number Equipped";
+			viewableText[0] += QCoreApplication::translate("Event", "Number Equipped");
 		else if (dstValue == BUY_PRICE)
-			viewableText[0] += "Buy Price";
+			viewableText[0] += QCoreApplication::translate("Event", "Buy Price");
 		else if (dstValue == SELL_PRICE)
-			viewableText[0] += "Sell Price";
+			viewableText[0] += QCoreApplication::translate("Event", "Sell Price");
 		else if (dstValue == ITEM_ATTACK)
-			viewableText[0] += "Attack";
+			viewableText[0] += QCoreApplication::translate("Event", "Attack");
 		else if (dstValue == ITEM_DEFENSE)
-			viewableText[0] += "Defense";
+			viewableText[0] += QCoreApplication::translate("Event", "Defense");
 		else if (dstValue == ITEM_WISDOM)
-			viewableText[0] += "Wisdom";
+			viewableText[0] += QCoreApplication::translate("Event", "Wisdom");
 		else if (dstValue == ITEM_AGILITY)
-			viewableText[0] += "Agility";
+			viewableText[0] += QCoreApplication::translate("Event", "Agility");
 		
 	}
 	else if (operand == PARTY_MEMBER)
 	{
-		viewableText[0] += "Party Member ";
+		viewableText[0] += QCoreApplication::translate("Event", "Party Member ");
 		if (dstID > 3)
 			viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(dstID));
 		else
 			viewableText[0] += QString::number(dstID + 1);
-		viewableText[0] += "\'s ";
+		viewableText[0] += QCoreApplication::translate("Event", "\'s ");
 		if (dstValue == LEVEL)
-			viewableText[0] += "Level";
+			viewableText[0] += QCoreApplication::translate("Event", "Level");
 		else if (dstValue == EXPERIENCE)
-			viewableText[0] += "Experience";
+			viewableText[0] += QCoreApplication::translate("Event", "Experience");
 		else if (dstValue == HP)
-			viewableText[0] += "HP";
+			viewableText[0] += QCoreApplication::translate("Event", "HP");
 		else if (dstValue == MP)
-			viewableText[0] += "MP";
+			viewableText[0] += QCoreApplication::translate("Event", "MP");
 		else if (dstValue == MAX_HP)
-			viewableText[0] += "Max HP";
+			viewableText[0] += QCoreApplication::translate("Event", "Max HP");
 		else if (dstValue == MAX_MP)
-			viewableText[0] += "Max MP";
+			viewableText[0] += QCoreApplication::translate("Event", "Max MP");
 		else if (dstValue == ATTACK)
-			viewableText[0] += "Attack";
+			viewableText[0] += QCoreApplication::translate("Event", "Attack");
 		else if (dstValue == DEFENSE)
-			viewableText[0] += "Defense";
+			viewableText[0] += QCoreApplication::translate("Event", "Defense");
 		else if (dstValue == WISDOM)
-			viewableText[0] += "Wisdom";
+			viewableText[0] += QCoreApplication::translate("Event", "Wisdom");
 		else if (dstValue == AGILITY)
-			viewableText[0] += "Agility";
+			viewableText[0] += QCoreApplication::translate("Event", "Agility");
 		else if (dstValue == WEAPON_ID)
-			viewableText[0] += "Weapon ID";
+			viewableText[0] += QCoreApplication::translate("Event", "Weapon ID");
 		else if (dstValue == SHIELD_ID)
-			viewableText[0] += "Shield ID";
+			viewableText[0] += QCoreApplication::translate("Event", "Shield ID");
 		else if (dstValue == ARMOR_ID)
-			viewableText[0] += "Armor ID";
+			viewableText[0] += QCoreApplication::translate("Event", "Armor ID");
 		else if (dstValue == HELMET_ID)
-			viewableText[0] += "Helmet ID";
+			viewableText[0] += QCoreApplication::translate("Event", "Helmet ID");
 		else if (dstValue == ACCESSORY_ID)
-			viewableText[0] += "Accessory ID";
+			viewableText[0] += QCoreApplication::translate("Event", "Accessory ID");
 	}
 	else if (operand == CHARACTER)
 	{
-		viewableText[0] += "Character ";
+		viewableText[0] += QCoreApplication::translate("Event", "Character ");
 		if (dstIDStoredInVariable)
 			viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(dstID));
 		else
 			viewableText[0] += ProjectData::characterNames[dstID];
-		viewableText[0] += "\'s ";
+		viewableText[0] += QCoreApplication::translate("Event", "\'s ");
 		if (dstValue == LEVEL)
-			viewableText[0] += "Level";
+			viewableText[0] += QCoreApplication::translate("Event", "Level");
 		else if (dstValue == EXPERIENCE)
-			viewableText[0] += "Experience";
+			viewableText[0] += QCoreApplication::translate("Event", "Experience");
 		else if (dstValue == HP)
-			viewableText[0] += "HP";
+			viewableText[0] += QCoreApplication::translate("Event", "HP");
 		else if (dstValue == MP)
-			viewableText[0] += "MP";
+			viewableText[0] += QCoreApplication::translate("Event", "MP");
 		else if (dstValue == MAX_HP)
-			viewableText[0] += "Max HP";
+			viewableText[0] += QCoreApplication::translate("Event", "Max HP");
 		else if (dstValue == MAX_MP)
-			viewableText[0] += "Max MP";
+			viewableText[0] += QCoreApplication::translate("Event", "Max MP");
 		else if (dstValue == ATTACK)
-			viewableText[0] += "Attack";
+			viewableText[0] += QCoreApplication::translate("Event", "Attack");
 		else if (dstValue == DEFENSE)
-			viewableText[0] += "Defense";
+			viewableText[0] += QCoreApplication::translate("Event", "Defense");
 		else if (dstValue == WISDOM)
-			viewableText[0] += "Wisdom";
+			viewableText[0] += QCoreApplication::translate("Event", "Wisdom");
 		else if (dstValue == AGILITY)
-			viewableText[0] += "Agility";
+			viewableText[0] += QCoreApplication::translate("Event", "Agility");
 		else if (dstValue == WEAPON_ID)
-			viewableText[0] += "Weapon ID";
+			viewableText[0] += QCoreApplication::translate("Event", "Weapon ID");
 		else if (dstValue == SHIELD_ID)
-			viewableText[0] += "Shield ID";
+			viewableText[0] += QCoreApplication::translate("Event", "Shield ID");
 		else if (dstValue == ARMOR_ID)
-			viewableText[0] += "Armor ID";
+			viewableText[0] += QCoreApplication::translate("Event", "Armor ID");
 		else if (dstValue == HELMET_ID)
-			viewableText[0] += "Helmet ID";
+			viewableText[0] += QCoreApplication::translate("Event", "Helmet ID");
 		else if (dstValue == ACCESSORY_ID)
-			viewableText[0] += "Accessory ID";
+			viewableText[0] += QCoreApplication::translate("Event", "Accessory ID");
 	}
 	else if (operand == MONSTER)
 	{
-		viewableText[0] += "Monster ";
+		viewableText[0] += QCoreApplication::translate("Event", "Monster ");
 		if (dstIDStoredInVariable)
 			viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(dstID));
 		else
 			viewableText[0] += ProjectData::monsterNames[dstID];
-		viewableText[0] += "\'s ";
+		viewableText[0] += QCoreApplication::translate("Event", "\'s ");
 		if (dstValue == MONSTER_EXPERIENCE_GAIN)
-			viewableText[0] += "Experience Gain";
+			viewableText[0] += QCoreApplication::translate("Event", "Experience Gain");
 		else if (dstValue == MONSTER_MONEY_GAIN)
-			viewableText[0] += "Money Gain";
+			viewableText[0] += QCoreApplication::translate("Event", "Money Gain");
 		else if (dstValue == MONSTER_MAX_HP)
-			viewableText[0] += "Max HP";
+			viewableText[0] += QCoreApplication::translate("Event", "Max HP");
 		else if (dstValue == MONSTER_MAX_MP)
-			viewableText[0] += "Max MP";
+			viewableText[0] += QCoreApplication::translate("Event", "Max MP");
 		else if (dstValue == MONSTER_ATTACK)
-			viewableText[0] += "Attack";
+			viewableText[0] += QCoreApplication::translate("Event", "Attack");
 		else if (dstValue == MONSTER_DEFENSE)
-			viewableText[0] += "Defense";
+			viewableText[0] += QCoreApplication::translate("Event", "Defense");
 		else if (dstValue == MONSTER_WISDOM)
-			viewableText[0] += "Wisdom";
+			viewableText[0] += QCoreApplication::translate("Event", "Wisdom");
 		else if (dstValue == MONSTER_AGILITY)
-			viewableText[0] += "Agility";
+			viewableText[0] += QCoreApplication::translate("Event", "Agility");
 	}
 	else if (operand == TIMER_SECONDS)
 	{
-		viewableText[0] += "Timer ";
+		viewableText[0] += QCoreApplication::translate("Event", "Timer ");
 		if (dstIDStoredInVariable)
 			viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(dstID));
 		else
 			viewableText[0] += QString::number(dstID);
-		viewableText[0] += "\'s seconds";
+		viewableText[0] += QCoreApplication::translate("Event", "\'s seconds");
 	}
 	else if (operand == COMPLEX_EXPRESSION)
-		viewableText[0] += QString("Expression \"%1\"").arg(expression);
+		viewableText[0] += QString(QCoreApplication::translate("Event", "Expression \"%1\"")).arg(expression);
 	else if (operand == OTHER)
 	{
 		if (dstValue == MONEY)
-			viewableText[0] += "Party's Money";
+			viewableText[0] += QCoreApplication::translate("Event", "Party's Money");
 		else if (dstValue == SIZE_OF_PARTY)
-			viewableText[0] += "Size of Party";
+			viewableText[0] += QCoreApplication::translate("Event", "Size of Party");
 		else if (dstValue == NUM_SAVES)
-			viewableText[0] += "Number of Saves";
+			viewableText[0] += QCoreApplication::translate("Event", "Number of Saves");
 		else if (dstValue == NUM_BATTLES)
-			viewableText[0] += "Number of Battles";
+			viewableText[0] += QCoreApplication::translate("Event", "Number of Battles");
 		else if (dstValue == NUM_VICTORIES)
-			viewableText[0] += "Number of Victories";
+			viewableText[0] += QCoreApplication::translate("Event", "Number of Victories");
 		else if (dstValue == NUM_DEFEATS)
-			viewableText[0] += "Number of Defeats";
+			viewableText[0] += QCoreApplication::translate("Event", "Number of Defeats");
 		else if (dstValue == NUM_ESCAPES)
-			viewableText[0] += "Number of Escapes";
+			viewableText[0] += QCoreApplication::translate("Event", "Number of Escapes");
 		else if (dstValue == MUSIC_MILLISECONDS)
-			viewableText[0] += "BGM's Time in Milliseconds";
+			viewableText[0] += QCoreApplication::translate("Event", "BGM's Time in Milliseconds");
 	}
 	return viewableText;
 }
@@ -22546,12 +22546,12 @@ QStringList BaseEvent::Wait::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Wait: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Wait: ");
 	if (timeStoredInVariable)
 		viewableText[0] += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(time));
 	else
 		viewableText[0] += QString::number(time);
-	viewableText[0] += " decisecond(s)";
+	viewableText[0] += QCoreApplication::translate("Event", " decisecond(s)");
 	return viewableText;
 }
 
@@ -22651,25 +22651,25 @@ QStringList BaseEvent::WeatherEffects::getViewableText(int indent)
 	for (int i = 0; i < indent; ++i)
 		viewableText[0] += "  ";
 	viewableText[0] += "<> ";
-	viewableText[0] += "Weather Effects: ";
+	viewableText[0] += QCoreApplication::translate("Event", "Weather Effects: ");
 	if (effect == NONE)
-		viewableText[0] += "None";
+		viewableText[0] += QCoreApplication::translate("Event", "None");
 	else
 	{
 		if (strength == WEAK)
-			viewableText[0] += "Weak ";
+			viewableText[0] += QCoreApplication::translate("Event", "Weak ");
 		else if (strength == MEDIUM)
-			viewableText[0] += "Medium ";
+			viewableText[0] += QCoreApplication::translate("Event", "Medium ");
 		else if (strength == STRONG)
-			viewableText[0] += "Strong ";
+			viewableText[0] += QCoreApplication::translate("Event", "Strong ");
 		if (effect == RAIN)
-			viewableText[0] += "Rain";
+			viewableText[0] += QCoreApplication::translate("Event", "Rain");
 		else if (effect == SNOW)
-			viewableText[0] += "Snow";
+			viewableText[0] += QCoreApplication::translate("Event", "Snow");
 		else if (effect == FOG)
-			viewableText[0] += "Fog";
+			viewableText[0] += QCoreApplication::translate("Event", "Fog");
 		else if (effect == SANDSTORM)
-			viewableText[0] += "Sandstorm";
+			viewableText[0] += QCoreApplication::translate("Event", "Sandstorm");
 	}
 	return viewableText;
 }

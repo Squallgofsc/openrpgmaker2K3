@@ -83,7 +83,7 @@ void Database_MonsterGroups::on_bArraySize_clicked()
 		int newSize = arraysize->getValue();
 		if (newSize < numGroups)
 		{
-			int confirmdelete = QMessageBox::warning(this, "Delete Data?", QString("If you decrease the array size then\nany unsaved changes will be permanently lost.\nIs it ok to delete data?"), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
+			int confirmdelete = QMessageBox::warning(this, tr("Delete Data?"), QString(tr("If you decrease the array size then\nany unsaved changes will be permanently lost.\nIs it ok to delete data?")), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
 			if (confirmdelete == QMessageBox::Yes)
 			{
 				if (monsterGroupRef != NULL && newSize <= monsterGroupRef->getDataID())

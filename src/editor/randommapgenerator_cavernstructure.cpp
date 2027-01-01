@@ -32,7 +32,7 @@
 RandomMapGenerator_CavernStructure::RandomMapGenerator_CavernStructure(QWidget *parent) : QDialog(parent)
 {
 	setupUi(this);
-	leName->setText("Untitled");
+	leName->setText(tr("Untitled"));
 	tbLowerWallTile->setEnabled(false);
 	tbUpperWallTile->setEnabled(false);
 	tbFloorBTile->setEnabled(false);
@@ -268,7 +268,7 @@ void RandomMapGenerator_CavernStructure::generateCavernStructure(unsigned long s
 		growChances[SPACE_FLOOR] = 0.2;
 		growChances[SPACE_CEILING] = 0.175;
 	}
-	generatingIndicator = new Loading("Generating Cavern-Like Structure");
+	generatingIndicator = new Loading(tr("Generating Cavern-Like Structure"));
 	generatingIndicator->show();
 	mapWidth = sbWidth->value();
 	mapHeight = sbHeight->value();

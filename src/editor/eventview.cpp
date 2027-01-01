@@ -77,7 +77,7 @@ void EventView::keyPressEvent(QKeyEvent *event)
 			int eventID = eventIDAtRow(row);
 			if (currentEvent->getBaseType() == BaseEvent::COMMONEVENT && BaseEvent::isMapDependentType(eventList[eventID]->getEventType()) && !ProjectData::mapExists(callerID))
 			{
-				QMessageBox::warning(this, "No Map Available", "This command needs a map to be edited, but no valid map is selected.\nSelect an existing map in the Map Selector and reopen the Database.");
+				QMessageBox::warning(this, tr("No Map Available"), tr("This command needs a map to be edited, but no valid map is selected.\nSelect an existing map in the Map Selector and reopen the Database."));
 				return;
 			}
 			if (eventList[eventID]->configureEvent(callerID, callerType))

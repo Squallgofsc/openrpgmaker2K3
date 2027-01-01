@@ -16,6 +16,7 @@
  *  Copyright (C) 2011, Justin Davis <tuxdavis@gmail.com>                   *
  ****************************************************************************/
 
+#include <QCoreApplication>
 #include <QListWidget>
 #include <QMouseEvent>
 #include <QWidget>
@@ -38,12 +39,12 @@
 MenuItemList::MenuItemList(QWidget *parent) : QListWidget(parent)
 {
 	scaleFactor = 1.0;
-	addItem(new QListWidgetItem(QIcon(":/icons/menuFrame.png"), "Frame"));
-	addItem(new QListWidgetItem(QIcon(":/icons/menuText.png"), "Text"));
-	addItem(new QListWidgetItem(QIcon(":/icons/menuImage.png"), "Image"));
-	addItem(new QListWidgetItem(QIcon(":/icons/menuSelectionArea.png"), "Selectable Area"));
-	addItem(new QListWidgetItem(QIcon(":/icons/menuScrollArea.png"), "Scroll Area"));
-	addItem(new QListWidgetItem(QIcon(":/icons/menuList.png"), "Item List"));
+	addItem(new QListWidgetItem(QIcon(":/icons/menuFrame.png"), QCoreApplication::translate("MenuItemList", "Frame")));
+	addItem(new QListWidgetItem(QIcon(":/icons/menuText.png"), QCoreApplication::translate("MenuItemList", "Text")));
+	addItem(new QListWidgetItem(QIcon(":/icons/menuImage.png"), QCoreApplication::translate("MenuItemList", "Image")));
+	addItem(new QListWidgetItem(QIcon(":/icons/menuSelectionArea.png"), QCoreApplication::translate("MenuItemList", "Selectable Area")));
+	addItem(new QListWidgetItem(QIcon(":/icons/menuScrollArea.png"), QCoreApplication::translate("MenuItemList", "Scroll Area")));
+	addItem(new QListWidgetItem(QIcon(":/icons/menuList.png"), QCoreApplication::translate("MenuItemList", "Item List")));
 }
 
 MenuItemList::~MenuItemList()

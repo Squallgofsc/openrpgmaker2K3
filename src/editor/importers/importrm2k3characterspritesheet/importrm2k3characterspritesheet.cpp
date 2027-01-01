@@ -33,19 +33,19 @@ ImportRM2K3CharacterSpriteSheet::~ImportRM2K3CharacterSpriteSheet()
 
 void ImportRM2K3CharacterSpriteSheet::runImporter()
 {
-	QString fileLocation = QFileDialog::getOpenFileName(0, "Choose an RPG Maker 2000/2003 Character Sprite Sheet", QString(), "PNG Files (*.png *.PNG)");
+	QString fileLocation = QFileDialog::getOpenFileName(0, tr("Choose an RPG Maker 2000/2003 Character Sprite Sheet"), QString(), tr("PNG Files (*.png *.PNG)"));
 	if (!fileLocation.isEmpty())
 		importRM2K3CharacterSpriteSheet(fileLocation);
 }
 
 QString ImportRM2K3CharacterSpriteSheet::getImporterName()
 {
-	return "RPG Maker 2000/2003 Character Sprite Sheet";
+	return tr("RPG Maker 2000/2003 Character Sprite Sheet");
 }
 
 QString ImportRM2K3CharacterSpriteSheet::getImporterDescription()
 {
-	return "Import an RPG Maker 2000/2003 formatted character sprite sheet.";
+	return tr("Import an RPG Maker 2000/2003 formatted character sprite sheet.");
 }
 
 void ImportRM2K3CharacterSpriteSheet::importRM2K3CharacterSpriteSheet(QString fileLocation)
@@ -53,7 +53,7 @@ void ImportRM2K3CharacterSpriteSheet::importRM2K3CharacterSpriteSheet(QString fi
 	QString characterLocation;
 	QImage spriteSheet = QImage(fileLocation);
 	QImage characterSheet = QImage(72, 128, QImage::Format_ARGB32);
-	if (!validateImage(spriteSheet, fileLocation, "Character Sprite Sheet", 288, 256))
+	if (!validateImage(spriteSheet, fileLocation, tr("Character Sprite Sheet"), 288, 256))
 		return;
 	characterLocation = ProjectData::projectLocation + "/images/sprites/" + QFileInfo(fileLocation).baseName();
 	drawImage(spriteSheet, QRect(0, 0, 72, 128), characterSheet, QPoint(0, 0), 0);

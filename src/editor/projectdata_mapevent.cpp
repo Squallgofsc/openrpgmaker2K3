@@ -1252,19 +1252,19 @@ QString MapEvent::Precondition::getViewableText() const
 	QString viewableText = "";
 	if (type == SWITCH)
 	{
-		viewableText += "Switch: ";
+		viewableText += QCoreApplication::translate("Event", "Switch: ");
 		if (conditionUnion.switchCondition->switchReferencedInVariable)
 			viewableText += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(conditionUnion.switchCondition->switchID));
 		else
 			viewableText += QString("switch[%1]").arg(ProjectData::switchVariableIdToString(conditionUnion.switchCondition->switchID));
 		if (conditionUnion.switchCondition->isOn)
-			viewableText += " Is ON";
+			viewableText += QCoreApplication::translate("Event", " Is ON");
 		else
-			viewableText += " Is OFF";
+			viewableText += QCoreApplication::translate("Event", " Is OFF");
 	}
 	else if (type == VARIABLE)
 	{
-		viewableText += "Variable: ";
+		viewableText += QCoreApplication::translate("Event", "Variable: ");
 		viewableText += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(conditionUnion.variableCondition->srcVariableID));
 		if (conditionUnion.variableCondition->comparison == VariableCondition::EQUAL_TO)
 			viewableText += " == ";
@@ -1285,27 +1285,27 @@ QString MapEvent::Precondition::getViewableText() const
 	}
 	else if (type == STRING)
 	{
-		viewableText += "String: ";
+		viewableText += QCoreApplication::translate("Event", "String: ");
 		if (conditionUnion.stringCondition->srcStringReferencedInVariable)
 			viewableText += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(conditionUnion.stringCondition->srcStringID));
 		else
 			viewableText += QString("string[%1]").arg(ProjectData::stringVariableIdToString(conditionUnion.stringCondition->srcStringID));
 		if (conditionUnion.stringCondition->comparison == StringCondition::EQUAL_TO)
-			viewableText += " Is Equal To ";
+			viewableText += QCoreApplication::translate("Event", " Is Equal To ");
 		if (conditionUnion.stringCondition->comparison == StringCondition::NOT_EQUAL_TO)
-			viewableText += " Isn\'t Equal To ";
+			viewableText += QCoreApplication::translate("Event", " Isn\'t Equal To ");
 		if (conditionUnion.stringCondition->comparison == StringCondition::STARTS_WITH)
-			viewableText += " Starts With ";
+			viewableText += QCoreApplication::translate("Event", " Starts With ");
 		if (conditionUnion.stringCondition->comparison == StringCondition::ENDS_WITH)
-			viewableText += " Ends With ";
+			viewableText += QCoreApplication::translate("Event", " Ends With ");
 		if (conditionUnion.stringCondition->comparison == StringCondition::CONTAINS)
-			viewableText += " Contains ";
+			viewableText += QCoreApplication::translate("Event", " Contains ");
 		if (conditionUnion.stringCondition->comparison == StringCondition::DOES_NOT_CONTAIN)
-			viewableText += " Doesn\'t Contain ";
+			viewableText += QCoreApplication::translate("Event", " Doesn\'t Contain ");
 		if (conditionUnion.stringCondition->comparison == StringCondition::IS_EMPTY)
-			viewableText += " Is Empty ";
+			viewableText += QCoreApplication::translate("Event", " Is Empty ");
 		if (conditionUnion.stringCondition->comparison == StringCondition::IS_NOT_EMPTY)
-			viewableText += " Isn\'t Empty ";
+			viewableText += QCoreApplication::translate("Event", " Isn\'t Empty ");
 		if (conditionUnion.stringCondition->dstStringType == StringCondition::STRING_VARIABLE)
 			viewableText += QString("string[%1]").arg(ProjectData::stringVariableIdToString(conditionUnion.stringCondition->dstStringID));
 		else if (conditionUnion.stringCondition->dstStringType == StringCondition::REFERENCED_STRING)
@@ -1315,7 +1315,7 @@ QString MapEvent::Precondition::getViewableText() const
 	}
 	else if (type == TIMER)
 	{
-		viewableText += "Timer: ";
+		viewableText += QCoreApplication::translate("Event", "Timer: ");
 		if (conditionUnion.timerCondition->timerReferencedInVariable)
 			viewableText += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(conditionUnion.timerCondition->timerID));
 		else
@@ -1339,7 +1339,7 @@ QString MapEvent::Precondition::getViewableText() const
 	}
 	else if (type == MONEY)
 	{
-		viewableText += "Money: ";
+		viewableText += QCoreApplication::translate("Event", "Money: ");
 		if (conditionUnion.variableCondition->comparison == VariableCondition::EQUAL_TO)
 			viewableText += "== ";
 		if (conditionUnion.variableCondition->comparison == VariableCondition::NOT_EQUAL_TO)
@@ -1359,11 +1359,11 @@ QString MapEvent::Precondition::getViewableText() const
 	}
 	else if (type == ITEM)
 	{
-		viewableText += "Item: ";
+		viewableText += QCoreApplication::translate("Event", "Item: ");
 		if (conditionUnion.itemCondition->partyPossesses)
-			viewableText += "Party Possesses ";
+			viewableText += QCoreApplication::translate("Event", "Party Possesses ");
 		else
-			viewableText += "Party Doesn't Possess ";
+			viewableText += QCoreApplication::translate("Event", "Party Doesn't Possess ");
 		if (conditionUnion.itemCondition->itemReferencedInVariable)
 			viewableText += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(conditionUnion.itemCondition->itemID));
 		else
@@ -1371,16 +1371,16 @@ QString MapEvent::Precondition::getViewableText() const
 	}
 	else if (type == HERO)
 	{
-		viewableText += "Hero: ";
+		viewableText += QCoreApplication::translate("Event", "Hero: ");
 		if (conditionUnion.heroCondition->characterReferencedInVariable)
 			viewableText += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(conditionUnion.heroCondition->characterID));
 		else
 			viewableText += ProjectData::characterNames[conditionUnion.heroCondition->characterID];
 		if (conditionUnion.heroCondition->conditionType == HeroCondition::IN_PARTY)
-			viewableText += " Is In Party";
+			viewableText += QCoreApplication::translate("Event", " Is In Party");
 		else if (conditionUnion.heroCondition->conditionType == HeroCondition::NAME_IS)
 		{
-			viewableText += "\'s Name Is ";
+			viewableText += QCoreApplication::translate("Event", "\'s Name Is ");
 			if (conditionUnion.heroCondition->valueStoredInVariable)
 				viewableText += QString("string[%1]").arg(ProjectData::stringVariableIdToString(conditionUnion.heroCondition->value));
 			else
@@ -1388,34 +1388,34 @@ QString MapEvent::Precondition::getViewableText() const
 		}
 		else if (conditionUnion.heroCondition->conditionType == HeroCondition::LEVEL_IS_AT_LEAST)
 		{
-			viewableText += "\'s Level Is At Least ";
+			viewableText += QCoreApplication::translate("Event", "\'s Level Is At Least ");
 			viewableText += QString::number(conditionUnion.heroCondition->value);
 		}
 		else if (conditionUnion.heroCondition->conditionType == HeroCondition::HP_IS_AT_LEAST)
 		{
-			viewableText += "\'s HP Is At Least ";
+			viewableText += QCoreApplication::translate("Event", "\'s HP Is At Least ");
 			viewableText += QString::number(conditionUnion.heroCondition->value);
 		}
 		else if (conditionUnion.heroCondition->conditionType == HeroCondition::CAN_USE_SKILL)
 		{
-			viewableText += " Can Use ";
+			viewableText += QCoreApplication::translate("Event", " Can Use ");
 			viewableText += ProjectData::skillNames[conditionUnion.heroCondition->value];
 		}
 		else if (conditionUnion.heroCondition->conditionType == HeroCondition::HAS_ITEM_EQUIPPED)
 		{
-			viewableText += " Has ";
+			viewableText += QCoreApplication::translate("Event", " Has ");
 			viewableText += ProjectData::itemNames[conditionUnion.heroCondition->value];
-			viewableText += " Equipped";
+			viewableText += QCoreApplication::translate("Event", " Equipped");
 		}
 		else if (conditionUnion.heroCondition->conditionType == HeroCondition::AFFLICTED_WITH_CONDITION)
 		{
-			viewableText += " Afflicted With ";
+			viewableText += QCoreApplication::translate("Event", " Afflicted With ");
 			viewableText += ProjectData::attributeNames[conditionUnion.heroCondition->value];
 		}
 	}
 	else if (type == PARTY_IS_RIDING)
 	{
-		viewableText += "Party Is Riding: ";
+		viewableText += QCoreApplication::translate("Event", "Party Is Riding: ");
 		if (conditionUnion.partyIsRidingCondition->vehicleReferencedInVariable)
 			viewableText += QString("variable[%1]").arg(ProjectData::numberVariableIdToString(conditionUnion.partyIsRidingCondition->vehicleID));
 		else

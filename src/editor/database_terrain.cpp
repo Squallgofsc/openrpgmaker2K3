@@ -133,7 +133,7 @@ void Database_Terrain::setupTerrain()
 	nbrEncMul->setValue((*terrainRef)->getEncMultiplier());
 	(*terrainRef)->getSoundEffectInfo(&soundEffect);
 	if (soundEffect.location.isEmpty())
-		leSoundEffect->setText("(OFF)");
+		leSoundEffect->setText(tr("(OFF)"));
 	else
 		leSoundEffect->setText(QFileInfo(soundEffect.location).baseName());
 	cbSoundIfDamaged->setChecked((*terrainRef)->playSoundOnlyIfDamaged());
@@ -231,7 +231,7 @@ void Database_Terrain::on_twTerrainList_cellClicked(int row)
 	nbrEncMul->setValue((*terrainRef)->getEncMultiplier());
 	(*terrainRef)->getSoundEffectInfo(&soundEffect);
 	if (soundEffect.location.isEmpty())
-		leSoundEffect->setText("(OFF)");
+		leSoundEffect->setText(tr("(OFF)"));
 	else
 		leSoundEffect->setText(QFileInfo(soundEffect.location).baseName());
 	cbSoundIfDamaged->setChecked((*terrainRef)->playSoundOnlyIfDamaged());
@@ -307,7 +307,7 @@ void Database_Terrain::on_bArraySize_clicked()
 		int newSize = arraysize->getValue();
 		if (newSize < numTerrain)
 		{
-			int confirmdelete = QMessageBox::warning(0, "Delete Data?", QString("If you decrease the array size then\nany unsaved changes will be perminately lost.\nIs it ok to delete data?"), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
+			int confirmdelete = QMessageBox::warning(0, tr("Delete Data?"), QString(tr("If you decrease the array size then\nany unsaved changes will be perminately lost.\nIs it ok to delete data?")), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
 			if (confirmdelete == QMessageBox::Yes)
 			{
 				if (terrainRef != NULL)
@@ -657,7 +657,7 @@ void Database_Terrain::updateGlobalAnimationList()
 {
 	int numGlobalAnimations = ProjectData::globalAnimationNames.size();
 	cboxGlobalAnimation->clear();
-	cboxGlobalAnimation->addItem("(NONE)");
+	cboxGlobalAnimation->addItem(tr("(NONE)"));
 	for (int i = 0; i < numGlobalAnimations; ++i)
 		cboxGlobalAnimation->addItem(ProjectData::globalAnimationNames[i]);
 }

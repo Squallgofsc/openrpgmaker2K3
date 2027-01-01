@@ -87,7 +87,7 @@ QList<BaseEvent::VariableMultiValueConditionalBranch::VariableValue*> ConfigureE
 
 void ConfigureEvent_VariableMultiValueConditionalBranch::on_bAddValue_clicked()
 {
-	GetNumberDialog *getNumberDialog = new GetNumberDialog("Value", -2147483647, 2147483647, this);
+	GetNumberDialog *getNumberDialog = new GetNumberDialog(tr("Value"), -2147483647, 2147483647, this);
 	if (getNumberDialog->exec())
 	{
 		BaseEvent::VariableMultiValueConditionalBranch::VariableValue *value = new BaseEvent::VariableMultiValueConditionalBranch::VariableValue;
@@ -120,7 +120,7 @@ void ConfigureEvent_VariableMultiValueConditionalBranch::on_bConfigureValue_clic
 	int valueID = lwValues->currentRow();
 	if (valueID != -1)
 	{
-		GetNumberDialog *getNumberDialog = new GetNumberDialog("Value", -2147483647, 2147483647, this);
+		GetNumberDialog *getNumberDialog = new GetNumberDialog(tr("Value"), -2147483647, 2147483647, this);
 		getNumberDialog->setValue(values[valueID]->value);
 		getNumberDialog->setValueStoredInVariable(values[valueID]->valueStoredInVariable);
 		if (getNumberDialog->exec())
@@ -156,7 +156,7 @@ void ConfigureEvent_VariableMultiValueConditionalBranch::on_lwValues_itemDoubleC
 	int valueID = lwValues->row(item);
 	if (valueID != -1)
 	{
-		GetNumberDialog *getNumberDialog = new GetNumberDialog("Value", -2147483647, 2147483647, this);
+		GetNumberDialog *getNumberDialog = new GetNumberDialog(tr("Value"), -2147483647, 2147483647, this);
 		getNumberDialog->setValue(values[valueID]->value);
 		getNumberDialog->setValueStoredInVariable(values[valueID]->valueStoredInVariable);
 		if (getNumberDialog->exec())

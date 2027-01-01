@@ -242,8 +242,8 @@ venir :
   validation Windows et les packages binaires autonomes Linux/macOS restent
   à tester/produire.
 - **Import externe** : les images illisibles ou de dimensions incorrectes
-  sont désormais signalées par un message d'erreur. La traduction des
-  messages reste à faire.
+  sont désormais signalées par un message d'erreur, inclus dans le catalogue
+  FR/EN.
 - **Fonctionnalités des générations RPG Maker plus récentes** (VX, VX
   Ace, MV, MZ) : création de 2 projets basés sur ce fork et visant à
   reproduire les fonctionnalités des générations plus récentes de RPG
@@ -252,11 +252,11 @@ venir :
   y compris Monster Groups, sont documentés. Reste à rédiger ou compléter :
   les tutoriels (la page « General Tutorials » n'est qu'un espace réservé).
   Les nouvelles pages sont rédigées en anglais et en français.
-- **Traduction française de l'interface** + sélecteur de langue : l'infrastructure
-  Qt est en place et les premiers lots sont livrés (moteur, fenêtre principale
-  et les 18 onglets de la Database, Create/Open Project, Loading, Game Disk et About, 1062 messages). Le menu **Language** permet
-  de choisir FR/EN ; les autres fenêtres, dialogues et littéraux codés en dur
-  restent à traduire par lots.
+- **Traduction française de l'interface** + sélecteur de langue : le catalogue
+  FR/EN des fenêtres, dialogues, descriptions d'événements et imports est
+  terminé (**4 923 messages, 200 contextes, 0 inachevé**). Le menu
+  **Language** permet de choisir FR/EN ; `tests/check_translations.py`
+  valide l'extraction, les placeholders et le HTML.
 
 ---
 
@@ -486,7 +486,7 @@ updates are made:
   validation and standalone Linux/macOS binary packages remain to be
   tested/produced.
 - **External import**: unreadable images and incorrect dimensions now
-  produce an error message. Message translation is still pending.
+  produce an error message, included in the FR/EN catalog.
 - **Features from newer RPG Maker generations** (VX, VX Ace, MV, MZ):
   creation of 2 projects based on this fork, aiming to reproduce the
   features of newer RPG Maker generations. A distant possibility, not
@@ -495,10 +495,11 @@ updates are made:
   are documented. Still to be written or completed: the tutorials (the
   "General Tutorials" page is only a placeholder). New pages are written in
   English and French.
-- **French UI translation** + language selector: the Qt infrastructure and
-  first batches are delivered (engine, main window, all 18 Database tabs,
-  Create/Open Project, Loading, Game Disk and About, 1062 messages). The **Language** menu selects FR/EN; other windows, dialogs
-  and hard-coded literals remain to be translated in batches.
+- **French UI translation** + language selector: the FR/EN catalog for
+  windows, dialogs, event descriptions and importers is complete
+  (**4,923 messages, 200 contexts, 0 unfinished**). The **Language** menu
+  selects FR/EN; `tests/check_translations.py` validates extraction,
+  placeholders and HTML.
 
 ---
 

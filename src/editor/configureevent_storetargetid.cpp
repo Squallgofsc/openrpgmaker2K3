@@ -26,9 +26,9 @@ ConfigureEvent_StoreTargetID::ConfigureEvent_StoreTargetID(QString targetType, i
 {
 	QString varText = ProjectData::numberVariableIdToString(0);
 	setupUi(this);
-	setWindowTitle(QString("Store %1 ID").arg(targetType));
-	lblLocationTitle->setText(QString("Location of Target %1").arg(targetType));
-	lblVariableTitle->setText(QString("Store %1 ID In Variable").arg(targetType));
+	setWindowTitle(QString(tr("Store %1 ID")).arg(targetType));
+	lblLocationTitle->setText(QString(tr("Location of Target %1")).arg(targetType));
+	lblVariableTitle->setText(QString(tr("Store %1 ID In Variable")).arg(targetType));
 	lblLocation->setText("(0, 0) layer=0");
 	lblTargetVariable->setText(varText);
 	resize(sizeHint().width(), sizeHint().height());

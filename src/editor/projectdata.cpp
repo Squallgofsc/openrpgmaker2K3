@@ -315,7 +315,7 @@ bool ProjectData::createProject(QString name, QString dirName)
 	mapItems->setIcon(0, QIcon(":/icons/folder_green.png"));
 	mapItems->setFlags(Qt::ItemIsEditable | Qt::ItemIsDragEnabled | Qt::ItemIsDropEnabled | Qt::ItemIsEnabled);
 	map = new QTreeWidgetItem();
-	map->setText(0, QString("Map0000"));
+	map->setText(0, QString(QCoreApplication::translate("ProjectData", "Map0000")));
 	map->setText(1, QString("0"));
 	map->setText(2, QString("false"));
 	map->setText(3, QString("map"));
@@ -357,14 +357,14 @@ bool ProjectData::openProject(QString dirname)
 	projectLocation = projectsdir + "/" + directoryName;
 	if (!convertProjectToLatestVersion())
 	{
-		QMessageBox::critical(0, "Error", "Failed to convert project to the new file format specification.");
+		QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "Error"), QCoreApplication::translate("ProjectData", "Failed to convert project to the new file format specification."));
 		open = false;
 		return false;
 	}
 	ProjectDataNode = XMLNode::openFileHelper((projectLocation + QString("/projectdata.xml")).toLocal8Bit().data(), "openrpgmaker-projectdata");
 	if (ProjectDataNode.isEmpty() == TRUE)
 	{
-		QMessageBox::critical(0, "XML Error", XMLNode::parseError);
+		QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), XMLNode::parseError);
 		open = false;
 		return false;
 	}
@@ -533,7 +533,7 @@ bool ProjectData::loadSystemData(QString filelocation)
 	XMLNode TempNode1, TempNode2, xmlSystemData = XMLNode::openFileHelper(filelocation.toLocal8Bit().data(), "openrpgmaker-system");
 	if (xmlSystemData.isEmpty() == TRUE)
 	{
-		QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+		QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 		open = false;
 		return false;
 	}
@@ -1864,7 +1864,7 @@ int ProjectData::addMap(QTreeWidgetItem *parent)
 	int mapID = addMap(map);
 	map->setName(QString("Map%1").arg(mapID, 4, 16, QLatin1Char('0')));
 	mapNames[mapID] = map->getName();
-	mapItem->setText(0, QString("Map%1").arg(mapID, 4, 16, QLatin1Char('0')));
+	mapItem->setText(0, QString(QCoreApplication::translate("ProjectData", "Map%1")).arg(mapID, 4, 16, QLatin1Char('0')));
 	mapItem->setText(1, QString("%1").arg(mapID, 0, 16));
 	mapItem->setText(2, QString("false"));
 	mapItem->setText(3, "map");
@@ -1899,7 +1899,7 @@ void ProjectData::buildMapTree(XMLNode ParentNode)
 void ProjectData::addMapArea(QTreeWidgetItem *parent, int areaID)
 {
 	QTreeWidgetItem *item = new QTreeWidgetItem;
-	item->setText(0, QString("Area %1").arg(areaID, 2, 16, QChar('0')));
+	item->setText(0, QString(QCoreApplication::translate("ProjectData", "Area %1")).arg(areaID, 2, 16, QChar('0')));
 	item->setText(1, QString("%1").arg(areaID));
 	item->setText(2, QString("false"));
 	item->setText(3, "area");
@@ -2449,7 +2449,7 @@ bool ProjectData::loadAttributes()
 			AttributeNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-attribute");
 			if (AttributeNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			attribute = new Attribute(AttributeNode);
@@ -2481,7 +2481,7 @@ bool ProjectData::checkAttributes()
 			AttributeNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-attribute");
 			if (AttributeNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			else if (!Attribute::tryLoad(AttributeNode))
@@ -2603,7 +2603,7 @@ bool ProjectData::loadBattleAnimations()
 			BattleAnimationNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-battleanimation");
 			if (BattleAnimationNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			battleAnimation = new BattleAnimation(BattleAnimationNode);
@@ -2635,7 +2635,7 @@ bool ProjectData::checkBattleAnimations()
 			BattleAnimationNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-battleanimation");
 			if (BattleAnimationNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			else if (!BattleAnimation::tryLoad(BattleAnimationNode))
@@ -2757,7 +2757,7 @@ bool ProjectData::loadCharacters()
 			CharacterNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-character");
 			if (CharacterNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			character = new Character(CharacterNode);
@@ -2789,7 +2789,7 @@ bool ProjectData::checkCharacters()
 			CharacterNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-character");
 			if (CharacterNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			else if (!Character::tryLoad(CharacterNode))
@@ -2911,7 +2911,7 @@ bool ProjectData::loadCharacterSprites()
 			SpriteNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-charactersprite");
 			if (SpriteNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			characterSprite = new CharacterSprite(SpriteNode);
@@ -2943,7 +2943,7 @@ bool ProjectData::checkCharacterSprites()
 			SpriteNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-charactersprite");
 			if (SpriteNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			else if (!CharacterSprite::tryLoad(SpriteNode))
@@ -3065,7 +3065,7 @@ bool ProjectData::loadClasses()
 			ClassNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-class");
 			if (ClassNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			characterClass = new Class(ClassNode);
@@ -3097,7 +3097,7 @@ bool ProjectData::checkClasses()
 			ClassNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-class");
 			if (ClassNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			else if (!Class::tryLoad(ClassNode))
@@ -3219,7 +3219,7 @@ bool ProjectData::loadCommonEvents()
 			CommonEventNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-commonevent");
 			if (CommonEventNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			commonEvent = new CommonEvent(CommonEventNode);
@@ -3251,7 +3251,7 @@ bool ProjectData::checkCommonEvents()
 			CommonEventNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-commonevent");
 			if (CommonEventNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			else if (!CommonEvent::tryLoad(CommonEventNode))
@@ -3373,7 +3373,7 @@ bool ProjectData::loadConditions()
 			ConditionNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-condition");
 			if (ConditionNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			condition = new Condition(ConditionNode);
@@ -3405,7 +3405,7 @@ bool ProjectData::checkConditions()
 			ConditionNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-condition");
 			if (ConditionNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			else if (!Condition::tryLoad(ConditionNode))
@@ -3527,7 +3527,7 @@ bool ProjectData::loadFonts()
 			FontNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-font");
 			if (FontNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			font = new Font(FontNode);
@@ -3559,7 +3559,7 @@ bool ProjectData::checkFonts()
 			FontNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-font");
 			if (FontNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			else if (!Font::tryLoad(FontNode))
@@ -3681,7 +3681,7 @@ bool ProjectData::loadGlobalAnimations()
 			AnimationNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-globalanimation");
 			if (AnimationNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			globalAnimation = new GlobalAnimation(AnimationNode);
@@ -3713,7 +3713,7 @@ bool ProjectData::checkGlobalAnimations()
 			AnimationNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-globalanimation");
 			if (AnimationNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			else if (!GlobalAnimation::tryLoad(AnimationNode))
@@ -3835,7 +3835,7 @@ bool ProjectData::loadItems()
 			AnimationNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-item");
 			if (AnimationNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			item = new Item(AnimationNode);
@@ -3867,7 +3867,7 @@ bool ProjectData::checkItems()
 			AnimationNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-item");
 			if (AnimationNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			else if (!Item::tryLoad(AnimationNode))
@@ -4001,7 +4001,7 @@ bool ProjectData::loadMainMenuLayouts()
 		MenuNode = XMLNode::openFileHelper((projectLocation + "/layouts/" + fileName).toLocal8Bit().data(), "openrpgmaker-mainmenulayout");
 		if (MenuNode.isEmpty() == TRUE)
 		{
-			QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+			QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 			return false;
 		}
 		refCounter = new ReferenceCounter<MainMenuLayout>(menuID);
@@ -4027,7 +4027,7 @@ bool ProjectData::checkMainMenuLayouts()
 		MenuNode = XMLNode::openFileHelper((projectLocation + "/layouts/" + fileList[i]).toLocal8Bit().data(), "openrpgmaker-mainmenulayout");
 		if (MenuNode.isEmpty() == TRUE)
 		{
-			QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+			QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 			return false;
 		}
 		else if (!MainMenuLayout::tryLoad(MenuNode))
@@ -4155,7 +4155,7 @@ bool ProjectData::loadMaps()
 		MapNode = XMLNode::openFileHelper((projectLocation + "/maps/" + fileName).toLocal8Bit().data(), "openrpgmaker-map");
 		if (MapNode.isEmpty() == TRUE)
 		{
-			QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+			QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 			return false;
 		}
 		refCounter = new ReferenceCounter<Map>(mapID);
@@ -4181,7 +4181,7 @@ bool ProjectData::checkMaps()
 		MapNode = XMLNode::openFileHelper((projectLocation + "/maps/" + fileList[i]).toLocal8Bit().data(), "openrpgmaker-map");
 		if (MapNode.isEmpty() == TRUE)
 		{
-			QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+			QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 			return false;
 		}
 		else if (!Map::tryLoad(MapNode))
@@ -4297,7 +4297,7 @@ bool ProjectData::loadMonsterAnimations()
 			AnimationNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-monsteranimation");
 			if (AnimationNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			monsterAnimation = new MonsterAnimation(AnimationNode);
@@ -4329,7 +4329,7 @@ bool ProjectData::checkMonsterAnimations()
 			AnimationNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-monsteranimation");
 			if (AnimationNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			else if (!MonsterAnimation::tryLoad(AnimationNode))
@@ -4451,7 +4451,7 @@ bool ProjectData::loadMonsters()
 			AnimationNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-monster");
 			if (AnimationNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			monster = new Monster(AnimationNode);
@@ -4483,7 +4483,7 @@ bool ProjectData::checkMonsters()
 			AnimationNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-monster");
 			if (AnimationNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			else if (!Monster::tryLoad(AnimationNode))
@@ -4605,7 +4605,7 @@ bool ProjectData::loadMonsterGroups()
 			MonsterGroupNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-monstergroup");
 			if (MonsterGroupNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			monsterGroup = new MonsterGroup(MonsterGroupNode);
@@ -4637,7 +4637,7 @@ bool ProjectData::checkMonsterGroups()
 			MonsterGroupNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-monstergroup");
 			if (MonsterGroupNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			else if (!MonsterGroup::tryLoad(MonsterGroupNode))
@@ -4771,7 +4771,7 @@ bool ProjectData::loadPopupMenuLayouts()
 		MenuNode = XMLNode::openFileHelper((projectLocation + "/layouts/" + fileName).toLocal8Bit().data(), "openrpgmaker-popupmenulayout");
 		if (MenuNode.isEmpty() == TRUE)
 		{
-			QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+			QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 			return false;
 		}
 		refCounter = new ReferenceCounter<PopupMenuLayout>(menuID);
@@ -4797,7 +4797,7 @@ bool ProjectData::checkPopupMenuLayouts()
 		MenuNode = XMLNode::openFileHelper((projectLocation + "/layouts/" + fileList[i]).toLocal8Bit().data(), "openrpgmaker-popupmenulayout");
 		if (MenuNode.isEmpty() == TRUE)
 		{
-			QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+			QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 			return false;
 		}
 		else if (!PopupMenuLayout::tryLoad(MenuNode))
@@ -4913,7 +4913,7 @@ bool ProjectData::loadSkills()
 			SkillNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-skill");
 			if (SkillNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			skill = new Skill(SkillNode);
@@ -4945,7 +4945,7 @@ bool ProjectData::checkSkills()
 			SkillNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-skill");
 			if (SkillNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			else if (!Skill::tryLoad(SkillNode))
@@ -5047,7 +5047,7 @@ bool ProjectData::loadTitleMenuLayout()
 		MenuNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-titlemenulayout");
 		if (MenuNode.isEmpty() == TRUE)
 		{
-			QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+			QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 			return false;
 		}
 		titleMenuLayout = new TitleMenuLayout(MenuNode);
@@ -5071,7 +5071,7 @@ bool ProjectData::checkTitleMenuLayout()
 		MenuNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-titlemenulayout");
 		if (MenuNode.isEmpty() == TRUE)
 		{
-			QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+			QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 			return false;
 		}
 		else if (!TitleMenuLayout::tryLoad(MenuNode))
@@ -5161,7 +5161,7 @@ bool ProjectData::loadTerrain()
 			TerrainNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-terrain");
 			if (TerrainNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			currentTerrain = new Terrain(TerrainNode);
@@ -5193,7 +5193,7 @@ bool ProjectData::checkTerrain()
 			TerrainNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-terrain");
 			if (TerrainNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			else if (!Terrain::tryLoad(TerrainNode))
@@ -5315,7 +5315,7 @@ bool ProjectData::loadTilesets()
 			TilesetNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-tileset");
 			if (TilesetNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			tileset = new Tileset(TilesetNode);
@@ -5347,7 +5347,7 @@ bool ProjectData::checkTilesets()
 			TilesetNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-tileset");
 			if (TilesetNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			else if (!Tileset::tryLoad(TilesetNode))
@@ -5475,7 +5475,7 @@ bool ProjectData::loadVehicles()
 			VehicleNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-vehicle");
 			if (VehicleNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			vehicle = new Vehicle(VehicleNode);
@@ -5507,7 +5507,7 @@ bool ProjectData::checkVehicles()
 			VehicleNode = XMLNode::openFileHelper(fileinfo.absoluteFilePath().toLocal8Bit().data(), "openrpgmaker-vehicle");
 			if (VehicleNode.isEmpty() == TRUE)
 			{
-				QMessageBox::critical(0, "XML Error", QString(XMLNode::parseError));
+				QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "XML Error"), QString(XMLNode::parseError));
 				return false;
 			}
 			else if (!Vehicle::tryLoad(VehicleNode))
@@ -5607,13 +5607,13 @@ void ProjectData::copyFile(QString fileLocation, QString newLocation)
 	file1 = fopen(fileLocation.toUtf8().data(), "rb");
 	if (file1 == NULL)
 	{
-		QMessageBox::critical(0, "Critical Error", QString("Failed to open file \"%1\" in read-only mode.").arg(fileLocation));
+		QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "Critical Error"), QString(QCoreApplication::translate("ProjectData", "Failed to open file \"%1\" in read-only mode.")).arg(fileLocation));
 		return;
 	}
 	file2 = fopen(newLocation.toUtf8().data(), "wb");
 	if (file2 == NULL)
 	{
-		QMessageBox::critical(0, "Critical Error", QString("Failed to open file \"%1\" in write-only mode.").arg(newLocation));
+		QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "Critical Error"), QString(QCoreApplication::translate("ProjectData", "Failed to open file \"%1\" in write-only mode.")).arg(newLocation));
 		return;
 	}
 	while (!feof(file1))
@@ -5660,7 +5660,7 @@ bool ProjectData::convertProjectToLatestVersion()
 			return false;
 		if (!dir.mkdir(directoryName + "_backup"))
 		{
-			QMessageBox::critical(0, "Error", QString("Failed to make directory: \"%1\"").arg(dir.absoluteFilePath(directoryName + "_backup")));
+			QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "Error"), QString(QCoreApplication::translate("ProjectData", "Failed to make directory: \"%1\"")).arg(dir.absoluteFilePath(directoryName + QCoreApplication::translate("ProjectData", "_backup"))));
 			return false;
 		}
 		copyDirectory(projectLocation, projectLocation + "_backup");
@@ -5686,7 +5686,7 @@ bool ProjectData::convertProjectToLatestVersion()
 	}
 	else if (projectDataFileFormatVersion > FILE_FORMAT_VERSION)
 	{
-		QMessageBox::critical(0, "Error", QString("The current project was made with the file format version %1.\nThis version of Open RPG Maker 2K3 only supports up to version %2.").arg(projectDataFileFormatVersion).arg(FILE_FORMAT_VERSION));
+		QMessageBox::critical(0, QCoreApplication::translate("ProjectData", "Error"), QString(QCoreApplication::translate("ProjectData", "The current project was made with the file format version %1.\nThis version of Open RPG Maker 2K3 only supports up to version %2.")).arg(projectDataFileFormatVersion).arg(FILE_FORMAT_VERSION));
 		return false;
 	}
 	return true;

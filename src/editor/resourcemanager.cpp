@@ -65,10 +65,10 @@ ResourceManager::~ResourceManager()
 
 void ResourceManager::on_bExport_clicked()
 {
-	QString fileLocation = QFileDialog::getSaveFileName(0, "Save Location", QDir::homePath(), "Open RPG Maker 2K3 Resources (*.orpgmresource)");
+	QString fileLocation = QFileDialog::getSaveFileName(0, tr("Save Location"), QDir::homePath(), tr("Open RPG Maker 2K3 Resources (*.orpgmresource)"));
 	if (!fileLocation.isEmpty())
 	{
-		Loading *loading = new Loading("Importing Resources", this);
+		Loading *loading = new Loading(tr("Importing Resources"), this);
 		XMLNode ResourceNode = XMLNode::createXMLTopNode("openrpgmaker-resource");
 		XMLNode FilesNode = ResourceNode.addChild("files");
 		XMLNode FileNode;
@@ -325,7 +325,7 @@ void ResourceManager::on_bImportExternal_clicked()
 
 void ResourceManager::on_bImportORPGM_clicked()
 {
-	QString fileLocation = QFileDialog::getOpenFileName(0, "File Location", QDir::homePath(), "Open RPG Maker 2K3 Resources (*.orpgmresource)");
+	QString fileLocation = QFileDialog::getOpenFileName(0, tr("File Location"), QDir::homePath(), tr("Open RPG Maker 2K3 Resources (*.orpgmresource)"));
 	if (!fileLocation.isEmpty())
 	{
 		XMLNode ResourceNode, TempNode, FilesNode, FileNode;
@@ -334,10 +334,10 @@ void ResourceManager::on_bImportORPGM_clicked()
 		QString resourceType;
 		ResourceNode = XMLNode::parseString(xmlData.toUtf8().data(), "openrpgmaker-resource", &results);
 		if (ResourceNode.isEmpty() == TRUE)
-			QMessageBox::critical(0, "XML Error", QString("Error parsing resource file \"%1\"\nXML Error Message: %2").arg(fileLocation).arg(XMLNode::getError(results.error)));
+			QMessageBox::critical(0, tr("XML Error"), QString(tr("Error parsing resource file \"%1\"\nXML Error Message: %2")).arg(fileLocation).arg(XMLNode::getError(results.error)));
 		else
 		{
-			Loading *loading = new Loading("Importing Resources", this);
+			Loading *loading = new Loading(tr("Importing Resources"), this);
 			loading->show();
 			FilesNode = ResourceNode.getChildNode("files");
 			for (int i = 0; i < FilesNode.nChildNode("file"); ++i)
@@ -537,7 +537,7 @@ void ResourceManager::buildResourceTree()
 	popupMenuIDs.clear();
 	fileLocations.clear();
 	twResources->clear();
-	topLevelItem = new QTreeWidgetItem(QStringList() << "Attributes");
+	topLevelItem = new QTreeWidgetItem(QStringList() << tr("Attributes"));
 	topLevelItem->setFlags(Qt::ItemIsEnabled);
 	twResources->addTopLevelItem(topLevelItem);
 	for (int i = 0; i < ProjectData::attributeNames.size(); ++i)
@@ -548,7 +548,7 @@ void ResourceManager::buildResourceTree()
 		topLevelItem->addChild(resourceItem);
 		attributeItems.append(resourceItem);
 	}
-	topLevelItem = new QTreeWidgetItem(QStringList() << "Battle Animations");
+	topLevelItem = new QTreeWidgetItem(QStringList() << tr("Battle Animations"));
 	topLevelItem->setFlags(Qt::ItemIsEnabled);
 	twResources->addTopLevelItem(topLevelItem);
 	for (int i = 0; i < ProjectData::battleAnimationNames.size(); ++i)
@@ -559,7 +559,7 @@ void ResourceManager::buildResourceTree()
 		topLevelItem->addChild(resourceItem);
 		battleAnimationItems.append(resourceItem);
 	}
-	topLevelItem = new QTreeWidgetItem(QStringList() << "Characters");
+	topLevelItem = new QTreeWidgetItem(QStringList() << tr("Characters"));
 	topLevelItem->setFlags(Qt::ItemIsEnabled);
 	twResources->addTopLevelItem(topLevelItem);
 	for (int i = 0; i < ProjectData::characterNames.size(); ++i)
@@ -570,7 +570,7 @@ void ResourceManager::buildResourceTree()
 		topLevelItem->addChild(resourceItem);
 		characterItems.append(resourceItem);
 	}
-	topLevelItem = new QTreeWidgetItem(QStringList() << "Character Sprites");
+	topLevelItem = new QTreeWidgetItem(QStringList() << tr("Character Sprites"));
 	topLevelItem->setFlags(Qt::ItemIsEnabled);
 	twResources->addTopLevelItem(topLevelItem);
 	for (int i = 0; i < ProjectData::characterSpriteNames.size(); ++i)
@@ -581,7 +581,7 @@ void ResourceManager::buildResourceTree()
 		topLevelItem->addChild(resourceItem);
 		characterSpriteItems.append(resourceItem);
 	}
-	topLevelItem = new QTreeWidgetItem(QStringList() << "Classes");
+	topLevelItem = new QTreeWidgetItem(QStringList() << tr("Classes"));
 	topLevelItem->setFlags(Qt::ItemIsEnabled);
 	twResources->addTopLevelItem(topLevelItem);
 	for (int i = 0; i < ProjectData::classNames.size(); ++i)
@@ -592,7 +592,7 @@ void ResourceManager::buildResourceTree()
 		topLevelItem->addChild(resourceItem);
 		classItems.append(resourceItem);
 	}
-	topLevelItem = new QTreeWidgetItem(QStringList() << "Common Events");
+	topLevelItem = new QTreeWidgetItem(QStringList() << tr("Common Events"));
 	topLevelItem->setFlags(Qt::ItemIsEnabled);
 	twResources->addTopLevelItem(topLevelItem);
 	for (int i = 0; i < ProjectData::commonEventNames.size(); ++i)
@@ -603,7 +603,7 @@ void ResourceManager::buildResourceTree()
 		topLevelItem->addChild(resourceItem);
 		commonEventItems.append(resourceItem);
 	}
-	topLevelItem = new QTreeWidgetItem(QStringList() << "Conditions");
+	topLevelItem = new QTreeWidgetItem(QStringList() << tr("Conditions"));
 	topLevelItem->setFlags(Qt::ItemIsEnabled);
 	twResources->addTopLevelItem(topLevelItem);
 	for (int i = 0; i < ProjectData::conditionNames.size(); ++i)
@@ -614,7 +614,7 @@ void ResourceManager::buildResourceTree()
 		topLevelItem->addChild(resourceItem);
 		conditionItems.append(resourceItem);
 	}
-	topLevelItem = new QTreeWidgetItem(QStringList() << "Fonts");
+	topLevelItem = new QTreeWidgetItem(QStringList() << tr("Fonts"));
 	topLevelItem->setFlags(Qt::ItemIsEnabled);
 	twResources->addTopLevelItem(topLevelItem);
 	for (int i = 0; i < ProjectData::fontNames.size(); ++i)
@@ -625,7 +625,7 @@ void ResourceManager::buildResourceTree()
 		topLevelItem->addChild(resourceItem);
 		fontItems.append(resourceItem);
 	}
-	topLevelItem = new QTreeWidgetItem(QStringList() << "Global Animations");
+	topLevelItem = new QTreeWidgetItem(QStringList() << tr("Global Animations"));
 	topLevelItem->setFlags(Qt::ItemIsEnabled);
 	twResources->addTopLevelItem(topLevelItem);
 	for (int i = 0; i < ProjectData::globalAnimationNames.size(); ++i)
@@ -636,7 +636,7 @@ void ResourceManager::buildResourceTree()
 		topLevelItem->addChild(resourceItem);
 		globalAnimationItems.append(resourceItem);
 	}
-	topLevelItem = new QTreeWidgetItem(QStringList() << "Items");
+	topLevelItem = new QTreeWidgetItem(QStringList() << tr("Items"));
 	topLevelItem->setFlags(Qt::ItemIsEnabled);
 	twResources->addTopLevelItem(topLevelItem);
 	for (int i = 0; i < ProjectData::itemNames.size(); ++i)
@@ -647,7 +647,7 @@ void ResourceManager::buildResourceTree()
 		topLevelItem->addChild(resourceItem);
 		itemItems.append(resourceItem);
 	}
-	topLevelItem = new QTreeWidgetItem(QStringList() << "Monster Animations");
+	topLevelItem = new QTreeWidgetItem(QStringList() << tr("Monster Animations"));
 	topLevelItem->setFlags(Qt::ItemIsEnabled);
 	twResources->addTopLevelItem(topLevelItem);
 	for (int i = 0; i < ProjectData::monsterAnimationNames.size(); ++i)
@@ -658,7 +658,7 @@ void ResourceManager::buildResourceTree()
 		topLevelItem->addChild(resourceItem);
 		monsterAnimationItems.append(resourceItem);
 	}
-	topLevelItem = new QTreeWidgetItem(QStringList() << "Monsters");
+	topLevelItem = new QTreeWidgetItem(QStringList() << tr("Monsters"));
 	topLevelItem->setFlags(Qt::ItemIsEnabled);
 	twResources->addTopLevelItem(topLevelItem);
 	for (int i = 0; i < ProjectData::monsterNames.size(); ++i)
@@ -669,7 +669,7 @@ void ResourceManager::buildResourceTree()
 		topLevelItem->addChild(resourceItem);
 		monsterItems.append(resourceItem);
 	}
-	topLevelItem = new QTreeWidgetItem(QStringList() << "Monster Groups");
+	topLevelItem = new QTreeWidgetItem(QStringList() << tr("Monster Groups"));
 	topLevelItem->setFlags(Qt::ItemIsEnabled);
 	twResources->addTopLevelItem(topLevelItem);
 	for (int i = 0; i < ProjectData::monsterGroupNames.size(); ++i)
@@ -680,7 +680,7 @@ void ResourceManager::buildResourceTree()
 		topLevelItem->addChild(resourceItem);
 		monsterGroupItems.append(resourceItem);
 	}
-	topLevelItem = new QTreeWidgetItem(QStringList() << "Skills");
+	topLevelItem = new QTreeWidgetItem(QStringList() << tr("Skills"));
 	topLevelItem->setFlags(Qt::ItemIsEnabled);
 	twResources->addTopLevelItem(topLevelItem);
 	for (int i = 0; i < ProjectData::skillNames.size(); ++i)
@@ -691,7 +691,7 @@ void ResourceManager::buildResourceTree()
 		topLevelItem->addChild(resourceItem);
 		skillItems.append(resourceItem);
 	}
-	topLevelItem = new QTreeWidgetItem(QStringList() << "Terrain");
+	topLevelItem = new QTreeWidgetItem(QStringList() << tr("Terrain"));
 	topLevelItem->setFlags(Qt::ItemIsEnabled);
 	twResources->addTopLevelItem(topLevelItem);
 	for (int i = 0; i < ProjectData::terrainNames.size(); ++i)
@@ -702,7 +702,7 @@ void ResourceManager::buildResourceTree()
 		topLevelItem->addChild(resourceItem);
 		terrainItems.append(resourceItem);
 	}
-	topLevelItem = new QTreeWidgetItem(QStringList() << "Tilesets");
+	topLevelItem = new QTreeWidgetItem(QStringList() << tr("Tilesets"));
 	topLevelItem->setFlags(Qt::ItemIsEnabled);
 	twResources->addTopLevelItem(topLevelItem);
 	for (int i = 0; i < ProjectData::tilesetNames.size(); ++i)
@@ -713,7 +713,7 @@ void ResourceManager::buildResourceTree()
 		topLevelItem->addChild(resourceItem);
 		tilesetItems.append(resourceItem);
 	}
-	topLevelItem = new QTreeWidgetItem(QStringList() << "Vehicles");
+	topLevelItem = new QTreeWidgetItem(QStringList() << tr("Vehicles"));
 	topLevelItem->setFlags(Qt::ItemIsEnabled);
 	twResources->addTopLevelItem(topLevelItem);
 	for (int i = 0; i < ProjectData::vehicleNames.size(); ++i)
@@ -724,7 +724,7 @@ void ResourceManager::buildResourceTree()
 		topLevelItem->addChild(resourceItem);
 		vehicleItems.append(resourceItem);
 	}
-	topLevelItem = new QTreeWidgetItem(QStringList() << "Main Menu Layouts");
+	topLevelItem = new QTreeWidgetItem(QStringList() << tr("Main Menu Layouts"));
 	topLevelItem->setFlags(Qt::ItemIsEnabled);
 	twResources->addTopLevelItem(topLevelItem);
 	for (ProjectData::mainMenuLayoutNamesIter = ProjectData::mainMenuLayoutNames.begin(); ProjectData::mainMenuLayoutNamesIter != ProjectData::mainMenuLayoutNames.end(); ++ProjectData::mainMenuLayoutNamesIter)
@@ -736,7 +736,7 @@ void ResourceManager::buildResourceTree()
 		mainMenuItems.append(resourceItem);
 		mainMenuIDs.append(ProjectData::mainMenuLayoutNamesIter.key());
 	}
-	topLevelItem = new QTreeWidgetItem(QStringList() << "Popup Menu Layouts");
+	topLevelItem = new QTreeWidgetItem(QStringList() << tr("Popup Menu Layouts"));
 	topLevelItem->setFlags(Qt::ItemIsEnabled);
 	twResources->addTopLevelItem(topLevelItem);
 	for (ProjectData::popupMenuLayoutNamesIter = ProjectData::popupMenuLayoutNames.begin(); ProjectData::popupMenuLayoutNamesIter != ProjectData::popupMenuLayoutNames.end(); ++ProjectData::popupMenuLayoutNamesIter)
@@ -748,17 +748,17 @@ void ResourceManager::buildResourceTree()
 		popupMenuItems.append(resourceItem);
 		popupMenuIDs.append(ProjectData::popupMenuLayoutNamesIter.key());
 	}
-	topLevelItem = new QTreeWidgetItem(QStringList() << "Resource Files");
+	topLevelItem = new QTreeWidgetItem(QStringList() << tr("Resource Files"));
 	topLevelItem->setFlags(Qt::ItemIsEnabled);
 	twResources->addTopLevelItem(topLevelItem);
 	resourceItem = getFolderTree(ProjectData::projectLocation + "/images");
-	resourceItem->setText(0, "Images");
+	resourceItem->setText(0, tr("Images"));
 	topLevelItem->addChild(resourceItem);
 	resourceItem = getFolderTree(ProjectData::projectLocation + "/music");
-	resourceItem->setText(0, "Music");
+	resourceItem->setText(0, tr("Music"));
 	topLevelItem->addChild(resourceItem);
 	resourceItem = getFolderTree(ProjectData::projectLocation + "/sounds");
-	resourceItem->setText(0, "Sound Effects");
+	resourceItem->setText(0, tr("Sound Effects"));
 	topLevelItem->addChild(resourceItem);
 }
 

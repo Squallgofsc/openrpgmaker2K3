@@ -190,32 +190,32 @@ void MenuEventEditor::setupEventTree()
 	else if (titleMenuLayout != NULL)
 		objectNames = titleMenuLayout->getObjectNamesByType(MenuObject::TYPE_SELECTABLEAREA) + titleMenuLayout->getObjectNamesByType(MenuObject::TYPE_ITEMLIST);
 	objectNames.sort();
-	objectItem = new QTreeWidgetItem(QStringList() << "Menu's Global Events" << "-1");
+	objectItem = new QTreeWidgetItem(QStringList() << tr("Menu's Global Events") << "-1");
 	objectItem->setFlags(Qt::ItemIsEnabled);
 	twObjects->addTopLevelItem(objectItem);
-	eventItem = new QTreeWidgetItem(QStringList() << "On Accept" << "0");
+	eventItem = new QTreeWidgetItem(QStringList() << tr("On Accept") << "0");
 	eventItem->setFlags(Qt::ItemIsEnabled|Qt::ItemIsSelectable);
 	objectItem->addChild(eventItem);
 	eventItem->setSelected(true);
-	eventItem = new QTreeWidgetItem(QStringList() << "On Cancel" << "1");
+	eventItem = new QTreeWidgetItem(QStringList() << tr("On Cancel") << "1");
 	eventItem->setFlags(Qt::ItemIsEnabled|Qt::ItemIsSelectable);
 	objectItem->addChild(eventItem);
-	eventItem = new QTreeWidgetItem(QStringList() << "On Load" << "2");
+	eventItem = new QTreeWidgetItem(QStringList() << tr("On Load") << "2");
 	eventItem->setFlags(Qt::ItemIsEnabled|Qt::ItemIsSelectable);
 	objectItem->addChild(eventItem);
-	eventItem = new QTreeWidgetItem(QStringList() << "On Leave" << "3");
+	eventItem = new QTreeWidgetItem(QStringList() << tr("On Leave") << "3");
 	eventItem->setFlags(Qt::ItemIsEnabled|Qt::ItemIsSelectable);
 	objectItem->addChild(eventItem);
-	eventItem = new QTreeWidgetItem(QStringList() << "Up Arrow" << "4");
+	eventItem = new QTreeWidgetItem(QStringList() << tr("Up Arrow") << "4");
 	eventItem->setFlags(Qt::ItemIsEnabled|Qt::ItemIsSelectable);
 	objectItem->addChild(eventItem);
-	eventItem = new QTreeWidgetItem(QStringList() << "Down Arrow" << "5");
+	eventItem = new QTreeWidgetItem(QStringList() << tr("Down Arrow") << "5");
 	eventItem->setFlags(Qt::ItemIsEnabled|Qt::ItemIsSelectable);
 	objectItem->addChild(eventItem);
-	eventItem = new QTreeWidgetItem(QStringList() << "Left Arrow" << "6");
+	eventItem = new QTreeWidgetItem(QStringList() << tr("Left Arrow") << "6");
 	eventItem->setFlags(Qt::ItemIsEnabled|Qt::ItemIsSelectable);
 	objectItem->addChild(eventItem);
-	eventItem = new QTreeWidgetItem(QStringList() << "Right Arrow" << "7");
+	eventItem = new QTreeWidgetItem(QStringList() << tr("Right Arrow") << "7");
 	eventItem->setFlags(Qt::ItemIsEnabled|Qt::ItemIsSelectable);
 	objectItem->addChild(eventItem);
 	objectItem->setExpanded(true);
@@ -237,37 +237,37 @@ void MenuEventEditor::setupEventTree()
 		twObjects->addTopLevelItem(objectItem);
 		if (objectType == MenuObject::TYPE_SELECTABLEAREA)
 		{
-			eventItem = new QTreeWidgetItem(QStringList() << "On highlight" << "0");
+			eventItem = new QTreeWidgetItem(QStringList() << tr("On highlight") << "0");
 			eventItem->setFlags(Qt::ItemIsEnabled|Qt::ItemIsSelectable);
 			objectItem->addChild(eventItem);
-			eventItem = new QTreeWidgetItem(QStringList() << "Left Arrow" << "1");
+			eventItem = new QTreeWidgetItem(QStringList() << tr("Left Arrow") << "1");
 			eventItem->setFlags(Qt::ItemIsEnabled|Qt::ItemIsSelectable);
 			objectItem->addChild(eventItem);
-			eventItem = new QTreeWidgetItem(QStringList() << "Right Arrow" << "2");
+			eventItem = new QTreeWidgetItem(QStringList() << tr("Right Arrow") << "2");
 			eventItem->setFlags(Qt::ItemIsEnabled|Qt::ItemIsSelectable);
 			objectItem->addChild(eventItem);
-			eventItem = new QTreeWidgetItem(QStringList() << "Up Arrow" << "3");
+			eventItem = new QTreeWidgetItem(QStringList() << tr("Up Arrow") << "3");
 			eventItem->setFlags(Qt::ItemIsEnabled|Qt::ItemIsSelectable);
 			objectItem->addChild(eventItem);
-			eventItem = new QTreeWidgetItem(QStringList() << "Down Arrow" << "4");
+			eventItem = new QTreeWidgetItem(QStringList() << tr("Down Arrow") << "4");
 			eventItem->setFlags(Qt::ItemIsEnabled|Qt::ItemIsSelectable);
 			objectItem->addChild(eventItem);
-			eventItem = new QTreeWidgetItem(QStringList() << "On Selected" << "5");
+			eventItem = new QTreeWidgetItem(QStringList() << tr("On Selected") << "5");
 			eventItem->setFlags(Qt::ItemIsEnabled|Qt::ItemIsSelectable);
 			objectItem->addChild(eventItem);
-			eventItem = new QTreeWidgetItem(QStringList() << "On Cancel" << "6");
+			eventItem = new QTreeWidgetItem(QStringList() << tr("On Cancel") << "6");
 			eventItem->setFlags(Qt::ItemIsEnabled|Qt::ItemIsSelectable);
 			objectItem->addChild(eventItem);
 		}
 		else if (objectType == MenuObject::TYPE_ITEMLIST)
 		{
-			eventItem = new QTreeWidgetItem(QStringList() << "Selection Changed" << "0");
+			eventItem = new QTreeWidgetItem(QStringList() << tr("Selection Changed") << "0");
 			eventItem->setFlags(Qt::ItemIsEnabled|Qt::ItemIsSelectable);
 			objectItem->addChild(eventItem);
-			eventItem = new QTreeWidgetItem(QStringList() << "On Accept" << "1");
+			eventItem = new QTreeWidgetItem(QStringList() << tr("On Accept") << "1");
 			eventItem->setFlags(Qt::ItemIsEnabled|Qt::ItemIsSelectable);
 			objectItem->addChild(eventItem);
-			eventItem = new QTreeWidgetItem(QStringList() << "On Cancel" << "2");
+			eventItem = new QTreeWidgetItem(QStringList() << tr("On Cancel") << "2");
 			eventItem->setFlags(Qt::ItemIsEnabled|Qt::ItemIsSelectable);
 			objectItem->addChild(eventItem);
 		}

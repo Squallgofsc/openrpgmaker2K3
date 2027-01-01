@@ -16,12 +16,13 @@
  *  Copyright (C) 2010, Justin Davis <tuxdavis@gmail.com>                   *
  ****************************************************************************/
 
+#include <QCoreApplication>
 #include "browsecommonevents.h"
 #include "projectdata.h"
 
 BrowseCommonEvents::BrowseCommonEvents(int referenceMapID, QWidget *parent) : BrowseMapEvents(parent)
 {
-	setWindowTitle("Browse Common Event Commands");
+	setWindowTitle(QCoreApplication::translate("BrowseCommonEvents", "Browse Common Event Commands"));
 	if (ProjectData::mapExists(referenceMapID))
 		return;
 	QList<QPushButton*> unavailable;
@@ -30,6 +31,6 @@ BrowseCommonEvents::BrowseCommonEvents(int referenceMapID, QWidget *parent) : Br
 	for (int i = 0; i < unavailable.size(); ++i)
 	{
 		unavailable[i]->setEnabled(false);
-		unavailable[i]->setToolTip("Not available: no map is selected (or the selected map was deleted).");
+		unavailable[i]->setToolTip(QCoreApplication::translate("BrowseCommonEvents", "Not available: no map is selected (or the selected map was deleted)."));
 	}
 }

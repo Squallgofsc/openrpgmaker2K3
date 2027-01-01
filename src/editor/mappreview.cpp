@@ -92,7 +92,7 @@ void MapPreview::on_buttonBox_clicked(QAbstractButton *abstractButton)
 	int button = buttonBox->standardButton(abstractButton);
 	if (button == QDialogButtonBox::Save)
 	{
-		QString filelocation = QFileDialog::getSaveFileName(0, "Save Location", QDir::homePath(), "PNG Images (*.png)");
+		QString filelocation = QFileDialog::getSaveFileName(0, tr("Save Location"), QDir::homePath(), tr("PNG Images (*.png)"));
 		if (!filelocation.isEmpty())
 			gvMapPreview->savePreview(filelocation);
 	}

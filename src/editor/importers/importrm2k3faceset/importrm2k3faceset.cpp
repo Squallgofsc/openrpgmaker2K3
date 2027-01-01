@@ -34,19 +34,19 @@ ImportRM2K3FaceSet::~ImportRM2K3FaceSet()
 
 void ImportRM2K3FaceSet::runImporter()
 {
-	QString fileLocation = QFileDialog::getOpenFileName(0, "Choose an RPG Maker 2000/2003 Face Set", QString(), "PNG Files (*.png *.PNG)");
+	QString fileLocation = QFileDialog::getOpenFileName(0, tr("Choose an RPG Maker 2000/2003 Face Set"), QString(), tr("PNG Files (*.png *.PNG)"));
 	if (!fileLocation.isEmpty())
 		importRM2K3FaceSet(fileLocation);
 }
 
 QString ImportRM2K3FaceSet::getImporterName()
 {
-	return "RPG Maker 2000/2003 Face Set";
+	return tr("RPG Maker 2000/2003 Face Set");
 }
 
 QString ImportRM2K3FaceSet::getImporterDescription()
 {
-	return "Import an RPG Maker 2000/2003 formatted face set.";
+	return tr("Import an RPG Maker 2000/2003 formatted face set.");
 }
 
 void ImportRM2K3FaceSet::importRM2K3FaceSet(QString fileLocation)
@@ -54,7 +54,7 @@ void ImportRM2K3FaceSet::importRM2K3FaceSet(QString fileLocation)
 	QString faceLocation;
 	QImage faceSet = QImage(fileLocation).convertToFormat(QImage::Format_ARGB32);
 	QImage face;
-	if (!validateImage(faceSet, fileLocation, "Face Set", 192, 192))
+	if (!validateImage(faceSet, fileLocation, tr("Face Set"), 192, 192))
 		return;
 	QDir(ProjectData::projectLocation + "/images/faces").mkdir(QFileInfo(fileLocation).baseName());
 	faceLocation = ProjectData::projectLocation + "/images/faces/" + QFileInfo(fileLocation).baseName();

@@ -178,7 +178,7 @@ void Database_Monsters::on_bArraySize_clicked()
 		int newSize = arraysize->getValue();
 		if (newSize < numMonsters)
 		{
-			int confirmdelete = QMessageBox::warning(0, "Delete Data?", QString("If you decrease the array size then\nany unsaved changes will be perminately lost.\nIs it ok to delete data?"), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
+			int confirmdelete = QMessageBox::warning(0, tr("Delete Data?"), QString(tr("If you decrease the array size then\nany unsaved changes will be perminately lost.\nIs it ok to delete data?")), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
 			if (confirmdelete == QMessageBox::Yes)
 			{
 				if (monsterRef != NULL)
@@ -357,13 +357,13 @@ void Database_Monsters::on_cbAttacksOftenMiss_toggled(bool on)
 
 void Database_Monsters::on_bConfigureBattleEvent_clicked()
 {
-	QMessageBox::information(window(), "Not Implemented", "This feature is not yet implemented.");
+	QMessageBox::information(window(), tr("Not Implemented"), tr("This feature is not yet implemented."));
 	TODO("Implement function");
 }
 
 void Database_Monsters::on_bConfigureAI_clicked()
 {
-	QMessageBox::information(window(), "Not Implemented", "This feature is not yet implemented.");
+	QMessageBox::information(window(), tr("Not Implemented"), tr("This feature is not yet implemented."));
 	TODO("Implement function");
 }
 
@@ -421,43 +421,43 @@ void Database_Monsters::on_twBehavior_itemDoubleClicked()
 		if (action.actionType == Monster::TYPE_BASIC)
 		{
 			if (action.actionID == Monster::ACTION_ATTACK)
-				item->setText("Attack");
+				item->setText(tr("Attack"));
 			else if (action.actionID == Monster::ACTION_DOUBLEATTACK)
-				item->setText("Double Attack");
+				item->setText(tr("Double Attack"));
 			else if (action.actionID == Monster::ACTION_DEFEND)
-				item->setText("Defend");
+				item->setText(tr("Defend"));
 			else if (action.actionID == Monster::ACTION_OBSERVEBATTLE)
-				item->setText("Observe Battle");
+				item->setText(tr("Observe Battle"));
 			else if (action.actionID == Monster::ACTION_CHARGEUP)
-				item->setText("Charge Up");
+				item->setText(tr("Charge Up"));
 			else if (action.actionID == Monster::ACTION_SELFDESTRUCT)
-				item->setText("Self-Destruct");
+				item->setText(tr("Self-Destruct"));
 			else if (action.actionID == Monster::ACTION_ESCAPE)
-				item->setText("Escape");
+				item->setText(tr("Escape"));
 			else if (action.actionID == Monster::ACTION_NOACTION)
-				item->setText("No Action");
+				item->setText(tr("No Action"));
 		}
 		else if (action.actionType == Monster::TYPE_SKILL)
-			item->setText(QString("Use Skill: %1").arg(ProjectData::skillNames[action.actionID]));
+			item->setText(QString(tr("Use Skill: %1")).arg(ProjectData::skillNames[action.actionID]));
 		else if (action.actionType == Monster::TYPE_TRANSFORM)
-			item->setText(QString("Transform into %1").arg(ProjectData::monsterNames[action.actionID]));
+			item->setText(QString(tr("Transform into %1")).arg(ProjectData::monsterNames[action.actionID]));
 		item = twBehavior->item(actionID, 1);
 		if (action.preconditionType == Monster::PRECONDITION_NONE)
-			item->setText("None");
+			item->setText(tr("None"));
 		else if (action.preconditionType == Monster::PRECONDITION_SWITCH)
-			item->setText(QString("Switch[%1] is on.").arg(ProjectData::switchVariableIdToString(action.preconditionValue1)));
+			item->setText(QString(tr("Switch[%1] is on.")).arg(ProjectData::switchVariableIdToString(action.preconditionValue1)));
 		else if (action.preconditionType == Monster::PRECONDITION_TURNSELAPSED)
-			item->setText(QString("Turns elapsed (first: %1, every: %2).").arg(action.preconditionValue1).arg(action.preconditionValue2));
+			item->setText(QString(tr("Turns elapsed (first: %1, every: %2).")).arg(action.preconditionValue1).arg(action.preconditionValue2));
 		else if (action.preconditionType == Monster::PRECONDITION_MONSTERSPRESENT)
-			item->setText(QString("At least %1 to %2 monsters are present.").arg(action.preconditionValue1).arg(action.preconditionValue2));
+			item->setText(QString(tr("At least %1 to %2 monsters are present.")).arg(action.preconditionValue1).arg(action.preconditionValue2));
 		else if (action.preconditionType == Monster::PRECONDITION_MONSTERSHP)
-			item->setText(QString("Monster's HP is between %1 and %2.").arg(action.preconditionValue1).arg(action.preconditionValue2));
+			item->setText(QString(tr("Monster's HP is between %1 and %2.")).arg(action.preconditionValue1).arg(action.preconditionValue2));
 		else if (action.preconditionType == Monster::PRECONDITION_MONSTERSMP)
-			item->setText(QString("Monster's MP is between %1 and %2.").arg(action.preconditionValue1).arg(action.preconditionValue2));
+			item->setText(QString(tr("Monster's MP is between %1 and %2.")).arg(action.preconditionValue1).arg(action.preconditionValue2));
 		else if (action.preconditionType == Monster::PRECONDITION_PARTYSAVERAGELEVEL)
-			item->setText(QString("Party's average level is between %1 and %2.").arg(action.preconditionValue1).arg(action.preconditionValue2));
+			item->setText(QString(tr("Party's average level is between %1 and %2.")).arg(action.preconditionValue1).arg(action.preconditionValue2));
 		else if (action.preconditionType == Monster::PRECONDITION_PARTYSEXHAUSTION)
-			item->setText(QString("Party's exhaustion is between %1% and %2%.").arg(action.preconditionValue1).arg(action.preconditionValue2));
+			item->setText(QString(tr("Party's exhaustion is between %1% and %2%.")).arg(action.preconditionValue1).arg(action.preconditionValue2));
 		item = twBehavior->item(actionID, 2);
 		item->setText(QString::number(action.priority));
 	}
@@ -488,45 +488,45 @@ void Database_Monsters::on_tbAddBehavior_clicked()
 		if (action.actionType == Monster::TYPE_BASIC)
 		{
 			if (action.actionID == Monster::ACTION_ATTACK)
-				item->setText("Attack");
+				item->setText(tr("Attack"));
 			else if (action.actionID == Monster::ACTION_DOUBLEATTACK)
-				item->setText("Double Attack");
+				item->setText(tr("Double Attack"));
 			else if (action.actionID == Monster::ACTION_DEFEND)
-				item->setText("Defend");
+				item->setText(tr("Defend"));
 			else if (action.actionID == Monster::ACTION_OBSERVEBATTLE)
-				item->setText("Observe Battle");
+				item->setText(tr("Observe Battle"));
 			else if (action.actionID == Monster::ACTION_CHARGEUP)
-				item->setText("Charge Up");
+				item->setText(tr("Charge Up"));
 			else if (action.actionID == Monster::ACTION_SELFDESTRUCT)
-				item->setText("Self-Destruct");
+				item->setText(tr("Self-Destruct"));
 			else if (action.actionID == Monster::ACTION_ESCAPE)
-				item->setText("Escape");
+				item->setText(tr("Escape"));
 			else if (action.actionID == Monster::ACTION_NOACTION)
-				item->setText("No Action");
+				item->setText(tr("No Action"));
 		}
 		else if (action.actionType == Monster::TYPE_SKILL)
-			item->setText(QString("Use Skill: %1").arg(ProjectData::skillNames[action.actionID]));
+			item->setText(QString(tr("Use Skill: %1")).arg(ProjectData::skillNames[action.actionID]));
 		else if (action.actionType == Monster::TYPE_TRANSFORM)
-			item->setText(QString("Transform into %1").arg(ProjectData::monsterNames[action.actionID]));
+			item->setText(QString(tr("Transform into %1")).arg(ProjectData::monsterNames[action.actionID]));
 		twBehavior->setItem(actionID, 0, item);
 		item = new QTableWidgetItem;
 		item->setFlags(Qt::ItemIsSelectable|Qt::ItemIsEnabled);
 		if (action.preconditionType == Monster::PRECONDITION_NONE)
-			item->setText("None");
+			item->setText(tr("None"));
 		else if (action.preconditionType == Monster::PRECONDITION_SWITCH)
-			item->setText(QString("Switch[%1] is on.").arg(ProjectData::switchVariableIdToString(action.preconditionValue1)));
+			item->setText(QString(tr("Switch[%1] is on.")).arg(ProjectData::switchVariableIdToString(action.preconditionValue1)));
 		else if (action.preconditionType == Monster::PRECONDITION_TURNSELAPSED)
-			item->setText(QString("Turns elapsed (first: %1, every: %2).").arg(action.preconditionValue1).arg(action.preconditionValue2));
+			item->setText(QString(tr("Turns elapsed (first: %1, every: %2).")).arg(action.preconditionValue1).arg(action.preconditionValue2));
 		else if (action.preconditionType == Monster::PRECONDITION_MONSTERSPRESENT)
-			item->setText(QString("At least %1 to %2 monsters are present.").arg(action.preconditionValue1).arg(action.preconditionValue2));
+			item->setText(QString(tr("At least %1 to %2 monsters are present.")).arg(action.preconditionValue1).arg(action.preconditionValue2));
 		else if (action.preconditionType == Monster::PRECONDITION_MONSTERSHP)
-			item->setText(QString("Monster's HP is between %1 and %2.").arg(action.preconditionValue1).arg(action.preconditionValue2));
+			item->setText(QString(tr("Monster's HP is between %1 and %2.")).arg(action.preconditionValue1).arg(action.preconditionValue2));
 		else if (action.preconditionType == Monster::PRECONDITION_MONSTERSMP)
-			item->setText(QString("Monster's MP is between %1 and %2.").arg(action.preconditionValue1).arg(action.preconditionValue2));
+			item->setText(QString(tr("Monster's MP is between %1 and %2.")).arg(action.preconditionValue1).arg(action.preconditionValue2));
 		else if (action.preconditionType == Monster::PRECONDITION_PARTYSAVERAGELEVEL)
-			item->setText(QString("Party's average level is between %1 and %2.").arg(action.preconditionValue1).arg(action.preconditionValue2));
+			item->setText(QString(tr("Party's average level is between %1 and %2.")).arg(action.preconditionValue1).arg(action.preconditionValue2));
 		else if (action.preconditionType == Monster::PRECONDITION_PARTYSEXHAUSTION)
-			item->setText(QString("Party's exhaustion is between %1% and %2%.").arg(action.preconditionValue1).arg(action.preconditionValue2));
+			item->setText(QString(tr("Party's exhaustion is between %1% and %2%.")).arg(action.preconditionValue1).arg(action.preconditionValue2));
 		twBehavior->setItem(actionID, 1, item);
 		item = new QTableWidgetItem(QString::number(action.priority));
 		item->setFlags(Qt::ItemIsSelectable|Qt::ItemIsEnabled);
@@ -631,45 +631,45 @@ void Database_Monsters::updateBehaviorList()
 		if (action.actionType == Monster::TYPE_BASIC)
 		{
 			if (action.actionID == Monster::ACTION_ATTACK)
-				item->setText("Attack");
+				item->setText(tr("Attack"));
 			else if (action.actionID == Monster::ACTION_DOUBLEATTACK)
-				item->setText("Double Attack");
+				item->setText(tr("Double Attack"));
 			else if (action.actionID == Monster::ACTION_DEFEND)
-				item->setText("Defend");
+				item->setText(tr("Defend"));
 			else if (action.actionID == Monster::ACTION_OBSERVEBATTLE)
-				item->setText("Observe Battle");
+				item->setText(tr("Observe Battle"));
 			else if (action.actionID == Monster::ACTION_CHARGEUP)
-				item->setText("Charge Up");
+				item->setText(tr("Charge Up"));
 			else if (action.actionID == Monster::ACTION_SELFDESTRUCT)
-				item->setText("Self-Destruct");
+				item->setText(tr("Self-Destruct"));
 			else if (action.actionID == Monster::ACTION_ESCAPE)
-				item->setText("Escape");
+				item->setText(tr("Escape"));
 			else if (action.actionID == Monster::ACTION_NOACTION)
-				item->setText("No Action");
+				item->setText(tr("No Action"));
 		}
 		else if (action.actionType == Monster::TYPE_SKILL)
-			item->setText(QString("Use Skill: %1").arg(ProjectData::skillNames[action.actionID]));
+			item->setText(QString(tr("Use Skill: %1")).arg(ProjectData::skillNames[action.actionID]));
 		else if (action.actionType == Monster::TYPE_TRANSFORM)
-			item->setText(QString("Transform into %1").arg(ProjectData::monsterNames[action.actionID]));
+			item->setText(QString(tr("Transform into %1")).arg(ProjectData::monsterNames[action.actionID]));
 		twBehavior->setItem(i, 0, item);
 		item = new QTableWidgetItem;
 		item->setFlags(Qt::ItemIsSelectable|Qt::ItemIsEnabled);
 		if (action.preconditionType == Monster::PRECONDITION_NONE)
-			item->setText("None");
+			item->setText(tr("None"));
 		else if (action.preconditionType == Monster::PRECONDITION_SWITCH)
-			item->setText(QString("Switch[%1] is on.").arg(ProjectData::switchVariableIdToString(action.preconditionValue1)));
+			item->setText(QString(tr("Switch[%1] is on.")).arg(ProjectData::switchVariableIdToString(action.preconditionValue1)));
 		else if (action.preconditionType == Monster::PRECONDITION_TURNSELAPSED)
-			item->setText(QString("Turns elapsed (first: %1, every: %2).").arg(action.preconditionValue1).arg(action.preconditionValue2));
+			item->setText(QString(tr("Turns elapsed (first: %1, every: %2).")).arg(action.preconditionValue1).arg(action.preconditionValue2));
 		else if (action.preconditionType == Monster::PRECONDITION_MONSTERSPRESENT)
-			item->setText(QString("At least %1 to %2 monsters are present.").arg(action.preconditionValue1).arg(action.preconditionValue2));
+			item->setText(QString(tr("At least %1 to %2 monsters are present.")).arg(action.preconditionValue1).arg(action.preconditionValue2));
 		else if (action.preconditionType == Monster::PRECONDITION_MONSTERSHP)
-			item->setText(QString("Monster's HP is between %1 and %2.").arg(action.preconditionValue1).arg(action.preconditionValue2));
+			item->setText(QString(tr("Monster's HP is between %1 and %2.")).arg(action.preconditionValue1).arg(action.preconditionValue2));
 		else if (action.preconditionType == Monster::PRECONDITION_MONSTERSMP)
-			item->setText(QString("Monster's MP is between %1 and %2.").arg(action.preconditionValue1).arg(action.preconditionValue2));
+			item->setText(QString(tr("Monster's MP is between %1 and %2.")).arg(action.preconditionValue1).arg(action.preconditionValue2));
 		else if (action.preconditionType == Monster::PRECONDITION_PARTYSAVERAGELEVEL)
-			item->setText(QString("Party's average level is between %1 and %2.").arg(action.preconditionValue1).arg(action.preconditionValue2));
+			item->setText(QString(tr("Party's average level is between %1 and %2.")).arg(action.preconditionValue1).arg(action.preconditionValue2));
 		else if (action.preconditionType == Monster::PRECONDITION_PARTYSEXHAUSTION)
-			item->setText(QString("Party's exhaustion is between %1% and %2%.").arg(action.preconditionValue1).arg(action.preconditionValue2));
+			item->setText(QString(tr("Party's exhaustion is between %1% and %2%.")).arg(action.preconditionValue1).arg(action.preconditionValue2));
 		twBehavior->setItem(i, 1, item);
 		item = new QTableWidgetItem(QString::number(action.priority));
 		item->setFlags(Qt::ItemIsSelectable|Qt::ItemIsEnabled);

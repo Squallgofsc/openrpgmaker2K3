@@ -46,15 +46,15 @@ void Database_ScreenLayouts::setupScreenLayouts()
 	QList<int> mainMenuIDs = ProjectData::mainMenuLayoutNames.keys();
 	QList<int> popupMenuIDs = ProjectData::popupMenuLayoutNames.keys();
 	topLevelItem = new QTreeWidgetItem(twLayouts);
-	topLevelItem->setText(0, "Battle Layout");
+	topLevelItem->setText(0, tr("Battle Layout"));
 	topLevelItem->setText(1, "-1");
 	topLevelItem->setFlags(Qt::ItemIsSelectable|Qt::ItemIsEnabled);
 	topLevelItem = new QTreeWidgetItem(twLayouts);
-	topLevelItem->setText(0, "Title Screen");
+	topLevelItem->setText(0, tr("Title Screen"));
 	topLevelItem->setText(1, "-1");
 	topLevelItem->setFlags(Qt::ItemIsSelectable|Qt::ItemIsEnabled);
 	topLevelItem = new QTreeWidgetItem(twLayouts);
-	topLevelItem->setText(0, "Main Menus");
+	topLevelItem->setText(0, tr("Main Menus"));
 	topLevelItem->setText(1, "-1");
 	topLevelItem->setFlags(Qt::ItemIsEnabled);
 	for (int i = 0; i < mainMenuIDs.size(); ++i)
@@ -65,7 +65,7 @@ void Database_ScreenLayouts::setupScreenLayouts()
 		item->setFlags(Qt::ItemIsSelectable|Qt::ItemIsEnabled);
 	}
 	topLevelItem = new QTreeWidgetItem(twLayouts);
-	topLevelItem->setText(0, "Popup Menus");
+	topLevelItem->setText(0, tr("Popup Menus"));
 	topLevelItem->setText(1, "-1");
 	topLevelItem->setFlags(Qt::ItemIsEnabled);
 	for (int i = 0; i < popupMenuIDs.size(); ++i)
@@ -97,7 +97,7 @@ void Database_ScreenLayouts::on_aDeleteMenu_triggered()
 {
 	QString currentWidget = stackedWidget->currentWidget()->objectName();
 	int menuID = contextMenuItem->text(1).toInt();
-	int confirm = QMessageBox::question(this, "Confirm Delete", "Are you sure you want to delete the selected menu?", QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
+	int confirm = QMessageBox::question(this, tr("Confirm Delete"), tr("Are you sure you want to delete the selected menu?"), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
 	if (confirm == QMessageBox::Yes)
 	{
 		if (currentWidget == "wPopupMenuLayout")

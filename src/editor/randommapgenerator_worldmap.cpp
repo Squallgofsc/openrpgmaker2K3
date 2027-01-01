@@ -117,7 +117,7 @@ RandomMapGenerator_WorldMap::RandomMapGenerator_WorldMap(QWidget *parent) : QDia
 	minSizes[MINIMUM_SMALL_CONTINENT_SIZE] = 0.1;
 	minSizes[MINIMUM_MEDIUM_CONTINENT_SIZE] = 0.2;
 	minSizes[MINIMUM_LARGE_CONTINENT_SIZE] = 0.3;
-	leName->setText("Untitled");
+	leName->setText(tr("Untitled"));
 	configured = false;
 	cancel = false;
 	mapData1 = NULL;

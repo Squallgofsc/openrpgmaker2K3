@@ -134,7 +134,7 @@ void Database_MonsterAnimations::on_bArraySize_clicked()
 		int newSize = arraysize->getValue();
 		if (newSize < numMonsterAnimations)
 		{
-			int confirmdelete = QMessageBox::warning(0, "Delete Data?", QString("If you decrease the array size then\nany unsaved changes will be perminately lost.\nIs it ok to delete data?"), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
+			int confirmdelete = QMessageBox::warning(0, tr("Delete Data?"), QString(tr("If you decrease the array size then\nany unsaved changes will be perminately lost.\nIs it ok to delete data?")), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
 			if (confirmdelete == QMessageBox::Yes)
 			{
 				if (animRef != NULL)
@@ -227,31 +227,31 @@ void Database_MonsterAnimations::on_lwPoseList_itemSelectionChanged()
 		lePoseName->setVisible(false);
 		lblPoseName->setVisible(true);
 		if (poseID == MonsterAnimation::POSE_IDLESTANCE)
-			lblPoseName->setText("Idle Stance");
+			lblPoseName->setText(tr("Idle Stance"));
 		else if (poseID == MonsterAnimation::POSE_ATTACK)
-			lblPoseName->setText("Attack");
+			lblPoseName->setText(tr("Attack"));
 		else if (poseID == MonsterAnimation::POSE_SKILLUSED)
-			lblPoseName->setText("Skill Used");
+			lblPoseName->setText(tr("Skill Used"));
 		else if (poseID == MonsterAnimation::POSE_DIEING)
-			lblPoseName->setText("Dieing");
+			lblPoseName->setText(tr("Dieing"));
 		else if (poseID == MonsterAnimation::POSE_DEAD)
-			lblPoseName->setText("Dead");
+			lblPoseName->setText(tr("Dead"));
 		else if (poseID == MonsterAnimation::POSE_DAMAGED)
-			lblPoseName->setText("Damaged");
+			lblPoseName->setText(tr("Damaged"));
 		else if (poseID == MonsterAnimation::POSE_BADSTATUS)
-			lblPoseName->setText("Bad Status");
+			lblPoseName->setText(tr("Bad Status"));
 		else if (poseID == MonsterAnimation::POSE_DEFENDING)
-			lblPoseName->setText("Defending");
+			lblPoseName->setText(tr("Defending"));
 		else if (poseID == MonsterAnimation::POSE_RUNNINGLEFT)
-			lblPoseName->setText("Running Left");
+			lblPoseName->setText(tr("Running Left"));
 		else if (poseID == MonsterAnimation::POSE_RUNNINGRIGHT)
-			lblPoseName->setText("Running Right");
+			lblPoseName->setText(tr("Running Right"));
 		else if (poseID == MonsterAnimation::POSE_ITEMUSED)
-			lblPoseName->setText("Item Used");
+			lblPoseName->setText(tr("Item Used"));
 		else if (poseID == MonsterAnimation::POSE_WOUNDED)
-			lblPoseName->setText("Wounded");
+			lblPoseName->setText(tr("Wounded"));
 		else if (poseID == MonsterAnimation::POSE_VICTORY)
-			lblPoseName->setText("Victory");
+			lblPoseName->setText(tr("Victory"));
 		else
 			lblPoseName->setText("");
 	}

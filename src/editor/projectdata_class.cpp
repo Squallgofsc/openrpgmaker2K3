@@ -16,6 +16,7 @@
  *  Copyright (C) 2010, Justin Davis <tuxdavis@gmail.com>                   *
  ****************************************************************************/
 
+#include <QCoreApplication>
 #include <QRegularExpression>
 #include <QMessageBox>
 #include <cstdio>
@@ -681,7 +682,7 @@ bool Class::tryLoad(XMLNode ClassNode)
 	tempStringList = QString(TempNode.getChildNode("maxHP").getText()).split(QRegularExpression("\\s"), Qt::SkipEmptyParts);
 	if (tempStringList.size() != 99)
 	{
-		QMessageBox::warning(0, "Warning: Missing Data", "'maxHP' node does not have the values for all 99 possible levels.\nA default value of 1 will be assigned to the missing levels.");
+		QMessageBox::warning(0, QCoreApplication::translate("projectdata_class", "Warning: Missing Data"), QCoreApplication::translate("projectdata_class", "'maxHP' node does not have the values for all 99 possible levels.\nA default value of 1 will be assigned to the missing levels."));
 		return false;
 	}
 	tempStringList.clear();
@@ -690,7 +691,7 @@ bool Class::tryLoad(XMLNode ClassNode)
 	tempStringList = QString(TempNode.getChildNode("maxMP").getText()).split(QRegularExpression("\\s"), Qt::SkipEmptyParts);
 	if (tempStringList.size() != 99)
 	{
-		QMessageBox::warning(0, "Warning: Missing Data", "'maxMP' node does not have the values for all 99 possible levels.\nA default value of 1 will be assigned to the missing levels.");
+		QMessageBox::warning(0, QCoreApplication::translate("projectdata_class", "Warning: Missing Data"), QCoreApplication::translate("projectdata_class", "'maxMP' node does not have the values for all 99 possible levels.\nA default value of 1 will be assigned to the missing levels."));
 		return false;
 	}
 	tempStringList.clear();
@@ -699,7 +700,7 @@ bool Class::tryLoad(XMLNode ClassNode)
 	tempStringList = QString(TempNode.getChildNode("attack").getText()).split(QRegularExpression("\\s"), Qt::SkipEmptyParts);
 	if (tempStringList.size() != 99)
 	{
-		QMessageBox::warning(0, "Warning: Missing Data", "'attack' node does not have the values for all 99 possible levels.\nA default value of 1 will be assigned to the missing levels.");
+		QMessageBox::warning(0, QCoreApplication::translate("projectdata_class", "Warning: Missing Data"), QCoreApplication::translate("projectdata_class", "'attack' node does not have the values for all 99 possible levels.\nA default value of 1 will be assigned to the missing levels."));
 		return false;
 	}
 	tempStringList.clear();
@@ -708,7 +709,7 @@ bool Class::tryLoad(XMLNode ClassNode)
 	tempStringList = QString(TempNode.getChildNode("defense").getText()).split(QRegularExpression("\\s"), Qt::SkipEmptyParts);
 	if (tempStringList.size() != 99)
 	{
-		QMessageBox::warning(0, "Warning: Missing Data", "'defense' node does not have the values for all 99 possible levels.\nA default value of 1 will be assigned to the missing levels.");
+		QMessageBox::warning(0, QCoreApplication::translate("projectdata_class", "Warning: Missing Data"), QCoreApplication::translate("projectdata_class", "'defense' node does not have the values for all 99 possible levels.\nA default value of 1 will be assigned to the missing levels."));
 		return false;
 	}
 	tempStringList.clear();
@@ -717,7 +718,7 @@ bool Class::tryLoad(XMLNode ClassNode)
 	tempStringList = QString(TempNode.getChildNode("wisdom").getText()).split(QRegularExpression("\\s"), Qt::SkipEmptyParts);
 	if (tempStringList.size() != 99)
 	{
-		QMessageBox::warning(0, "Warning: Missing Data", "'wisdom' node does not have the values for all 99 possible levels.\nA default value of 1 will be assigned to the missing levels.");
+		QMessageBox::warning(0, QCoreApplication::translate("projectdata_class", "Warning: Missing Data"), QCoreApplication::translate("projectdata_class", "'wisdom' node does not have the values for all 99 possible levels.\nA default value of 1 will be assigned to the missing levels."));
 		return false;
 	}
 	tempStringList.clear();
@@ -726,7 +727,7 @@ bool Class::tryLoad(XMLNode ClassNode)
 	tempStringList = QString(TempNode.getChildNode("agility").getText()).split(QRegularExpression("\\s"), Qt::SkipEmptyParts);
 	if (tempStringList.size() != 99)
 	{
-		QMessageBox::warning(0, "Warning: Missing Data", "'agility' node does not have the values for all 99 possible levels.\nA default value of 1 will be assigned to the missing levels.");
+		QMessageBox::warning(0, QCoreApplication::translate("projectdata_class", "Warning: Missing Data"), QCoreApplication::translate("projectdata_class", "'agility' node does not have the values for all 99 possible levels.\nA default value of 1 will be assigned to the missing levels."));
 		return false;
 	}
 	tempStringList.clear();
@@ -765,7 +766,7 @@ bool Class::tryLoad(XMLNode ClassNode)
 	{
 		QChar value = temp_string[i].toUpper();
 		if (value != QChar('A') && value != QChar('B') && value != QChar('C') && value != QChar('D') && value != QChar('E'))
-			QMessageBox::warning(0, "Warning: Invalid Data", QString("Resistance for condition %1 must be A, B, C, D, or E.\nDefaulting to E.").arg(i));
+			QMessageBox::warning(0, QCoreApplication::translate("projectdata_class", "Warning: Invalid Data"), QString(QCoreApplication::translate("projectdata_class", "Resistance for condition %1 must be A, B, C, D, or E.\nDefaulting to E.")).arg(i));
 	}
 	if (!XMLTools::nodeExists(ClassNode, "attributeResists"))
 		return false;
@@ -774,7 +775,7 @@ bool Class::tryLoad(XMLNode ClassNode)
 	{
 		QChar value = temp_string[i].toUpper();
 		if (value != QChar('A') && value != QChar('B') && value != QChar('C') && value != QChar('D') && value != QChar('E'))
-			QMessageBox::warning(0, "Warning: Invalid Data", QString("Resistance for attribute %1 must be A, B, C, D, or E.\nDefaulting to E.").arg(i));
+			QMessageBox::warning(0, QCoreApplication::translate("projectdata_class", "Warning: Invalid Data"), QString(QCoreApplication::translate("projectdata_class", "Resistance for attribute %1 must be A, B, C, D, or E.\nDefaulting to E.")).arg(i));
 	}
 	return true;
 }

@@ -213,7 +213,7 @@ void MenuNavigationCreator::on_buttonBox_clicked(QAbstractButton *button)
 	}
 	else if (buttonClicked == QDialogButtonBox::Apply)
 	{
-		int confirm = QMessageBox::question(this, "Confirm Overwrite", "Applying the navigation will overwrite certain events.\nDo you wish to continue?", QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
+		int confirm = QMessageBox::question(this, tr("Confirm Overwrite"), tr("Applying the navigation will overwrite certain events.\nDo you wish to continue?"), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
 		if (confirm == QMessageBox::Yes)
 		{
 			navigation->setWrapHorizontally(cbWrapHorizontally->isChecked());

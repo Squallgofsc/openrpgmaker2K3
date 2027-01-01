@@ -1,17 +1,22 @@
 #include <QApplication>
 #include <QAction>
+#include <QColor>
 #include <QDir>
 #include <QMenu>
 #include <QMenuBar>
 #include <QTemporaryDir>
 #include "createproject.h"
 #include "about.h"
+#include "browsemapevents.h"
+#include "configureevent_displaymessage.h"
 #include "database.h"
 #include "loading.h"
 #include "localization.h"
 #include "mainwindow.h"
+#include "mapproperties.h"
 #include "openproject.h"
 #include "projectdata.h"
+#include "variableselector.h"
 
 static bool smokeWidget(QWidget &widget)
 {
@@ -161,6 +166,57 @@ int main(int argc, char **argv)
 		const bool french = Localization::language() == "fr";
 		const QString expectedTitle = french ? QStringLiteral("Ouvrir un projet") : QStringLiteral("Open Project");
 		if (dialog.windowTitle() != expectedTitle)
+			return 1;
+		if (!smokeWidget(dialog))
+			return 1;
+	}
+	qInfo() << "Testing event and variable dialogs";
+	{
+		BrowseMapEvents dialog;
+		const bool french = Localization::language() == "fr";
+		const QString expectedTitle = french ? QStringLiteral("Parcourir les événements de la carte") : QStringLiteral("Browse Map Events");
+		const QString displayMessage = french ? QStringLiteral("Affichage du message") : QStringLiteral("Display Message");
+		if (dialog.windowTitle() != expectedTitle || dialog.bDisplayMessage->text() != displayMessage
+			|| dialog.bVariables->text() != QStringLiteral("Variables"))
+			return 1;
+		if (!smokeWidget(dialog))
+			return 1;
+	}
+	{
+		MapProperties dialog;
+		const bool french = Localization::language() == "fr";
+		const QString expectedTitle = french ? QStringLiteral("Propriétés de la carte") : QStringLiteral("Map Properties");
+		if (dialog.windowTitle() != expectedTitle || dialog.lblName->text() != (french ? QStringLiteral("Nom") : QStringLiteral("Name"))
+			|| dialog.lblDimensions->text() != QStringLiteral("Dimensions"))
+			return 1;
+		if (!smokeWidget(dialog))
+			return 1;
+	}
+	{
+		ConfigureEvent_DisplayMessage dialog;
+		const bool french = Localization::language() == "fr";
+		const QString expectedTitle = french ? QStringLiteral("Affichage du message") : QStringLiteral("Display Message");
+		if (dialog.windowTitle() != expectedTitle)
+			return 1;
+		dialog.setColor(QColor(Qt::red), QColor(Qt::blue));
+		QApplication::processEvents();
+		if (dialog.getTopColor() != QColor(Qt::red) || dialog.getBottomColor() != QColor(Qt::blue))
+			return 1;
+		if (!smokeWidget(dialog))
+			return 1;
+	}
+	{
+		VariableSelector dialog(VariableSelector::TYPE_NUMBERS, 0);
+		if (dialog.windowTitle() != QStringLiteral("Variables") || dialog.lblVariables->text() != QStringLiteral("Variables"))
+			return 1;
+		if (!smokeWidget(dialog))
+			return 1;
+	}
+	{
+		VariableSelector dialog(VariableSelector::TYPE_SWITCHES, 0);
+		const bool french = Localization::language() == "fr";
+		const QString expectedTitle = french ? QStringLiteral("Interrupteurs") : QStringLiteral("Switches");
+		if (dialog.windowTitle() != expectedTitle || dialog.lblVariables->text() != expectedTitle)
 			return 1;
 		if (!smokeWidget(dialog))
 			return 1;

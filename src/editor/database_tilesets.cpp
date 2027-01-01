@@ -118,7 +118,7 @@ void Database_Tilesets::shutdownTilesets()
 	twTerrainList->setRowCount(0);
 	if (swappedTiles.size() > 0)
 	{
-		int confirmation = QMessageBox::question(this, "Apply Tile Layout Adjustment", "You've adjusted the layout of some of the tiles.\nWould you like Open RPG Maker 2K3 to automatically adjust all the maps to reflect the changes?\n\nWARNING: This could take a bit depending on the size of the project.", QMessageBox::Yes|QMessageBox::No);
+		int confirmation = QMessageBox::question(this, tr("Apply Tile Layout Adjustment"), tr("You've adjusted the layout of some of the tiles.\nWould you like Open RPG Maker 2K3 to automatically adjust all the maps to reflect the changes?\n\nWARNING: This could take a bit depending on the size of the project."), QMessageBox::Yes|QMessageBox::No);
 		if (confirmation == QMessageBox::Yes)
 		{
 			for (ProjectData::mapNamesIter = ProjectData::mapNames.begin(); ProjectData::mapNamesIter != ProjectData::mapNames.end(); ++ProjectData::mapNamesIter)
@@ -175,7 +175,7 @@ void Database_Tilesets::on_bArraySize_clicked()
 		int newSize = arraysize->getValue();
 		if (newSize < numTilesets)
 		{
-			int confirmdelete = QMessageBox::warning(0, "Delete Data?", QString("If you decrease the array size then\nany unsaved changes will be perminately lost.\nIs it ok to delete data?"), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
+			int confirmdelete = QMessageBox::warning(0, tr("Delete Data?"), QString(tr("If you decrease the array size then\nany unsaved changes will be perminately lost.\nIs it ok to delete data?")), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
 			if (confirmdelete == QMessageBox::Yes)
 			{
 				gvTileEditor->changeTileset(0);
@@ -393,7 +393,7 @@ void Database_Tilesets::on_bDeleteTiles_toggled(bool on)
 {
 	if (on)
 	{
-		int confirmdelete = QMessageBox::warning(0, "Delete Tiles?", "Clicking on tiles will now result in their deletion.\nIs this OK?", QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
+		int confirmdelete = QMessageBox::warning(0, tr("Delete Tiles?"), tr("Clicking on tiles will now result in their deletion.\nIs this OK?"), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
 		if (confirmdelete == QMessageBox::Yes)
 		{
 			bSetTerrain->setChecked(false);

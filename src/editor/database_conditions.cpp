@@ -294,7 +294,7 @@ void Database_Conditions::on_bArraySize_clicked()
 		int newSize = arraysize->getValue();
 		if (newSize < numConditions)
 		{
-			int confirmdelete = QMessageBox::warning(0, "Delete Data?", QString("If you decrease the array size then\nany unsaved changes will be perminately lost.\nIs it ok to delete data?"), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
+			int confirmdelete = QMessageBox::warning(0, tr("Delete Data?"), QString(tr("If you decrease the array size then\nany unsaved changes will be perminately lost.\nIs it ok to delete data?")), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
 			if (confirmdelete == QMessageBox::Yes)
 			{
 				if (conditionRef != NULL)
@@ -500,7 +500,7 @@ void Database_Conditions::on_hpEffect_rbRecovery_toggled(bool on)
 	{
 		(*conditionRef)->setHPEffect(Condition::EFFECT_RECOVERY);
 		wHPEffect->setEnabled(true);
-		hpEffect_lblPerTurn->setText("Recovery Per Turn in Battle");
+		hpEffect_lblPerTurn->setText(tr("Recovery Per Turn in Battle"));
 	}
 }
 
@@ -510,7 +510,7 @@ void Database_Conditions::on_hpEffect_rbDamage_toggled(bool on)
 	{
 		(*conditionRef)->setHPEffect(Condition::EFFECT_DAMAGE);
 		wHPEffect->setEnabled(true);
-		hpEffect_lblPerTurn->setText("Damage Per Turn in Battle");
+		hpEffect_lblPerTurn->setText(tr("Damage Per Turn in Battle"));
 	}
 }
 
@@ -549,7 +549,7 @@ void Database_Conditions::on_mpEffect_rbRecovery_toggled(bool on)
 	{
 		(*conditionRef)->setMPEffect(Condition::EFFECT_RECOVERY);
 		wMPEffect->setEnabled(true);
-		mpEffect_lblPerTurn->setText("Recovery Per Turn in Battle");
+		mpEffect_lblPerTurn->setText(tr("Recovery Per Turn in Battle"));
 	}
 }
 
@@ -559,7 +559,7 @@ void Database_Conditions::on_mpEffect_rbDamage_toggled(bool on)
 	{
 		(*conditionRef)->setMPEffect(Condition::EFFECT_DAMAGE);
 		wMPEffect->setEnabled(true);
-		mpEffect_lblPerTurn->setText("Damage Per Turn in Battle");
+		mpEffect_lblPerTurn->setText(tr("Damage Per Turn in Battle"));
 	}
 }
 

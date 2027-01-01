@@ -414,7 +414,7 @@ void Database_Items::on_bArraySize_clicked()
 		int newSize = arraysize->getValue();
 		if (newSize < numItems)
 		{
-			int confirmdelete = QMessageBox::warning(0, "Delete Data?", QString("If you decrease the array size then\nany unsaved changes will be perminately lost.\nIs it ok to delete data?"), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
+			int confirmdelete = QMessageBox::warning(0, tr("Delete Data?"), QString(tr("If you decrease the array size then\nany unsaved changes will be perminately lost.\nIs it ok to delete data?")), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
 			if (confirmdelete == QMessageBox::Yes)
 			{
 				if (itemRef != NULL)
@@ -535,7 +535,7 @@ void Database_Items::on_weapon_twCharacterClassList_cellClicked(int row)
 
 void Database_Items::on_weapon_bSetAnimation_clicked()
 {
-	QMessageBox::information(window(), "Not Implemented", "This feature is not yet implemented.");
+	QMessageBox::information(window(), tr("Not Implemented"), tr("This feature is not yet implemented."));
 	TODO("Implement function");
 }
 
@@ -558,13 +558,13 @@ void Database_Items::on_weapon_cboxBattleAnimation_currentIndexChanged(int index
 void Database_Items::on_weapon_rbInflictCondition_toggled(bool on)
 {
 	if (on)
-		weapon_lblEffectivenessProbability->setText("Effectiveness");
+		weapon_lblEffectivenessProbability->setText(tr("Effectiveness"));
 }
 
 void Database_Items::on_weapon_rbRemoveCondition_toggled(bool on)
 {
 	if (on)
-		weapon_lblEffectivenessProbability->setText("Probability");
+		weapon_lblEffectivenessProbability->setText(tr("Probability"));
 }
 
 void Database_Items::on_medicine_rbUsableByCharacter_toggled()
@@ -685,12 +685,12 @@ void Database_Items::updateItemList()
 
 void Database_Items::commonItem_clearData()
 {
-	commonItem_leDescription->setText("No description");
+	commonItem_leDescription->setText(tr("No description"));
 }
 
 void Database_Items::equipment_clearData()
 {
-	equipment_leDescription->setText("No description");
+	equipment_leDescription->setText(tr("No description"));
 	equipment_cboxSkill->setCurrentIndex(0);
 	equipment_rbUsableByCharacter->setChecked(true);
 	equipment_sbAttackChange->setValue(0);
@@ -712,7 +712,7 @@ void Database_Items::equipment_clearData()
 void Database_Items::event_clearData()
 {
 	cboxNumberOfUses->setCurrentIndex(1);
-	event_leDescription->setText("No description");
+	event_leDescription->setText(tr("No description"));
 	event_cbAllowField->setChecked(true);
 	event_cbAllowBattle->setChecked(true);
 	TODO("Clear event");
@@ -721,7 +721,7 @@ void Database_Items::event_clearData()
 void Database_Items::medicine_clearData()
 {
 	cboxNumberOfUses->setCurrentIndex(1);
-	medicine_leDescription->setText("No description");
+	medicine_leDescription->setText(tr("No description"));
 	medicine_rbTargetSingleAlly->setChecked(true);
 	medicine_rbUsableByCharacter->setChecked(true);
 	medicine_sbPercentHPRecovery->setValue(0);
@@ -737,7 +737,7 @@ void Database_Items::medicine_clearData()
 void Database_Items::seed_clearData()
 {
 	cboxNumberOfUses->setCurrentIndex(1);
-	seed_leDescription->setText("No description");
+	seed_leDescription->setText(tr("No description"));
 	seed_rbUsableByCharacter->setChecked(true);
 	seed_sbMaxHPChange->setValue(0);
 	seed_sbMaxMPChange->setValue(0);
@@ -751,7 +751,7 @@ void Database_Items::seed_clearData()
 void Database_Items::skillBook_clearData()
 {
 	cboxNumberOfUses->setCurrentIndex(1);
-	skillBook_leDescription->setText("No description");
+	skillBook_leDescription->setText(tr("No description"));
 	skillBook_cboxSkillLearned->setCurrentIndex(0);
 	skillBook_rbUsableByCharacter->setChecked(true);
 	skillBook_updateCharacterClassList();
@@ -760,7 +760,7 @@ void Database_Items::skillBook_clearData()
 void Database_Items::skillScroll_clearData()
 {
 	cboxNumberOfUses->setCurrentIndex(1);
-	skillScroll_leDescription->setText("No description");
+	skillScroll_leDescription->setText(tr("No description"));
 	skillScroll_cboxSkillInvoked->setCurrentIndex(0);
 	skillScroll_rbUsableByCharacter->setChecked(true);
 	skillScroll_rbItemName->setChecked(true);
@@ -770,7 +770,7 @@ void Database_Items::skillScroll_clearData()
 void Database_Items::switch_clearData()
 {
 	cboxNumberOfUses->setCurrentIndex(1);
-	switch_leDescription->setText("No description");
+	switch_leDescription->setText(tr("No description"));
 	switch_lwSwitch->clear();
 	switch_lwSwitch->addItem(ProjectData::switchVariableIdToString(0));
 	switch_cbAllowField->setChecked(true);
@@ -780,7 +780,7 @@ void Database_Items::switch_clearData()
 void Database_Items::weapon_clearData()
 {
 	rbOneHand->setChecked(true);
-	weapon_leDescription->setText("No description");
+	weapon_leDescription->setText(tr("No description"));
 	weapon_cboxSkill->setCurrentIndex(0);
 	weapon_rbUsableByCharacter->setChecked(true);
 	weapon_sbAttackChange->setValue(0);
@@ -837,7 +837,7 @@ void Database_Items::weapon_updateSkillList()
 {
 	int numSkills = ProjectData::skillNames.size();
 	weapon_cboxSkill->clear();
-	weapon_cboxSkill->addItem("(NONE)");
+	weapon_cboxSkill->addItem(tr("(NONE)"));
 	for (int i = 0; i < numSkills; ++i)
 		weapon_cboxSkill->addItem(ProjectData::skillNames[i]);
 }
@@ -1014,7 +1014,7 @@ void Database_Items::equipment_updateSkillList()
 {
 	int numSkills = ProjectData::skillNames.size();
 	equipment_cboxSkill->clear();
-	equipment_cboxSkill->addItem("(NONE)");
+	equipment_cboxSkill->addItem(tr("(NONE)"));
 	for (int i = 0; i < numSkills; ++i)
 		equipment_cboxSkill->addItem(ProjectData::skillNames[i]);
 }

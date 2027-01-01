@@ -16,6 +16,7 @@
  *  Copyright (C) 2010, Justin Davis <tuxdavis@gmail.com>                   *
  ****************************************************************************/
 
+#include <QCoreApplication>
 #include <QColor>
 #include <QMessageBox>
 #include <cstdio>
@@ -899,7 +900,7 @@ bool Monster::tryLoad(XMLNode MonsterNode)
 	{
 		QChar value = temp_string[i].toUpper();
 		if (value != QChar('A') && value != QChar('B') && value != QChar('C') && value != QChar('D') && value != QChar('E'))
-			QMessageBox::warning(0, "Warning: Invalid Data", QString("Resistance for condition %1 must be A, B, C, D, or E.\nDefaulting to E.").arg(i));
+			QMessageBox::warning(0, QCoreApplication::translate("projectdata_monster", "Warning: Invalid Data"), QString(QCoreApplication::translate("projectdata_monster", "Resistance for condition %1 must be A, B, C, D, or E.\nDefaulting to E.")).arg(i));
 	}
 	if (!XMLTools::nodeExists(MonsterNode, "attributeResists"))
 		return false;
@@ -908,7 +909,7 @@ bool Monster::tryLoad(XMLNode MonsterNode)
 	{
 		QChar value = temp_string[i].toUpper();
 		if (value != QChar('A') && value != QChar('B') && value != QChar('C') && value != QChar('D') && value != QChar('E'))
-			QMessageBox::warning(0, "Warning: Invalid Data", QString("Resistance for attribute %1 must be A, B, C, D, or E.\nDefaulting to E.").arg(i));
+			QMessageBox::warning(0, QCoreApplication::translate("projectdata_monster", "Warning: Invalid Data"), QString(QCoreApplication::translate("projectdata_monster", "Resistance for attribute %1 must be A, B, C, D, or E.\nDefaulting to E.")).arg(i));
 	}
 	if (!XMLTools::nodeExists(MonsterNode, "criticalHits"))
 		return false;

@@ -79,7 +79,7 @@ ConfigureEvent_EnableDisableObject::ConfigureEvent_EnableDisableObject(int menuI
 	}
 	if (cboxMenuObject->count() == 0)
 	{
-		cboxMenuObject->addItem("No Selectable Areas or Item Lists To Select");
+		cboxMenuObject->addItem(tr("No Selectable Areas or Item Lists To Select"));
 		buttonBox->button(QDialogButtonBox::Ok)->setEnabled(false);
 	}
 	resize(sizeHint().width(), sizeHint().height());

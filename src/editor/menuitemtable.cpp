@@ -16,6 +16,7 @@
  *  Copyright (C) 2011, Justin Davis <tuxdavis@gmail.com>                   *
  ****************************************************************************/
 
+#include <QCoreApplication>
 #include <QPixmap>
 #include <QPainter>
 #include <QBitmap>
@@ -764,19 +765,19 @@ void MenuItemTable::updatePixmap()
 	QString text = "";
 	int columnWidth = (width - (columnSpacing * (numColumns - 1))) / numColumns;
 	if (tableType == TYPE_ITEMS)
-		text = "Item List";
+		text = QCoreApplication::translate("MenuItemTable", "Item List");
 	else if (tableType == TYPE_SKILLS)
-		text = "Skill List";
+		text = QCoreApplication::translate("MenuItemTable", "Skill List");
 	else if (tableType == TYPE_EQUIPMENT)
-		text = "Equipment List";
+		text = QCoreApplication::translate("MenuItemTable", "Equipment List");
 	else if (tableType == TYPE_CHARACTERS)
-		text = "Character List";
+		text = QCoreApplication::translate("MenuItemTable", "Character List");
 	else if (tableType == TYPE_CLASSES)
-		text = "Class List";
+		text = QCoreApplication::translate("MenuItemTable", "Class List");
 	else if (tableType == TYPE_MONSTERS)
-		text = "Monster List";
+		text = QCoreApplication::translate("MenuItemTable", "Monster List");
 	else if (tableType == TYPE_VEHICLES)
-		text = "Vehicle List";
+		text = QCoreApplication::translate("MenuItemTable", "Vehicle List");
 	renderedPixmap = QPixmap(width, height);
 	if (columnWidth < 16)
 		columnWidth = 16;

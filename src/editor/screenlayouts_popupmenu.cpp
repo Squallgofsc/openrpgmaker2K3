@@ -219,25 +219,25 @@ void ScreenLayouts_PopupMenu::setCurrentLayout(int layoutID)
 		objectItemList.insert(object->getName(), item);
 		if (objectType == MenuObject::TYPE_FRAME)
 		{
-			item->setText(1, "Frame");
+			item->setText(1, tr("Frame"));
 			buildObjectTree(object, item);
 		}
 		else if (objectType == MenuObject::TYPE_TEXT)
-			item->setText(1, "Text");
+			item->setText(1, tr("Text"));
 		else if (objectType == MenuObject::TYPE_IMAGE)
-			item->setText(1, "Image");
+			item->setText(1, tr("Image"));
 		else if (objectType == MenuObject::TYPE_SELECTABLEAREA)
 		{
-			item->setText(1, "Selectable Area");
+			item->setText(1, tr("Selectable Area"));
 			buildObjectTree(object, item);
 		}
 		else if (objectType == MenuObject::TYPE_SCROLLAREA)
 		{
-			item->setText(1, "Scroll Area");
+			item->setText(1, tr("Scroll Area"));
 			buildObjectTree(object, item);
 		}
 		else if (objectType == MenuObject::TYPE_ITEMLIST)
-			item->setText(1, "Item List");
+			item->setText(1, tr("Item List"));
 	}
 	(*layoutRef)->updateMenuObjects();
 	ignoreEvents = false;
@@ -307,7 +307,7 @@ void ScreenLayouts_PopupMenu::on_aCut_triggered()
 void ScreenLayouts_PopupMenu::on_aDeleteItem_triggered()
 {
 	MenuObject *objectToDelete = selectedObject;
-	int confirm = QMessageBox::question(this, "Confirm Delete", "Are you sure you want to delete the selected object and all of it's children?", QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
+	int confirm = QMessageBox::question(this, tr("Confirm Delete"), tr("Are you sure you want to delete the selected object and all of it's children?"), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
 	if (confirm == QMessageBox::Yes)
 	{
 		QTreeWidgetItem *objectItem = objectItemList[objectToDelete->getName()];
@@ -343,17 +343,17 @@ void ScreenLayouts_PopupMenu::on_aPaste_triggered()
 		objectItem = new QTreeWidgetItem;
 		objectItem->setText(0, copyObject->getName());
 		if (objectType == MenuObject::TYPE_FRAME)
-			objectItem->setText(1, "Frame");
+			objectItem->setText(1, tr("Frame"));
 		else if (objectType == MenuObject::TYPE_TEXT)
-			objectItem->setText(1, "Text");
+			objectItem->setText(1, tr("Text"));
 		else if (objectType == MenuObject::TYPE_IMAGE)
-			objectItem->setText(1, "Image");
+			objectItem->setText(1, tr("Image"));
 		else if (objectType == MenuObject::TYPE_SELECTABLEAREA)
-			objectItem->setText(1, "Selectable Area");
+			objectItem->setText(1, tr("Selectable Area"));
 		else if (objectType == MenuObject::TYPE_SCROLLAREA)
-			objectItem->setText(1, "Scroll Area");
+			objectItem->setText(1, tr("Scroll Area"));
 		else if (objectType == MenuObject::TYPE_ITEMLIST)
-			objectItem->setText(1, "Item List");
+			objectItem->setText(1, tr("Item List"));
 		objectItem->setFlags(Qt::ItemIsEnabled|Qt::ItemIsSelectable);
 		objectItemList.insert(copyObject->getName(), objectItem);
 		buildObjectTree(copyObject, objectItem);
@@ -525,17 +525,17 @@ void ScreenLayouts_PopupMenu::on_gvPopupMenuLayout_dropEvent(QDropEvent *event)
 		objectItem = new QTreeWidgetItem;
 		objectItem->setText(0, droppedObject->getName());
 		if (objectType == MenuObject::TYPE_FRAME)
-			objectItem->setText(1, "Frame");
+			objectItem->setText(1, tr("Frame"));
 		else if (objectType == MenuObject::TYPE_TEXT)
-			objectItem->setText(1, "Text");
+			objectItem->setText(1, tr("Text"));
 		else if (objectType == MenuObject::TYPE_IMAGE)
-			objectItem->setText(1, "Image");
+			objectItem->setText(1, tr("Image"));
 		else if (objectType == MenuObject::TYPE_SELECTABLEAREA)
-			objectItem->setText(1, "Selectable Area");
+			objectItem->setText(1, tr("Selectable Area"));
 		else if (objectType == MenuObject::TYPE_SCROLLAREA)
-			objectItem->setText(1, "Scroll Area");
+			objectItem->setText(1, tr("Scroll Area"));
 		else if (objectType == MenuObject::TYPE_ITEMLIST)
-			objectItem->setText(1, "Item List");
+			objectItem->setText(1, tr("Item List"));
 		objectItem->setFlags(Qt::ItemIsEnabled|Qt::ItemIsSelectable);
 		objectItemList.insert(droppedObject->getName(), objectItem);
 		if (parentObject != NULL)
@@ -794,8 +794,8 @@ void ScreenLayouts_PopupMenu::on_gvPopupMenuLayout_mouseMoveEvent(QMouseEvent *e
 			else
 				highlightedObject->setVisible(false);
 			selectedObject->getPixmapItem()->setPos(x, y);
-			toolTip += QString("Global: (%1, %2)\n").arg(x).arg(y);
-			toolTip += QString("Local: (%1, %2)").arg(localX).arg(localY);
+			toolTip += QString(tr("Global: (%1, %2)\n")).arg(x).arg(y);
+			toolTip += QString(tr("Local: (%1, %2)")).arg(localX).arg(localY);
 			QToolTip::showText(globalPos, toolTip);
 			objectMoved = true;
 		}
@@ -1271,25 +1271,25 @@ void ScreenLayouts_PopupMenu::buildObjectTree(MenuObject *parentObject, QTreeWid
 		objectType = object->getType();
 		if (objectType == MenuObject::TYPE_FRAME)
 		{
-			item->setText(1, "Frame");
+			item->setText(1, tr("Frame"));
 			buildObjectTree(object, item);
 		}
 		else if (objectType == MenuObject::TYPE_TEXT)
-			item->setText(1, "Text");
+			item->setText(1, tr("Text"));
 		else if (objectType == MenuObject::TYPE_IMAGE)
-			item->setText(1, "Image");
+			item->setText(1, tr("Image"));
 		else if (objectType == MenuObject::TYPE_SELECTABLEAREA)
 		{
-			item->setText(1, "Selectable Area");
+			item->setText(1, tr("Selectable Area"));
 			buildObjectTree(object, item);
 		}
 		else if (objectType == MenuObject::TYPE_SCROLLAREA)
 		{
-			item->setText(1, "Scroll Area");
+			item->setText(1, tr("Scroll Area"));
 			buildObjectTree(object, item);
 		}
 		else if (objectType == MenuObject::TYPE_ITEMLIST)
-			item->setText(1, "Item List");
+			item->setText(1, tr("Item List"));
 	}
 }
 

@@ -205,8 +205,8 @@ un message explicite. `isImageEmpty()` gère aussi les images nulles sans
 accéder à un pixel invalide. Le bug `pixelIndex()` de Monster est protégé
 par un test de profondeur d'image (`depth() <= 8`) avant son appel.
 
-**Limite connue :** les messages sont actuellement en anglais ; la
-traduction complète de l'interface reste à faire.
+**Traduction :** les messages d'import sont inclus dans le catalogue FR/EN
+et validés avec `tests/check_translations.py`.
 
 ---
 
@@ -314,7 +314,7 @@ terminée.
 
 ## 9. Traduction française de l'interface + sélecteur de langue
 
-**Statut : infrastructure et premiers lots implémentés ; traduction complète en cours.**
+**Statut : traduction FR/EN des fenêtres et dialogues implémentée et validée.**
 
 Question posée par Sébastien : l'interface n'existe qu'en anglais,
 est-il possible d'ajouter une traduction française complète avec un
@@ -328,22 +328,20 @@ mécanisme d'internationalisation standard de Qt. Le gros du travail
 mécanique (rendre chaque chaîne traduisible) est donc déjà fait, sans
 qu'aucune modification n'ait été nécessaire pour ce fork.
 
-**Premiers lots livrés :**
+**Catalogues livrés :**
 1. Chargeur Qt partagé par l'éditeur et le moteur, avec catalogs dans
    `data/translations`.
 2. Préférence FR/EN persistante (`QSettings`) et substitution
    `OPENRPGMAKER_LANGUAGE=fr|en` pour les tests et les exports.
 3. Menu **Language** dans la barre de menus de la fenêtre principale, avec
    rétranslation à chaud.
-4. Catalogues `.ts`/`.qm` couvrant le moteur, la fenêtre principale, les
-   18 onglets de la Database, Create/Open Project, Loading, Game Disk et About
-   (1062 messages au total).
+4. Catalogues `.ts`/`.qm` couvrant l'éditeur, le moteur, les fenêtres et
+   dialogues, les descriptions d'événements et les imports (**4 923 messages,
+   200 contextes, 0 inachevé**).
 
 **Reste à faire :**
-1. Traduire les autres fichiers `.ui`, les dialogues et les littéraux codés
-   en dur dans le code C++.
-2. Étendre les tests de non-régression à chaque nouveau lot.
-3. Valider la présentation française sur Windows et macOS.
+1. Valider la présentation française sur Windows et macOS avec les packages.
+2. Produire les packages binaires macOS, Linux et Windows.
 
 À la différence du point 8 (générations RPG Maker récentes), ce chantier
 est bien plus prévisible : pas de refonte de modèle de données, travail
@@ -662,8 +660,8 @@ rejects zero or non-96-pixel-multiple dimensions with an explicit message.
 The Monster `pixelIndex()` call is guarded by an image-depth check
 (`depth() <= 8`) before use.
 
-**Known limitation:** messages are currently in English; full UI translation
-is still pending.
+**Translation:** importer messages are included in the FR/EN catalog and
+validated with `tests/check_translations.py`.
 
 ---
 
@@ -757,7 +755,7 @@ To be resumed once the current phase (fixes + GitHub fork) is complete.
 
 ## 9. French UI translation + language selector
 
-**Status: infrastructure and first batches implemented; complete translation is in progress.**
+**Status: FR/EN translation of windows and dialogs implemented and validated.**
 
 Question asked by Sébastien: the interface only exists in English; can a
 complete French translation be added, with a language selector in an
@@ -770,19 +768,19 @@ nullptr)`, Qt's standard internationalization mechanism. The bulk of the
 mechanical work (making each string translatable) is therefore already
 done, with no change needed for this fork.
 
-**First batches delivered:**
+**Catalogs delivered:**
 1. Shared Qt loader for the editor and engine, with catalogs in
    `data/translations`.
 2. Persistent FR/EN preference (`QSettings`) and
    `OPENRPGMAKER_LANGUAGE=fr|en` override for tests and exports.
 3. **Language** menu in the main window menu bar, with live retranslation.
-4. `.ts`/`.qm` catalogs covering the engine, main window, all 18 Database
-   tabs, Create/Open Project, Loading, Game Disk and About (1062 messages in total).
+4. `.ts`/`.qm` catalogs covering the editor, engine, windows and dialogs,
+   event descriptions and importers (**4,923 messages, 200 contexts, 0
+   unfinished**).
 
 **Remaining work:**
-1. Translate the other `.ui` files, dialogs and hard-coded C++ literals.
-2. Extend regression tests with each new batch.
-3. Validate the French layout on Windows and macOS.
+1. Validate the French layout on Windows and macOS with the packages.
+2. Produce the macOS, Linux and Windows binary packages.
 
 Unlike point 8 (newer RPG Maker generations), this task is far more
 predictable: no data model rewrite, mechanical and localized work.

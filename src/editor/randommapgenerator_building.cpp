@@ -29,7 +29,7 @@
 RandomMapGenerator_Building::RandomMapGenerator_Building(QWidget *parent) : QDialog(parent)
 {
 	setupUi(this);
-	leBaseName->setText("Untitled");
+	leBaseName->setText(tr("Untitled"));
 	tbInteriorLowerWallTile->setEnabled(false);
 	tbInteriorUpperWallTile->setEnabled(false);
 	tbExteriorLowerWallTile->setEnabled(false);

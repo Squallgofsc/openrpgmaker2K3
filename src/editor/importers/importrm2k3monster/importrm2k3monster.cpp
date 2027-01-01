@@ -34,26 +34,26 @@ ImportRM2K3Monster::~ImportRM2K3Monster()
 
 void ImportRM2K3Monster::runImporter()
 {
-	QString fileLocation = QFileDialog::getOpenFileName(0, "Choose an RPG Maker 2000/2003 Monster", QString(), "PNG Files (*.png *.PNG)");
+	QString fileLocation = QFileDialog::getOpenFileName(0, tr("Choose an RPG Maker 2000/2003 Monster"), QString(), tr("PNG Files (*.png *.PNG)"));
 	if (!fileLocation.isEmpty())
 		importRM2K3Monster(fileLocation);
 }
 
 QString ImportRM2K3Monster::getImporterName()
 {
-	return "RPG Maker 2000/2003 Monster";
+	return tr("RPG Maker 2000/2003 Monster");
 }
 
 QString ImportRM2K3Monster::getImporterDescription()
 {
-	return "Import an RPG Maker 2000/2003 formatted monster.";
+	return tr("Import an RPG Maker 2000/2003 formatted monster.");
 }
 
 void ImportRM2K3Monster::importRM2K3Monster(QString fileLocation)
 {
 	MonsterAnimation *animation = new MonsterAnimation;
 	QImage oldImage = QImage(fileLocation);
-	if (!validateImage(oldImage, fileLocation, "Monster"))
+	if (!validateImage(oldImage, fileLocation, tr("Monster")))
 	{
 		delete animation;
 		return;

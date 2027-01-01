@@ -445,7 +445,7 @@ void AudioManager::updateSystem()
 
 bool AudioManager::checkError(QString errorMessage)
 {
-	QMessageBox::critical(0, "Error", QString("Error: failed to %1").arg(errorMessage));
+	QMessageBox::critical(0, tr("Error"), QString(tr("Error: failed to %1")).arg(errorMessage));
 	return false;
 }
 

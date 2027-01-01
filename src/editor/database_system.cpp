@@ -79,72 +79,72 @@ void Database_System::setupSystem()
 	ignoreEvents = true;
 	ProjectData::getSystemBGMInfo(ProjectData::BGM_TITLESCREEN, &bgmInfo);
 	if (bgmInfo.location.isEmpty())
-		leTitleScreenBGM->setText("(OFF)");
+		leTitleScreenBGM->setText(tr("(OFF)"));
 	else
 		leTitleScreenBGM->setText(QFileInfo(bgmInfo.location).fileName());
 	ProjectData::getSystemBGMInfo(ProjectData::BGM_BATTLE, &bgmInfo);
 	if (bgmInfo.location.isEmpty())
-		leBattleBGM->setText("(OFF)");
+		leBattleBGM->setText(tr("(OFF)"));
 	else
 		leBattleBGM->setText(QFileInfo(bgmInfo.location).fileName());
 	ProjectData::getSystemBGMInfo(ProjectData::BGM_VICTORY, &bgmInfo);
 	if (bgmInfo.location.isEmpty())
-		leVictoryBGM->setText("(OFF)");
+		leVictoryBGM->setText(tr("(OFF)"));
 	else
 		leVictoryBGM->setText(QFileInfo(bgmInfo.location).fileName());
 	ProjectData::getSystemBGMInfo(ProjectData::BGM_INN, &bgmInfo);
 	if (bgmInfo.location.isEmpty())
-		leInnBGM->setText("(OFF)");
+		leInnBGM->setText(tr("(OFF)"));
 	else
 		leInnBGM->setText(QFileInfo(bgmInfo.location).fileName());
 	ProjectData::getSystemBGMInfo(ProjectData::BGM_GAMEOVER, &bgmInfo);
 	if (bgmInfo.location.isEmpty())
-		leGameOverBGM->setText("(OFF)");
+		leGameOverBGM->setText(tr("(OFF)"));
 	else
 		leGameOverBGM->setText(QFileInfo(bgmInfo.location).fileName());
 	ProjectData::getSystemSFXInfo(ProjectData::SFX_CURSOR, &sfxInfo);
 	if (sfxInfo.location.isEmpty())
-		leCursorSFX->setText("(OFF)");
+		leCursorSFX->setText(tr("(OFF)"));
 	else
 		leCursorSFX->setText(QFileInfo(sfxInfo.location).baseName());
 	ProjectData::getSystemSFXInfo(ProjectData::SFX_SELECTCHOICE, &sfxInfo);
 	if (sfxInfo.location.isEmpty())
-		leSelectChoiceSFX->setText("(OFF)");
+		leSelectChoiceSFX->setText(tr("(OFF)"));
 	else
 		leSelectChoiceSFX->setText(QFileInfo(sfxInfo.location).baseName());
 	ProjectData::getSystemSFXInfo(ProjectData::SFX_BUZZER, &sfxInfo);
 	if (sfxInfo.location.isEmpty())
-		leBuzzerSFX->setText("(OFF)");
+		leBuzzerSFX->setText(tr("(OFF)"));
 	else
 		leBuzzerSFX->setText(QFileInfo(sfxInfo.location).baseName());
 	ProjectData::getSystemSFXInfo(ProjectData::SFX_CANCEL, &sfxInfo);
 	if (sfxInfo.location.isEmpty())
-		leCancelSFX->setText("(OFF)");
+		leCancelSFX->setText(tr("(OFF)"));
 	else
 		leCancelSFX->setText(QFileInfo(sfxInfo.location).baseName());
 	ProjectData::getSystemSFXInfo(ProjectData::SFX_BATTLETRANSITION, &sfxInfo);
 	if (sfxInfo.location.isEmpty())
-		leBattleTransitionSFX->setText("(OFF)");
+		leBattleTransitionSFX->setText(tr("(OFF)"));
 	else
 		leBattleTransitionSFX->setText(QFileInfo(sfxInfo.location).baseName());
 	ProjectData::getSystemSFXInfo(ProjectData::SFX_FLEEBATTLE, &sfxInfo);
 	if (sfxInfo.location.isEmpty())
-		leFleeBattleSFX->setText("(OFF)");
+		leFleeBattleSFX->setText(tr("(OFF)"));
 	else
 		leFleeBattleSFX->setText(QFileInfo(sfxInfo.location).baseName());
 	ProjectData::getSystemSFXInfo(ProjectData::SFX_CHARACTERLEVELUP, &sfxInfo);
 	if (sfxInfo.location.isEmpty())
-		leCharacterLevelUpSFX->setText("(OFF)");
+		leCharacterLevelUpSFX->setText(tr("(OFF)"));
 	else
 		leCharacterLevelUpSFX->setText(QFileInfo(sfxInfo.location).baseName());
 	ProjectData::getSystemSFXInfo(ProjectData::SFX_EVADEATTACK, &sfxInfo);
 	if (sfxInfo.location.isEmpty())
-		leEvadeAttackSFX->setText("(OFF)");
+		leEvadeAttackSFX->setText(tr("(OFF)"));
 	else
 		leEvadeAttackSFX->setText(QFileInfo(sfxInfo.location).baseName());
 	ProjectData::getSystemSFXInfo(ProjectData::SFX_ITEMUSED, &sfxInfo);
 	if (sfxInfo.location.isEmpty())
-		leItemUsedSFX->setText("(OFF)");
+		leItemUsedSFX->setText(tr("(OFF)"));
 	else
 		leItemUsedSFX->setText(QFileInfo(sfxInfo.location).baseName());
 	cboxTeleportTransition_Erase->setCurrentIndex(ProjectData::screentransitions[ProjectData::SCREENTRANSITION_TELEPORT].erase);
@@ -159,10 +159,10 @@ void Database_System::setupSystem()
 	secondStartingPartyMemberList.append(-1);
 	thirdStartingPartyMemberList.append(-1);
 	fourthStartingPartyMemberList.append(-1);
-	cboxFirstPartyMember->addItem("(NONE)");
-	cboxSecondPartyMember->addItem("(NONE)");
-	cboxThirdPartyMember->addItem("(NONE)");
-	cboxFourthPartyMember->addItem("(NONE)");
+	cboxFirstPartyMember->addItem(tr("(NONE)"));
+	cboxSecondPartyMember->addItem(tr("(NONE)"));
+	cboxThirdPartyMember->addItem(tr("(NONE)"));
+	cboxFourthPartyMember->addItem(tr("(NONE)"));
 	updateFirstStartingPartyMemberList();
 	updateSecondStartingPartyMemberList();
 	updateThirdStartingPartyMemberList();
@@ -280,7 +280,7 @@ void Database_System::on_cboxSelectVehicle_currentIndexChanged(int index)
 		cboxVehicleLandingPhase->setCurrentIndex((*vehicleRef)->getLandingPhase());
 		(*vehicleRef)->getBGMInfo(&bgmInfo);
 		if (bgmInfo.location.isEmpty())
-			leVehicleBGM->setText("(OFF)");
+			leVehicleBGM->setText(tr("(OFF)"));
 		else
 			leVehicleBGM->setText(QFileInfo(bgmInfo.location).fileName());
 	}
@@ -852,7 +852,7 @@ void Database_System::on_bMakeDefaultFont_clicked()
 
 void Database_System::on_bConfigureButtonMapping_clicked()
 {
-	QMessageBox::information(0, "Coming Soon", "This feature is coming soon, once the engine is underway.");
+	QMessageBox::information(0, tr("Coming Soon"), tr("This feature is coming soon, once the engine is underway."));
 }
 
 void Database_System::on_bConfigureIntroScreens_clicked()
@@ -922,7 +922,7 @@ void Database_System::updateFirstStartingPartyMemberList()
 	firstStartingPartyMemberList.clear();
 	cboxFirstPartyMember->clear();
 	firstStartingPartyMemberList.append(-1);
-	cboxFirstPartyMember->addItem("(NONE)");
+	cboxFirstPartyMember->addItem(tr("(NONE)"));
 	for (int i = 0; i < ProjectData::characterNames.size(); ++i)
 	{
 		if (i != char2 && i != char3 && i != char4)
@@ -943,7 +943,7 @@ void Database_System::updateSecondStartingPartyMemberList()
 	secondStartingPartyMemberList.clear();
 	cboxSecondPartyMember->clear();
 	secondStartingPartyMemberList.append(-1);
-	cboxSecondPartyMember->addItem("(NONE)");
+	cboxSecondPartyMember->addItem(tr("(NONE)"));
 	for (int i = 0; i < ProjectData::characterNames.size(); ++i)
 	{
 		if (i != char1 && i != char3 && i != char4)
@@ -971,7 +971,7 @@ void Database_System::updateThirdStartingPartyMemberList()
 	thirdStartingPartyMemberList.clear();
 	cboxThirdPartyMember->clear();
 	thirdStartingPartyMemberList.append(-1);
-	cboxThirdPartyMember->addItem("(NONE)");
+	cboxThirdPartyMember->addItem(tr("(NONE)"));
 	for (int i = 0; i < ProjectData::characterNames.size(); ++i)
 	{
 		if (i != char1 && i != char2 && i != char4)
@@ -999,7 +999,7 @@ void Database_System::updateFourthStartingPartyMemberList()
 	fourthStartingPartyMemberList.clear();
 	cboxFourthPartyMember->clear();
 	fourthStartingPartyMemberList.append(-1);
-	cboxFourthPartyMember->addItem("(NONE)");
+	cboxFourthPartyMember->addItem(tr("(NONE)"));
 	for (int i = 0; i < ProjectData::characterNames.size(); ++i)
 	{
 		if (i != char1 && i != char2 && i != char3)
@@ -1054,8 +1054,8 @@ void Database_System::updateGlobalAnimationLists()
 {
 	cboxTitleScreenAnimation->clear();
 	cboxGameOverScreenAnimation->clear();
-	cboxTitleScreenAnimation->addItem("(NONE)");
-	cboxGameOverScreenAnimation->addItem("(NONE)");
+	cboxTitleScreenAnimation->addItem(tr("(NONE)"));
+	cboxGameOverScreenAnimation->addItem(tr("(NONE)"));
 	cboxTitleScreenAnimation->addItems(ProjectData::globalAnimationNames);
 	cboxGameOverScreenAnimation->addItems(ProjectData::globalAnimationNames);
 }

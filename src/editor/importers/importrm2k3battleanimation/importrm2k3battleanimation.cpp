@@ -35,30 +35,30 @@ ImportRM2K3BattleAnimation::~ImportRM2K3BattleAnimation()
 
 void ImportRM2K3BattleAnimation::runImporter()
 {
-	QString fileLocation = QFileDialog::getOpenFileName(0, "Choose an RPG Maker 2000/2003 Battle Animation", QString(), "PNG Files (*.png *.PNG)");
+	QString fileLocation = QFileDialog::getOpenFileName(0, tr("Choose an RPG Maker 2000/2003 Battle Animation"), QString(), tr("PNG Files (*.png *.PNG)"));
 	if (!fileLocation.isEmpty())
 		importRM2K3BattleAnimation(fileLocation);
 }
 
 QString ImportRM2K3BattleAnimation::getImporterName()
 {
-	return "RPG Maker 2000/2003 Battle Animation";
+	return tr("RPG Maker 2000/2003 Battle Animation");
 }
 
 QString ImportRM2K3BattleAnimation::getImporterDescription()
 {
-	return "Import an RPG Maker 2000/2003 formatted battle animation.";
+	return tr("Import an RPG Maker 2000/2003 formatted battle animation.");
 }
 
 void ImportRM2K3BattleAnimation::importRM2K3BattleAnimation(QString fileLocation)
 {
 	QImage battleAnimationSheet = QImage(fileLocation);
-	if (!validateImage(battleAnimationSheet, fileLocation, "Battle Animation"))
+	if (!validateImage(battleAnimationSheet, fileLocation, tr("Battle Animation")))
 		return;
 	if (battleAnimationSheet.width() == 0 || battleAnimationSheet.height() == 0
 		|| battleAnimationSheet.width() % 96 != 0 || battleAnimationSheet.height() % 96 != 0)
 	{
-		QMessageBox::warning(0, "Import Error", QString("Invalid Battle Animation image dimensions for \"%1\".\nWidth and height must be nonzero multiples of 96 pixels, got %2 x %3 pixels.")
+		QMessageBox::warning(0, tr("Import Error"), QString(tr("Invalid Battle Animation image dimensions for \"%1\".\nWidth and height must be nonzero multiples of 96 pixels, got %2 x %3 pixels."))
 			.arg(fileLocation).arg(battleAnimationSheet.width()).arg(battleAnimationSheet.height()));
 		return;
 	}

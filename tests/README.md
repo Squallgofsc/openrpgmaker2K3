@@ -14,6 +14,12 @@ make -j2
 cd ..
 ```
 
+Valider le catalogue de traduction (4 923 messages, 200 contextes) :
+
+```sh
+python3 tests/check_translations.py
+```
+
 Lancer toutes les suites Linux :
 
 ```sh
@@ -25,7 +31,7 @@ Suites individuelles :
 - `tests/run_randommap_tests.sh build` : générateurs de cartes, tailles maximales, graines, répétitions et tuiles invalides ;
 - `tests/run_importer_tests.sh build` : validateurs d’images, allers-retours XML des tuiles de carte et intégrité des 137 fichiers XML ;
 - `tests/run_engine_tests.sh` : chargement, rendu, clavier, collisions directionnelles, événements de message et projets invalides du moteur ;
-- `tests/run_ui_tests.sh build` : construction et affichage offscreen des fenêtres principales, des 18 onglets de la Database, Create/Open Project, Loading et About en anglais et en français, avec changement de langue à chaud pour la fenêtre principale ;
+- `tests/run_ui_tests.sh build` : construction et affichage offscreen des fenêtres principales, des 18 onglets de la Database, Create/Open Project, Loading, About, BrowseMapEvents, MapProperties, ConfigureEvent_DisplayMessage et VariableSelector en anglais et en français, avec changement de langue à chaud et vérification des couleurs `ColorButton` ;
 
 Build et tests avec AddressSanitizer/UndefinedBehaviorSanitizer :
 
@@ -49,6 +55,12 @@ make -j2
 cd ..
 ```
 
+Validate the translation catalog (4,923 messages, 200 contexts):
+
+```sh
+python3 tests/check_translations.py
+```
+
 Run all Linux test suites:
 
 ```sh
@@ -60,7 +72,7 @@ Individual suites:
 - `tests/run_randommap_tests.sh build`: map generators, maximum sizes, seeds, repeated generation and invalid tiles;
 - `tests/run_importer_tests.sh build`: image validators, map tile XML round-trips and integrity of all 137 XML files;
 - `tests/run_engine_tests.sh`: engine loading, rendering, keyboard input, directional collisions, event messages and invalid projects;
-- `tests/run_ui_tests.sh build`: offscreen construction and display of the main windows, all 18 Database tabs, Create/Open Project, Loading and About in English and French, including live language switching for the main window;
+- `tests/run_ui_tests.sh build`: offscreen construction and display of the main windows, all 18 Database tabs, Create/Open Project, Loading, About, BrowseMapEvents, MapProperties, ConfigureEvent_DisplayMessage and VariableSelector in English and French, including live language switching and ColorButton color checks;
 
 Build and test with AddressSanitizer/UndefinedBehaviorSanitizer:
 

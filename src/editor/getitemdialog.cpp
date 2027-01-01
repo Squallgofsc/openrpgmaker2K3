@@ -25,8 +25,8 @@ GetItemDialog::GetItemDialog(QString title, QString type, QStringList items, QWi
 	setupUi(this);
 	setWindowTitle(title);
 	lblType->setText(type);
-	rbSpecificItem->setText(QString("Specific %1:").arg(type));
-	rbReferencedItem->setText(QString("%1 Referenced in Variable:").arg(type));
+	rbSpecificItem->setText(QString(tr("Specific %1:")).arg(type));
+	rbReferencedItem->setText(QString(tr("%1 Referenced in Variable:")).arg(type));
 	cboxItem->addItems(items);
 	resize(width(), sizeHint().height());
 	setMinimumWidth(width());

@@ -35,7 +35,7 @@ ConfigureEvent_ShowPopupMenu::ConfigureEvent_ShowPopupMenu(QWidget *parent) : QD
 		frmMenu->setEnabled(false);
 		frmLocation->setEnabled(false);
 		buttonBox->button(QDialogButtonBox::Ok)->setEnabled(false);
-		cboxMenus->addItem("No Popup Menus To Open");
+		cboxMenus->addItem(tr("No Popup Menus To Open"));
 	}
 	lblVariable->setText(varText);
 	lblXVariable->setText(varText);

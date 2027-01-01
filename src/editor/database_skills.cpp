@@ -45,10 +45,10 @@ Database_Skills::Database_Skills(QWidget *parent) : QWidget(parent)
 	normal_twAttributeList->verticalHeader()->setSectionResizeMode(QHeaderView::ResizeToContents);
 	normal_twConditionList->verticalHeader()->setSectionResizeMode(QHeaderView::ResizeToContents);
 	normal_cboxBattleAnimation->clear();
-	normal_cboxBattleAnimation->addItem("(NONE)");
+	normal_cboxBattleAnimation->addItem(tr("(NONE)"));
 	normal_cboxBattleAnimation->addItems(ProjectData::battleAnimationNames);
 	normal_cboxGlobalAnimation->clear();
-	normal_cboxGlobalAnimation->addItem("(NONE)");
+	normal_cboxGlobalAnimation->addItem(tr("(NONE)"));
 	normal_cboxGlobalAnimation->addItems(ProjectData::globalAnimationNames);
 	skillRef = NULL;
 	switch_lwSwitch->addItem(ProjectData::switchVariableIdToString(0));
@@ -139,7 +139,7 @@ void Database_Skills::on_lwSkillList_itemSelectionChanged()
 			escapeTeleport_leDescription->setText((*skillRef)->getDescription());
 			(*skillRef)->getEscapeTeleportData(&escapeTeleportData);
 			if (escapeTeleportData.soundEffect.location.isEmpty())
-				escapeTeleport_leSoundEffect->setText("(OFF)");
+				escapeTeleport_leSoundEffect->setText(tr("(OFF)"));
 			else
 				escapeTeleport_leSoundEffect->setText(QFileInfo(escapeTeleportData.soundEffect.location).fileName());
 		}
@@ -151,7 +151,7 @@ void Database_Skills::on_lwSkillList_itemSelectionChanged()
 			switch_cbAllowField->setChecked(switchData.allowField);
 			switch_cbAllowBattle->setChecked(switchData.allowBattle);
 			if (switchData.soundEffect.location.isEmpty())
-				switch_leSoundEffect->setText("(OFF)");
+				switch_leSoundEffect->setText(tr("(OFF)"));
 			else
 				switch_leSoundEffect->setText(QFileInfo(switchData.soundEffect.location).fileName());
 		}
@@ -167,7 +167,7 @@ void Database_Skills::on_bArraySize_clicked()
 		int newSize = arraysize->getValue();
 		if (newSize < numSkills)
 		{
-			int confirmdelete = QMessageBox::warning(0, "Delete Data?", QString("If you decrease the array size then\nany unsaved changes will be perminately lost.\nIs it ok to delete data?"), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
+			int confirmdelete = QMessageBox::warning(0, tr("Delete Data?"), QString(tr("If you decrease the array size then\nany unsaved changes will be perminately lost.\nIs it ok to delete data?")), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
 			if (confirmdelete == QMessageBox::Yes)
 			{
 				if (skillRef != NULL)
@@ -250,32 +250,32 @@ void Database_Skills::on_normal_cboxTarget_currentIndexChanged(int index)
 	{
 		if (index == Skill::TARGET_1ENEMY || index == Skill::TARGET_ALLENEMIES)
 		{
-			normal_lblIncreaseDecrease->setText("Decrease");
-			normal_cbReduceAttributeResistance->setText("Reduce Resis.");
+			normal_lblIncreaseDecrease->setText(tr("Decrease"));
+			normal_cbReduceAttributeResistance->setText(tr("Reduce Resis."));
 		}
 		else
 		{
-			normal_lblIncreaseDecrease->setText("Increase");
-			normal_cbReduceAttributeResistance->setText("Increase Resis.");
+			normal_lblIncreaseDecrease->setText(tr("Increase"));
+			normal_cbReduceAttributeResistance->setText(tr("Increase Resis."));
 		}
 	}
 }
 
 void Database_Skills::on_normal_bPlayBattleAnimationPreview_clicked()
 {
-	QMessageBox::information(window(), "Not Implemented", "This feature is not yet implemented.");
+	QMessageBox::information(window(), tr("Not Implemented"), tr("This feature is not yet implemented."));
 	TODO("Implement function.");
 }
 
 void Database_Skills::on_normal_bConfigureBattleAnimationPreview_clicked()
 {
-	QMessageBox::information(window(), "Not Implemented", "This feature is not yet implemented.");
+	QMessageBox::information(window(), tr("Not Implemented"), tr("This feature is not yet implemented."));
 	TODO("Implement function.");
 }
 
 void Database_Skills::on_normal_bSetAnimation_clicked()
 {
-	QMessageBox::information(window(), "Not Implemented", "This feature is not yet implemented.");
+	QMessageBox::information(window(), tr("Not Implemented"), tr("This feature is not yet implemented."));
 	TODO("Implement function.");
 }
 

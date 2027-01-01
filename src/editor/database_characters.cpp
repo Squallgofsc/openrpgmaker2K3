@@ -195,7 +195,7 @@ void Database_Characters::on_lwCharacterList_itemSelectionChanged()
 		gvDefense->updateView();
 		gvWisdom->updateView();
 		gvAgility->updateView();
-		lblExperienceCurve->setText(QString("Primary: %1; Secondary: %2").arg((*charRef)->getExperiencePrimary()).arg((*charRef)->getExperienceSecondary()));
+		lblExperienceCurve->setText(QString(tr("Primary: %1; Secondary: %2")).arg((*charRef)->getExperiencePrimary()).arg((*charRef)->getExperienceSecondary()));
 		updateItemLists();
 		if ((*charRef)->getWeaponID() == -1)
 			cboxWeapon->setCurrentIndex(0);
@@ -236,7 +236,7 @@ void Database_Characters::on_bArraySize_clicked()
 		int newSize = arraysize->getValue();
 		if (newSize < numCharacters)
 		{
-			int confirmdelete = QMessageBox::warning(0, "Delete Data?", QString("If you decrease the array size then\nany unsaved changes will be perminately lost.\nIs it ok to delete data?"), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
+			int confirmdelete = QMessageBox::warning(0, tr("Delete Data?"), QString(tr("If you decrease the array size then\nany unsaved changes will be perminately lost.\nIs it ok to delete data?")), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
 			if (confirmdelete == QMessageBox::Yes)
 			{
 				if (charRef != NULL)
@@ -326,12 +326,12 @@ void Database_Characters::on_cbDuelWielding_toggled(bool on)
 	(*charRef)->setDuelWielding(on);
 	if (on)
 	{
-		lblShield->setText("Weapon2:");
+		lblShield->setText(tr("Weapon2:"));
 		updateItemLists();
 	}
 	else
 	{
-		lblShield->setText("Shield:");
+		lblShield->setText(tr("Shield:"));
 		updateItemLists();
 	}
 }
@@ -571,7 +571,7 @@ void Database_Characters::on_tbConfigureExperienceCurve_clicked()
 	delete experienceEditor;
 	primary = (*charRef)->getExperiencePrimary();
 	secondary = (*charRef)->getExperienceSecondary();
-	lblExperienceCurve->setText(QString("Primary: %1; Secondary: %2").arg(primary).arg(secondary));
+	lblExperienceCurve->setText(QString(tr("Primary: %1; Secondary: %2")).arg(primary).arg(secondary));
 }
 
 void Database_Characters::on_bConfigureBattleCommands_clicked()
@@ -597,7 +597,7 @@ void Database_Characters::on_bConfigureBattleCommands_clicked()
 
 void Database_Characters::on_bConfigureBattleEvent_clicked()
 {
-	QMessageBox::information(window(), "Not Implemented", "This feature is not yet implemented.");
+	QMessageBox::information(window(), tr("Not Implemented"), tr("This feature is not yet implemented."));
 	TODO("Implement function");
 }
 
@@ -677,7 +677,7 @@ void Database_Characters::on_cboxUnarmedBattleAnimation_currentIndexChanged(int 
 
 void Database_Characters::on_bConfigureAI_clicked()
 {
-	QMessageBox::information(window(), "Not Implemented", "This feature is not yet implemented.");
+	QMessageBox::information(window(), tr("Not Implemented"), tr("This feature is not yet implemented."));
 	TODO("Implement function");
 }
 
@@ -831,11 +831,11 @@ void Database_Characters::updateItemLists()
 	armorIDs.clear();
 	helmetIDs.clear();
 	accessoryIDs.clear();
-	cboxWeapon->addItem("(NONE)");
-	cboxShield->addItem("(NONE)");
-	cboxArmor->addItem("(NONE)");
-	cboxHelmet->addItem("(NONE)");
-	cboxAccessory->addItem("(NONE)");
+	cboxWeapon->addItem(tr("(NONE)"));
+	cboxShield->addItem(tr("(NONE)"));
+	cboxArmor->addItem(tr("(NONE)"));
+	cboxHelmet->addItem(tr("(NONE)"));
+	cboxAccessory->addItem(tr("(NONE)"));
 	for (int i = 0; i < numItems; ++i)
 	{
 		ProjectData::DataReference<Item> *itemRef = new ProjectData::DataReference<Item>(i, __FILE__, __LINE__);

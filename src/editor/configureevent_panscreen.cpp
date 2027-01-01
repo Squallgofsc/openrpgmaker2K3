@@ -102,7 +102,7 @@ void ConfigureEvent_PanScreen::setXLocation(int value)
 {
 	currentX = value;
 	if (coordinatesStoredInVariables)
-		lblLocation->setText(QString("(variable[%1], variable[%2])").arg(ProjectData::numberVariableIdToString(currentX)).arg(ProjectData::numberVariableIdToString(currentY)));
+		lblLocation->setText(QString(tr("(variable[%1], variable[%2])")).arg(ProjectData::numberVariableIdToString(currentX)).arg(ProjectData::numberVariableIdToString(currentY)));
 	else
 		lblLocation->setText(QString("(%1, %2)").arg(currentX).arg(currentY));
 }
@@ -116,7 +116,7 @@ void ConfigureEvent_PanScreen::setYLocation(int value)
 {
 	currentY = value;
 	if (coordinatesStoredInVariables)
-		lblLocation->setText(QString("(variable[%1], variable[%2])").arg(ProjectData::numberVariableIdToString(currentX)).arg(ProjectData::numberVariableIdToString(currentY)));
+		lblLocation->setText(QString(tr("(variable[%1], variable[%2])")).arg(ProjectData::numberVariableIdToString(currentX)).arg(ProjectData::numberVariableIdToString(currentY)));
 	else
 		lblLocation->setText(QString("(%1, %2)").arg(currentX).arg(currentY));
 }
@@ -130,7 +130,7 @@ void ConfigureEvent_PanScreen::setCoordinatesStoredInVariables(bool stored)
 {
 	coordinatesStoredInVariables = stored;
 	if (coordinatesStoredInVariables)
-		lblLocation->setText(QString("(variable[%1], variable[%2])").arg(ProjectData::numberVariableIdToString(currentX)).arg(ProjectData::numberVariableIdToString(currentY)));
+		lblLocation->setText(QString(tr("(variable[%1], variable[%2])")).arg(ProjectData::numberVariableIdToString(currentX)).arg(ProjectData::numberVariableIdToString(currentY)));
 	else
 		lblLocation->setText(QString("(%1, %2)").arg(currentX).arg(currentY));
 }
@@ -178,7 +178,7 @@ void ConfigureEvent_PanScreen::on_bSelectLocation_clicked()
 	}
 	delete selectLocation;
 	if (coordinatesStoredInVariables)
-		lblLocation->setText(QString("(variable[%1], variable[%2])").arg(ProjectData::numberVariableIdToString(currentX)).arg(ProjectData::numberVariableIdToString(currentY)));
+		lblLocation->setText(QString(tr("(variable[%1], variable[%2])")).arg(ProjectData::numberVariableIdToString(currentX)).arg(ProjectData::numberVariableIdToString(currentY)));
 	else
 		lblLocation->setText(QString("(%1, %2)").arg(currentX).arg(currentY));
 }

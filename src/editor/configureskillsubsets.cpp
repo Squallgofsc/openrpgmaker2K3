@@ -52,7 +52,7 @@ ConfigureSkillSubsets::~ConfigureSkillSubsets()
 
 void ConfigureSkillSubsets::on_bAddSubset_clicked()
 {
-	QListWidgetItem *item = new QListWidgetItem(QString("%1: Untitled").arg(ProjectData::skillSubsets.size(), 2, 10, QChar(' ')));
+	QListWidgetItem *item = new QListWidgetItem(QString(tr("%1: Untitled")).arg(ProjectData::skillSubsets.size(), 2, 10, QChar(' ')));
 	ProjectData::SkillSubset *subset = new ProjectData::SkillSubset;
 	subset->name = "Untitled";
 	subset->type = ProjectData::SKILLTYPE_NORMAL;
@@ -70,7 +70,7 @@ void ConfigureSkillSubsets::on_bAddSubset_clicked()
 void ConfigureSkillSubsets::on_bDeleteSubset_clicked()
 {
 	int row = lwSkillSubsets->currentRow();
-	int confirmation = QMessageBox::question(this, "Delete Skill Subset?", "Are you sure you want to delete the selected skill subset?", QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
+	int confirmation = QMessageBox::question(this, tr("Delete Skill Subset?"), tr("Are you sure you want to delete the selected skill subset?"), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
 	if (confirmation == QMessageBox::Yes)
 	{
 		delete lwSkillSubsets->takeItem(row);

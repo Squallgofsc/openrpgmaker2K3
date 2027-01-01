@@ -33,7 +33,7 @@
 RandomMapGenerator_DungeonStructure::RandomMapGenerator_DungeonStructure(QWidget *parent) : QDialog(parent)
 {
 	setupUi(this);
-	leName->setText("Untitled");
+	leName->setText(tr("Untitled"));
 	tbLowerWallTile->setEnabled(false);
 	tbUpperWallTile->setEnabled(false);
 	tbRoomFloorBTile->setEnabled(false);
@@ -324,7 +324,7 @@ void RandomMapGenerator_DungeonStructure::generateDungeonStructure(unsigned long
 	int roomWidth, roomHeight, hallLength, availableDirections, randomNumber, roomPlacementAttempts, wallIndex;
 	int maxPlacementAttempts = 5;
 	bool north, south, east, west, done;
-	generatingIndicator = new Loading("Generating Dungeon-Like Structure");
+	generatingIndicator = new Loading(tr("Generating Dungeon-Like Structure"));
 	generatingIndicator->show();
 	numberGenerator.seedGenerator(seed);
 	generatedMap.clear();

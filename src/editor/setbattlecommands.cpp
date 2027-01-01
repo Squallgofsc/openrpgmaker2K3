@@ -333,7 +333,7 @@ void SetBattleCommands::updateCommand1List()
 	command1List.clear();
 	cboxCommand1->clear();
 	command1List.append(-1);
-	cboxCommand1->addItem("(NONE)");
+	cboxCommand1->addItem(tr("(NONE)"));
 	for (int i = 0; i < ProjectData::battleCommands.size(); ++i)
 	{
 		if (command2List[cboxCommand2->currentIndex()] != i && command3List[cboxCommand3->currentIndex()] != i && command4List[cboxCommand4->currentIndex()] != i && command5List[cboxCommand5->currentIndex()] != i && command6List[cboxCommand6->currentIndex()] != i)
@@ -351,7 +351,7 @@ void SetBattleCommands::updateCommand2List()
 	command2List.clear();
 	cboxCommand2->clear();
 	command2List.append(-1);
-	cboxCommand2->addItem("(NONE)");
+	cboxCommand2->addItem(tr("(NONE)"));
 	for (int i = 0; i < ProjectData::battleCommands.size(); ++i)
 	{
 		if (command1List[cboxCommand1->currentIndex()] != i && command3List[cboxCommand3->currentIndex()] != i && command4List[cboxCommand4->currentIndex()] != i && command5List[cboxCommand5->currentIndex()] != i && command6List[cboxCommand6->currentIndex()] != i)
@@ -376,7 +376,7 @@ void SetBattleCommands::updateCommand3List()
 	command3List.clear();
 	cboxCommand3->clear();
 	command3List.append(-1);
-	cboxCommand3->addItem("(NONE)");
+	cboxCommand3->addItem(tr("(NONE)"));
 	for (int i = 0; i < ProjectData::battleCommands.size(); ++i)
 	{
 		if (command1List[cboxCommand1->currentIndex()] != i && command2List[cboxCommand2->currentIndex()] != i && command4List[cboxCommand4->currentIndex()] != i && command5List[cboxCommand5->currentIndex()] != i && command6List[cboxCommand6->currentIndex()] != i)
@@ -401,7 +401,7 @@ void SetBattleCommands::updateCommand4List()
 	command4List.clear();
 	cboxCommand4->clear();
 	command4List.append(-1);
-	cboxCommand4->addItem("(NONE)");
+	cboxCommand4->addItem(tr("(NONE)"));
 	for (int i = 0; i < ProjectData::battleCommands.size(); ++i)
 	{
 		if (command1List[cboxCommand1->currentIndex()] != i && command2List[cboxCommand2->currentIndex()] != i && command3List[cboxCommand3->currentIndex()] != i && command5List[cboxCommand5->currentIndex()] != i && command6List[cboxCommand6->currentIndex()] != i)
@@ -426,7 +426,7 @@ void SetBattleCommands::updateCommand5List()
 	command5List.clear();
 	cboxCommand5->clear();
 	command5List.append(-1);
-	cboxCommand5->addItem("(NONE)");
+	cboxCommand5->addItem(tr("(NONE)"));
 	for (int i = 0; i < ProjectData::battleCommands.size(); ++i)
 	{
 		if (command1List[cboxCommand1->currentIndex()] != i && command2List[cboxCommand2->currentIndex()] != i && command3List[cboxCommand3->currentIndex()] != i && command4List[cboxCommand4->currentIndex()] != i && command6List[cboxCommand6->currentIndex()] != i)
@@ -451,7 +451,7 @@ void SetBattleCommands::updateCommand6List()
 	command6List.clear();
 	cboxCommand6->clear();
 	command6List.append(-1);
-	cboxCommand6->addItem("(NONE)");
+	cboxCommand6->addItem(tr("(NONE)"));
 	for (int i = 0; i < ProjectData::battleCommands.size(); ++i)
 	{
 		if (command1List[cboxCommand1->currentIndex()] != i && command2List[cboxCommand2->currentIndex()] != i && command3List[cboxCommand3->currentIndex()] != i && command4List[cboxCommand4->currentIndex()] != i && command5List[cboxCommand5->currentIndex()] != i)

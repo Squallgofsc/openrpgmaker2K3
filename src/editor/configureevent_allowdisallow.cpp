@@ -21,9 +21,9 @@
 ConfigureEvent_AllowDisallow::ConfigureEvent_AllowDisallow(QString typeText, QWidget *parent) : QDialog(parent)
 {
 	setupUi(this);
-	setWindowTitle(QString("Allow/Disallow ") + typeText);
-	rbAllow->setText(QString("Allow ") + typeText);
-	rbForbid->setText(QString("Forbid ") + typeText);
+	setWindowTitle(QString(tr("Allow/Disallow ")) + typeText);
+	rbAllow->setText(QString(tr("Allow ")) + typeText);
+	rbForbid->setText(QString(tr("Forbid ")) + typeText);
 	resize(sizeHint().width(), sizeHint().height());
 	setMinimumWidth(width());
 	setMaximumWidth(width());

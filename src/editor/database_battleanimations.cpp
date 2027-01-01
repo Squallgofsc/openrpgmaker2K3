@@ -276,7 +276,7 @@ void Database_BattleAnimations::on_bArraySize_clicked()
 		int newSize = arraysize->getValue();
 		if (newSize < numAnimations)
 		{
-			int confirmdelete = QMessageBox::warning(0, "Delete Data?", QString("If you decrease the array size then\nany unsaved changes will be perminately lost.\nIs it ok to delete data?"), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
+			int confirmdelete = QMessageBox::warning(0, tr("Delete Data?"), QString(tr("If you decrease the array size then\nany unsaved changes will be perminately lost.\nIs it ok to delete data?")), QMessageBox::Yes|QMessageBox::No, QMessageBox::No);
 			if (confirmdelete == QMessageBox::Yes)
 			{
 				if (animRef != NULL)
@@ -621,7 +621,7 @@ void Database_BattleAnimations::on_bRemoveImage_clicked()
 {
 	if (currentImageItem != -1)
 	{
-		int confirmation = QMessageBox::question(this, "Delete Image?", "Are you sure you want to remove the selected image from the animation?", QMessageBox::Yes|QMessageBox::No);
+		int confirmation = QMessageBox::question(this, tr("Delete Image?"), tr("Are you sure you want to remove the selected image from the animation?"), QMessageBox::Yes|QMessageBox::No);
 		if (confirmation == QMessageBox::Yes)
 		{
 			(*animRef)->removeImage(currentImageItem);
@@ -1434,15 +1434,15 @@ void Database_BattleAnimations::updateEffectList()
 			BattleAnimation::AnimationEffect *effect = frame->animationEffects[j];
 			QString effectText = "";
 			if (effect->soundEffect != NULL)
-				effectText += QString("Play Sound: %1; ").arg(QFileInfo(effect->soundEffect->location).fileName());
+				effectText += QString(tr("Play Sound: %1; ")).arg(QFileInfo(effect->soundEffect->location).fileName());
 			if (effect->flashScope == BattleAnimation::SCOPE_TARGET)
-				effectText += QString("Flash Target: rgba(%1, %2, %3, %4); ").arg(effect->flashColor.red()).arg(effect->flashColor.green()).arg(effect->flashColor.blue()).arg(effect->flashOpacity);
+				effectText += QString(tr("Flash Target: rgba(%1, %2, %3, %4); ")).arg(effect->flashColor.red()).arg(effect->flashColor.green()).arg(effect->flashColor.blue()).arg(effect->flashOpacity);
 			else if (effect->flashScope == BattleAnimation::SCOPE_SCREEN)
-				effectText += QString("Flash Screen: rgba(%1, %2, %3, %4); ").arg(effect->flashColor.red()).arg(effect->flashColor.green()).arg(effect->flashColor.blue()).arg(effect->flashOpacity);
+				effectText += QString(tr("Flash Screen: rgba(%1, %2, %3, %4); ")).arg(effect->flashColor.red()).arg(effect->flashColor.green()).arg(effect->flashColor.blue()).arg(effect->flashOpacity);
 			if (effect->shakeScope == BattleAnimation::SCOPE_TARGET)
-				effectText += QString("Shake Target: %1; ").arg(effect->shakeMagnitude);
+				effectText += QString(tr("Shake Target: %1; ")).arg(effect->shakeMagnitude);
 			else if (effect->shakeScope == BattleAnimation::SCOPE_SCREEN)
-				effectText += QString("Shake Screen: %1; ").arg(effect->shakeMagnitude);
+				effectText += QString(tr("Shake Screen: %1; ")).arg(effect->shakeMagnitude);
 			row = twAdditionalEffects->rowCount();
 			twAdditionalEffects->insertRow(row);
 			item = new QTableWidgetItem;
