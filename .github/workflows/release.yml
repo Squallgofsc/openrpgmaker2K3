@@ -1,0 +1,156 @@
+name: Release packages
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential pkg-config qt6-base-dev qmake6 \
+            qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools \
+            libsdl2-dev libsdl2-mixer-dev
+
+      - name: Build
+        run: |
+          mkdir -p build
+          cd build
+          qmake6 ../OpenRPGMaker2K3.pro
+          make -j2
+
+      - name: Test
+        run: |
+          export QT_QPA_PLATFORM=offscreen
+          python3 tests/check_translations.py
+          bash tests/run_randommap_tests.sh build
+          bash tests/run_importer_tests.sh build
+          bash tests/run_engine_tests.sh
+          bash tests/run_ui_tests.sh build
+          ./OpenRPGMaker2K3Engine --check data/xmlfiles
+
+      - name: Package Linux
+        run: |
+          test "v$(sed -n 's/^PROJECT_VERSION = //p' VERSION.pri)" = "$GITHUB_REF_NAME"
+          bash scripts/package_release.sh linux
+
+      - name: Upload Linux artifact
+        uses: actions/upload-artifact@v4
+        with:
+          path: dist/*.tar.gz
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup MSYS2
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            make
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-qt6-base
+            mingw-w64-ucrt-x86_64-qt6-tools
+            mingw-w64-ucrt-x86_64-sdl2-compat
+            mingw-w64-ucrt-x86_64-sdl2-mixer
+            mingw-w64-ucrt-x86_64-pkg-config
+
+      - name: Build Windows
+        shell: msys2 {0}
+        run: |
+          mkdir -p build
+          cd build
+          qmake6 ../OpenRPGMaker2K3.pro
+          make -j2
+          QT_QPA_PLATFORM=offscreen ../OpenRPGMaker2K3Engine.exe --check ../data/xmlfiles
+
+      - name: Package Windows
+        shell: msys2 {0}
+        run: |
+          test "v$(sed -n 's/^PROJECT_VERSION = //p' VERSION.pri)" = "$GITHUB_REF_NAME"
+          bash scripts/package_release.sh windows
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          path: dist/*.zip
+          if-no-files-found: error
+
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: brew install qtbase qttools sdl2 sdl2_mixer readline pkg-config
+
+      - name: Build macOS
+        run: |
+          export PATH="$(brew --prefix qtbase)/bin:$PATH"
+          export PKG_CONFIG_PATH="$(brew --prefix qtbase)/lib/pkgconfig:$(brew --prefix sdl2)/lib/pkgconfig:$(brew --prefix sdl2_mixer)/lib/pkgconfig:$(brew --prefix readline)/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+          mkdir -p build
+          cd build
+          qmake6 ../OpenRPGMaker2K3.pro
+          make -j2
+          QT_QPA_PLATFORM=offscreen ../OpenRPGMaker2K3Engine.app/Contents/MacOS/OpenRPGMaker2K3Engine --check ../data/xmlfiles
+
+      - name: Package macOS
+        run: |
+          export PATH="$(brew --prefix qtbase)/bin:$PATH"
+          test "v$(sed -n 's/^PROJECT_VERSION = //p' VERSION.pri)" = "$GITHUB_REF_NAME"
+          bash scripts/package_release.sh macos
+
+      - name: Upload macOS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          path: dist/*.tar.gz
+          if-no-files-found: error
+
+  release:
+    needs: [linux, windows, macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download packages
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Create GitHub release and upload packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          version="${tag#v}"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" \
+              --title "Open RPG Maker 2K3 $version" \
+              --notes "See README.md for the history of corrections and BUILD.md for installation."
+          fi
+          gh release upload "$tag" release-assets/* --clobber

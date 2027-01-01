@@ -1,4 +1,5 @@
 TEMPLATE =  app
+include($$PWD/../../VERSION.pri)
 TARGET = OpenRPGMaker2K3
 DEPENDPATH += .
 INCLUDEPATH += ./
@@ -7,7 +8,7 @@ INCLUDEPATH += ./ui_files
 INCLUDEPATH += ../common
 HEADERS += ../common/localization.h
 SOURCES += ../common/localization.cpp
-DEFINES += VERSION=\\\"0.2.5\\\" TODO_LEVEL=0 COMPILING_EDITOR FILE_FORMAT_VERSION=4
+DEFINES += VERSION=\\\"$$PROJECT_VERSION\\\" TODO_LEVEL=0 COMPILING_EDITOR FILE_FORMAT_VERSION=4
 CONFIG += debug link_pkgconfig c++17
 QT += widgets printsupport
 PKGCONFIG += sdl2 SDL2_mixer

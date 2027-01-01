@@ -1,8 +1,9 @@
 TEMPLATE = lib
+include($$PWD/../../../../VERSION.pri)
 TARGET = importerplugin
 DEPENDPATH += .
 INCLUDEPATH += ../../
-DEFINES += VERSION=\\\"0.2.5\\\" TODO_LEVEL=0 FILE_FORMAT_VERSION=3
+DEFINES += VERSION=\\\"$$PROJECT_VERSION\\\" TODO_LEVEL=0 FILE_FORMAT_VERSION=3
 CONFIG += debug staticlib link_pkgconfig
 QT += widgets
 PKGCONFIG += sdl2 SDL2_mixer

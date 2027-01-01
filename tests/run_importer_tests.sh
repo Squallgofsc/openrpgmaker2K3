@@ -4,6 +4,7 @@ set -euo pipefail
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 build_dir=${1:-"$repo_root/build"}
 cxx=${CXX:-c++}
+version=$(sed -n 's/^PROJECT_VERSION = //p' "$repo_root/VERSION.pri")
 sanitizer_flags=()
 if [[ ${SANITIZE:-0} == 1 ]]; then
     sanitizer_flags=(-fsanitize=address,undefined -fno-omit-frame-pointer)
@@ -29,7 +30,7 @@ while IFS= read -r object; do
 done < <(find "$build_dir/src/editor" -maxdepth 1 -name '*.o' ! -name 'main.o' -print)
 
 "$cxx" -std=c++17 -fPIC "${sanitizer_flags[@]}" \
-    -DCOMPILING_EDITOR -DFILE_FORMAT_VERSION=4 -DTODO_LEVEL=0 '-DVERSION="0.2.5"' \
+    -DCOMPILING_EDITOR -DFILE_FORMAT_VERSION=4 -DTODO_LEVEL=0 "-DVERSION=\"$version\"" \
     -I"$build_dir/src/editor" -I"$repo_root/src/editor" \
     -I"$repo_root/src/editor/projectdata" -I"$repo_root/src/editor/ui_files" \
     -I"$repo_root/src/editor/importers/importerplugin" \
