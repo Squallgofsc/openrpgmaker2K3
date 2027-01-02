@@ -14,7 +14,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Install dependencies
         run: |
@@ -47,8 +47,10 @@ jobs:
           bash scripts/package_release.sh linux
 
       - name: Upload Linux artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
+          name: linux
+          overwrite: true
           path: dist/*.tar.gz
           if-no-files-found: error
 
@@ -57,7 +59,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup MSYS2
         uses: msys2/setup-msys2@v2
@@ -89,8 +91,10 @@ jobs:
           bash scripts/package_release.sh windows
 
       - name: Upload Windows artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
+          name: windows
+          overwrite: true
           path: dist/*.zip
           if-no-files-found: error
 
@@ -99,7 +103,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Install dependencies
         run: brew install qtbase qttools sdl2 sdl2_mixer readline pkg-config
@@ -121,25 +125,33 @@ jobs:
           bash scripts/package_release.sh macos
 
       - name: Upload macOS artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
+          name: macos
+          overwrite: true
           path: dist/*.tar.gz
           if-no-files-found: error
 
   release:
-    needs: [linux, windows, macos]
+    needs: [linux, windows]
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: Download packages
-        uses: actions/download-artifact@v4
+      - name: Download Linux package
+        uses: actions/download-artifact@v7
         with:
+          name: linux
           path: release-assets
-          merge-multiple: true
+
+      - name: Download Windows package
+        uses: actions/download-artifact@v7
+        with:
+          name: windows
+          path: release-assets
 
       - name: Create GitHub release and upload packages
         env:
@@ -152,5 +164,28 @@ jobs:
             gh release create "$tag" \
               --title "Open RPG Maker 2K3 $version" \
               --notes "See README.md for the history of corrections and BUILD.md for installation."
+          fi
+          gh release upload "$tag" release-assets/* --clobber
+
+  release-macos:
+    needs: [macos, release]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download macOS package
+        uses: actions/download-artifact@v7
+        with:
+          name: macos
+          path: release-assets
+      - name: Add macOS package to GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag not found; Linux/Windows release did not complete." >&2
+            exit 1
           fi
           gh release upload "$tag" release-assets/* --clobber
