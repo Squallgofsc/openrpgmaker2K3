@@ -82,15 +82,22 @@ le traduire, le compiler en `.qm` avec `lrelease`, puis relancer
    ```
 
 3. Le workflow **`.github/workflows/release.yml`** est déclenché par le tag.
-   Il compile et teste Linux, Windows et macOS, crée les archives avec
-   `scripts/package_release.sh`, puis les dépose sur la release GitHub du
-   tag. La release est visible sur
+   Il compile et teste Linux, Windows et macOS dans le même run, crée les
+   archives avec `scripts/package_release.sh`, puis publie les packages.
+   Le job `release` publie Linux et Windows ; le job `release-macos` ajoute
+   ensuite le package macOS à la release existante. La release est visible sur
    <https://github.com/Squallgofsc/openrpgmaker2K3/releases>.
-4. Si le workflow ne peut pas être activé, vérifier que GitHub Actions est
+4. En cas d'échec, relancer le workflow complet depuis GitHub Actions
+   (tous les jobs), afin que tous les artefacts soient régénérés dans la
+   même tentative. Ne pas télécharger les artefacts manuellement pour
+   reconstituer la release. Le job `release` crée la release si elle est
+   absente ; les jobs de publication remplacent les assets avec `--clobber`.
+   Le job `release-macos` suppose que cette release existe déjà.
+5. Si le workflow ne peut pas être activé, vérifier que GitHub Actions est
    autorisé pour le dépôt et que le token a la permission `contents: write`.
    Ne pas contourner un refus de permission avec un autre dépôt ou des
    identifiants.
-5. Vérifier que la release contient les trois assets :
+6. Vérifier que la release contient les trois assets :
 
    - `openrpgmaker2k3-<version>-linux-x86_64.tar.gz`
    - `openrpgmaker2k3-<version>-windows-x86_64.zip`
@@ -98,8 +105,10 @@ le traduire, le compiler en `.qm` avec `lrelease`, puis relancer
 
 ### 4. Publication manuelle de secours
 
-Si les builds ont été faits sur les machines correspondantes, les packages
-peuvent être déposés sans le workflow :
+Cette section ne sert pas à récupérer des artefacts CI : en cas d'échec du
+workflow, relancer d'abord le workflow complet. Si les builds ont été faits
+sur les machines correspondantes, les packages peuvent être déposés sans le
+workflow :
 
 ```sh
 gh release create v0.5.0 \
@@ -167,14 +176,20 @@ compile it to `.qm` with `lrelease`, then rerun `tests/check_translations.py`.
    ```
 
 3. The **`.github/workflows/release.yml`** workflow is triggered by the tag.
-   It builds and tests Linux, Windows and macOS, creates archives with
-   `scripts/package_release.sh`, and uploads them to the GitHub release for
-   the tag. The release is visible at
+   It builds and tests Linux, Windows and macOS in the same run, creates
+   archives with `scripts/package_release.sh`, and publishes the packages.
+   The `release` job publishes Linux and Windows; the `release-macos` job then
+   adds the macOS package to the existing release. The release is visible at
    <https://github.com/Squallgofsc/openrpgmaker2K3/releases>.
-4. If the workflow cannot be enabled, check that GitHub Actions is allowed
+4. If a job fails, rerun the complete workflow from GitHub Actions (all
+   jobs), so all artifacts are regenerated in the same attempt. Do not
+   download artifacts manually to reconstruct the release. The release job
+   creates the release if missing; publication jobs replace assets with
+   `--clobber`. The release-macos job requires that release to exist.
+5. If the workflow cannot be enabled, check that GitHub Actions is allowed
    for the repository and that the token has `contents: write` permission.
    Do not bypass a permission refusal with another repository or credentials.
-5. Verify that the release contains the three assets:
+6. Verify that the release contains the three assets:
 
    - `openrpgmaker2k3-<version>-linux-x86_64.tar.gz`
    - `openrpgmaker2k3-<version>-windows-x86_64.zip`
@@ -182,8 +197,9 @@ compile it to `.qm` with `lrelease`, then rerun `tests/check_translations.py`.
 
 ### 4. Manual fallback publication
 
-If builds were made on the corresponding machines, packages can be uploaded
-without the workflow:
+This section is not for retrieving CI artifacts: if the workflow fails,
+rerun the complete workflow first. If builds were made on the corresponding
+machines, packages can be uploaded without the workflow:
 
 ```sh
 gh release create v0.5.0 \
